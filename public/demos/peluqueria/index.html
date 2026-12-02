@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Turnos para peluquería · Demo</title>
+<meta name="description" content="Demostración: reserva online con seña, agenda, ficha de cada cliente y panel del dueño.">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>:root{--bg:#f8f3ef;--card:#fff;--soft:#f0e7e1;--line:#e2d5cc;--text:#2c2224;--muted:#74635f;--accent:#8c4a58;--accent-fg:#fff}h1,h2{font-family:Georgia,"Times New Roman",serif;font-weight:500}</style>
+</head>
+<body>
+<header class="wrap top"><a href="../">← Todas las demos</a><span class="badge">Demostración · datos ficticios</span></header>
+<main>
+<div class="wrap hero">
+  <span class="badge">Turnos para peluquería</span>
+  <h1>Tus clientes reservan solos. Vos te acordás de cada detalle.</h1>
+  <p class="lead">Reserva online con seña, agenda en el celular y una ficha por cliente con su color, su fórmula y sus alergias.</p>
+  <div class="actions"><a class="btn" href="#probar">Probalo</a><a class="btn sec" href="#incluye">Qué incluye</a></div>
+</div>
+
+<section id="probar"><div class="wrap">
+  <h2>Probalo</h2>
+  <p class="lead">Reservá un turno como cliente y miralo aparecer en la agenda y en el resumen.</p>
+  <div class="tabs" role="tablist" aria-label="Elegí quién usa el sistema">
+    <button class="tab" role="tab" data-vista="reservar">Cliente · reservar</button>
+    <button class="tab" role="tab" data-vista="agenda">Agenda</button>
+    <button class="tab" role="tab" data-vista="clientes">Ficha de clientes</button>
+    <button class="tab" role="tab" data-vista="dueno">Resumen del negocio</button>
+  </div>
+  <div class="app" id="app"><noscript>Activá JavaScript para usar la demo.</noscript></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>El recorrido de un turno</h2>
+  <p class="lead">De la reserva al próximo regreso.</p>
+  <ol class="steps">
+    <li><h3>Reserva</h3><p class="small">El cliente combina servicios y elige día y hora disponibles.</p></li>
+    <li><h3>Seña</h3><p class="small">Paga con Mercado Pago en los servicios que la piden.</p></li>
+    <li><h3>Recordatorio</h3><p class="small">Recibe un correo antes del turno y puede cambiarlo o cancelarlo.</p></li>
+    <li><h3>Atención</h3><p class="small">Marcás que vino y anotás la fórmula para la próxima.</p></li>
+  </ol>
+</div></section>
+
+<section id="incluye"><div class="wrap">
+  <h2>Qué resuelve</h2>
+  <p class="lead">Pensado primero para el celular.</p>
+  <div class="grid">
+    <div class="card"><span class="ico">📅</span><h3>Reserva 24 horas</h3><p>Solo se ofrecen horarios libres; los servicios combinados suman duración.</p></div>
+    <div class="card"><span class="ico">💳</span><h3>Menos ausencias</h3><p>Seña configurable por servicio y política de cancelación.</p></div>
+    <div class="card"><span class="ico">✂️</span><h3>Agenda práctica</h3><p>Anotás a quien llama o llega, y bloqueás el almuerzo o un descanso.</p></div>
+    <div class="card"><span class="ico">🧴</span><h3>Ficha de cada cliente</h3><p>Color y fórmula, largo, productos, alergias destacadas e historial.</p></div>
+    <div class="card"><span class="ico">📈</span><h3>Números del mes</h3><p>Turnos de hoy, facturado y previsto hasta fin de mes.</p></div>
+    <div class="card"><span class="ico">🎨</span><h3>Tu marca</h3><p>Logo, colores, servicios, precios y horarios propios.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap cols">
+  <div class="card"><span class="label">Disponible hoy</span><ul class="checks"><li>Reserva online con servicios combinados y seña</li><li>Agenda, turnos a mano y bloqueo de horarios</li><li>Ficha y preferencias de cada cliente</li><li>Cambio y cancelación por el cliente</li><li>Resumen e ingresos del mes</li><li>Recordatorios por correo</li></ul></div>
+  <div class="card"><span class="label">Próxima etapa</span><ul class="checks next"><li>Varios peluqueros, cada uno con su agenda y horarios</li><li>Opción “cualquiera disponible” al reservar</li><li>Fotos de referencia en la ficha</li></ul></div>
+</div></section>
+</main>
+<footer><div class="wrap">Demostración estática: los datos son inventados, no se guarda nada, no se envían correos y no se cobra dinero. <a href="../../">Contacto en el portfolio</a>.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

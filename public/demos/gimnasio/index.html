@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Sistema para gimnasios · Demo</title>
+<meta name="description" content="Demostración: packs de ingresos, recepción, cobros y panel del dueño.">
+<link rel="stylesheet" href="../assets/demo.css">
+<style>:root{--bg:#16181d;--card:#20232a;--soft:#1b1e24;--line:#31353f;--text:#f1f1ee;--muted:#a8abb4;--accent:#d4472b;--accent-fg:#fff;--ok:#6cc58a;--warn:#e0b252;--bad:#f0806f}</style>
+</head>
+<body>
+<header class="wrap top"><a href="../">← Todas las demos</a><span class="badge">Demostración · datos ficticios</span></header>
+<main>
+<div class="wrap hero">
+  <span class="badge">Sistema para gimnasios</span>
+  <h1>Vendé packs, controlá los ingresos y sabé cómo va el mes.</h1>
+  <p class="lead">El socio compra desde el celular, recepción marca su ingreso con un toque y el dueño ve la caja y los vencimientos sin planillas.</p>
+  <div class="actions"><a class="btn" href="#probar">Probalo</a><a class="btn sec" href="#incluye">Qué incluye</a></div>
+</div>
+
+<section id="probar"><div class="wrap">
+  <h2>Probalo</h2>
+  <p class="lead">Cambiá de rol. Lo que hacés en una vista se refleja en las otras: comprá un pack como socio y marcá su ingreso desde recepción.</p>
+  <div class="tabs" role="tablist" aria-label="Elegí quién usa el sistema">
+    <button class="tab" role="tab" data-vista="socio">Socio</button>
+    <button class="tab" role="tab" data-vista="recepcion">Recepción</button>
+    <button class="tab" role="tab" data-vista="dueno">Dueño</button>
+    <button class="tab" role="tab" data-vista="rutina">Rutina · próxima etapa</button>
+  </div>
+  <div class="app" id="app"><noscript>Activá JavaScript para usar la demo.</noscript></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Cómo funciona un día</h2>
+  <p class="lead">Cuatro pasos, sin papeles.</p>
+  <ol class="steps">
+    <li><h3>Compra</h3><p class="small">El socio elige un pack en la app o lo paga en el mostrador.</p></li>
+    <li><h3>Ingreso</h3><p class="small">Recepción lo busca por nombre o DNI y toca “Ingresó”.</p></li>
+    <li><h3>Aviso</h3><p class="small">El sistema avisa cuando le quedan pocos ingresos o el pack está por vencer.</p></li>
+    <li><h3>Control</h3><p class="small">El dueño ve ingresos del día, cobros del mes y quién tiene que renovar.</p></li>
+  </ol>
+</div></section>
+
+<section id="incluye"><div class="wrap">
+  <h2>Qué resuelve</h2>
+  <p class="lead">Reglas que el sistema cumple solo.</p>
+  <div class="grid">
+    <div class="card"><span class="ico">🎟️</span><h3>Packs a tu medida</h3><p>Cantidad de ingresos, vigencia y precio, editables por el dueño.</p></div>
+    <div class="card"><span class="ico">✅</span><h3>Un ingreso por día</h3><p>Se descuenta del pack que vence primero. Sin saldo, se frena y se ofrece vender.</p></div>
+    <div class="card"><span class="ico">💳</span><h3>Cobros</h3><p>Mercado Pago desde la app, o efectivo y transferencia en el mostrador.</p></div>
+    <div class="card"><span class="ico">👥</span><h3>Roles del equipo</h3><p>Dueño, recepción, profes y socios: cada uno ve lo suyo.</p></div>
+    <div class="card"><span class="ico">🔔</span><h3>Avisos</h3><p>Dentro de la app, al celular y por mail. WhatsApp, opcional.</p></div>
+    <div class="card"><span class="ico">🎨</span><h3>Tu marca</h3><p>Nombre, colores, logo y textos propios. Se instala como app en el celular.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap cols">
+  <div class="card"><span class="label">Disponible hoy</span><ul class="checks"><li>Packs, venta y pagos</li><li>Recepción con búsqueda y alta de socios</li><li>Panel del dueño y equipo</li><li>Avisos de saldo y vencimiento</li><li>Diseño y textos legales editables</li></ul></div>
+  <div class="card"><span class="label">Próxima etapa</span><ul class="checks next"><li>Rutinas armadas por el profe</li><li>Check-list diario del socio</li><li>Adicional “Seguimiento y Rutina” comprable desde la app</li><li>QR personal para el ingreso</li></ul></div>
+</div></section>
+</main>
+<footer><div class="wrap">Demostración estática: los datos son inventados, no se guarda nada y no se cobra dinero. <a href="../../">Contacto en el portfolio</a>.</div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
