@@ -1,112 +1,123 @@
-import { esc, pesos, fecha, enDias, avisar, simulador } from "../assets/demo.js";
+import { iniciarDemo, esc, pesos, fecha, enDias, soloNumeros, avisar, card, dato, tag, lista, fila, boton, campo, area, interruptor } from "../assets/shell.js";
 
+const marca = { nombre: "Estudio Tijera", color: "#8c4a58" };
 const servicios = [
-  { id: "corte", n: "Corte", min: 45, precio: 12000, sena: 0 },
-  { id: "color", n: "Color", min: 120, precio: 38000, sena: 30 },
-  { id: "mechas", n: "Mechas", min: 150, precio: 52000, sena: 30 },
-  { id: "hidra", n: "Hidratación", min: 60, precio: 18000, sena: 0 },
-  { id: "alisado", n: "Alisado", min: 150, precio: 60000, sena: 30 },
-  { id: "peinado", n: "Peinado", min: 45, precio: 14000, sena: 0 },
+  { id: "corte", n: "Corte", min: 45, precio: 12000, sena: 0, activo: true },
+  { id: "color", n: "Color", min: 120, precio: 38000, sena: 30, activo: true },
+  { id: "mechas", n: "Mechas", min: 150, precio: 52000, sena: 30, activo: true },
+  { id: "hidra", n: "Hidratación", min: 60, precio: 18000, sena: 0, activo: true },
+  { id: "alisado", n: "Alisado", min: 150, precio: 60000, sena: 30, activo: true },
+  { id: "peinado", n: "Peinado", min: 45, precio: 14000, sena: 0, activo: true },
 ];
 const clientes = [
-  { id: "c1", n: "Sofía Ramírez", color: "Castaño cobrizo", formula: "6.4 + 20 vol, 35 min", largo: "Media melena en capas", alergia: "Amoníaco", nota: "Prefiere que no le corten el flequillo." },
-  { id: "c2", n: "Diego Fernández", color: "Sin color", formula: "", largo: "Corto, degradé bajo", alergia: "", nota: "Café sin azúcar." },
-  { id: "c3", n: "Valeria Gómez", color: "Rubio ceniza", formula: "Decoloración + matiz 9.1", largo: "Largo recto", alergia: "", nota: "Cuero cabelludo sensible al calor." },
+  { id: "c1", n: "Sofía Ramírez", tel: "sofia@ejemplo.com", color: "Castaño cobrizo", formula: "6.4 + 20 vol, 35 min", largo: "Media melena en capas", alergia: "Amoníaco", nota: "Prefiere que no le corten el flequillo." },
+  { id: "c2", n: "Diego Fernández", tel: "diego@ejemplo.com", color: "Sin color", formula: "", largo: "Corto, degradé bajo", alergia: "", nota: "Café sin azúcar." },
+  { id: "c3", n: "Valeria Gómez", tel: "valeria@ejemplo.com", color: "Rubio ceniza", formula: "Decoloración + matiz 9.1", largo: "Largo recto", alergia: "", nota: "Cuero cabelludo sensible al calor." },
 ];
-// Horario del salón: 9 a 19, en minutos desde la medianoche.
-const APERTURA = 9 * 60, CIERRE = 19 * 60;
-const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-let n = 0;
-const turno = (dia, desde, cliente, ids, estado = "CONFIRMADO", sena = 0) => ({ id: `t${++n}`, dia, desde, cliente, ids, estado, sena });
-const turnos = [turno(0, 9 * 60, "Diego Fernández", ["corte"], "ATENDIDO"), turno(0, 10 * 60, "Sofía Ramírez", ["color"], "CONFIRMADO", 11400), turno(0, 15 * 60, "Valeria Gómez", ["hidra", "peinado"]), turno(1, 11 * 60, "Valeria Gómez", ["mechas"], "CONFIRMADO", 15600)];
-const bloqueos = [{ dia: 0, desde: 13 * 60, hasta: 14 * 60 }, { dia: 1, desde: 13 * 60, hasta: 14 * 60 }];
-const BASE_MES = { facturado: 824000, previsto: 396000, atendidos: 47 };
-
-const ui = { elegidos: [], dia: 1, hora: null, nombre: "", paso: 1, ultimo: null, diaAgenda: 0, form: null, mNombre: "", mServ: "corte", mHora: "", bDesde: "17:00", bHasta: "18:00", cliente: "c1" };
-const serv = (id) => servicios.find((s) => s.id === id);
-const resumen = (ids) => { const l = ids.map(serv); return { nombre: l.map((s) => s.n).join(" + "), min: l.reduce((a, s) => a + s.min, 0), precio: l.reduce((a, s) => a + s.precio, 0), sena: l.reduce((a, s) => a + Math.round((s.precio * s.sena) / 100), 0) }; };
-const ocupado = (dia, desde, min) => desde + min > CIERRE || turnos.some((t) => t.dia === dia && t.estado !== "CANCELADO" && desde < t.desde + resumen(t.ids).min && t.desde < desde + min) || bloqueos.some((b) => b.dia === dia && desde < b.hasta && b.desde < desde + min);
-const HORAS = Array.from({ length: (CIERRE - APERTURA) / 30 }, (_, i) => APERTURA + i * 30);
+const yo = clientes[0];
+const horario = { desde: "09:00", hasta: "19:00", dias: [false, true, true, true, true, true, true] }; // domingo cerrado
 const aMin = (t) => { const [h, m] = String(t).split(":").map(Number); return h * 60 + (m || 0); };
-const ficha = (nombre) => clientes.find((c) => c.n === nombre);
-const nombreDia = (d) => (d === 0 ? "Hoy" : d === 1 ? "Mañana" : fecha(enDias(d)));
-const TAG = { CONFIRMADO: ["", "Confirmado"], ATENDIDO: ["ok", "Atendido"], AUSENTE: ["bad", "No vino"], CANCELADO: ["bad", "Cancelado"] };
+const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
+const abierto = (d) => horario.dias[enDias(d).getDay()];
+// Los próximos días hábiles, para que la demo nunca abra en un día cerrado.
+const habiles = () => Array.from({ length: 14 }, (_, i) => i).filter(abierto).slice(0, 5);
+const [D0 = 0, D1 = 1] = habiles();
+let n = 0;
+const turno = (dia, desde, cliente, ids, estado = "CONFIRMADO", sena = 0) => ({ id: `t${++n}`, dia, desde, cliente, ids, estado, sena, detalle: "" });
+const turnos = [turno(D0, 540, "Diego Fernández", ["corte"], "ATENDIDO"), turno(D0, 600, "Sofía Ramírez", ["color"], "CONFIRMADO", 11400), turno(D0, 900, "Valeria Gómez", ["hidra", "peinado"]), turno(D1, 660, "Valeria Gómez", ["mechas"], "CONFIRMADO", 15600), turno(-30, 600, "Sofía Ramírez", ["color", "corte"], "ATENDIDO", 11400)];
+const bloqueos = [{ dia: D0, desde: 780, hasta: 840 }, { dia: D1, desde: 780, hasta: 840 }];
+const mensajes = { confirmacion: "Hola {nombre}, tu turno de {servicio} quedó confirmado: {dia} a las {hora}.", recordatorio: "Hola {nombre}, te recordamos tu turno de mañana a las {hora}. Si no podés venir, cambialo desde la app.", cancelacion: "Hola {nombre}, cancelamos tu turno de {servicio}. Cuando quieras, reservá otro." };
+const textos = { portada: "Tu momento, sin llamadas", politica: "Podés cambiar o cancelar tu turno hasta 24 horas antes. Pasado ese plazo, la seña no se devuelve." };
+const BASE = { facturado: 824000, previsto: 396000, atendidos: 47 };
+const ui = { elegidos: [], dia: D0, hora: null, paso: 1, tel: yo.tel, nota: "", ultimo: null, mover: null, diaAgenda: D0, form: null, mNombre: "", mServ: "corte", mHora: "", bDesde: "17:00", bHasta: "18:00", cliente: "c1", ns: { n: "", min: "30", precio: "10000" }, plantilla: "recordatorio" };
 
-const vistas = {
-  reservar: () => {
-    const r = resumen(ui.elegidos);
-    const pasos = `<div class="hint">📱 Así reserva tu cliente · Paso ${ui.paso} de 3</div>`;
-    if (ui.paso === 4) {
-      const t = turnos.find((x) => x.id === ui.ultimo), x = resumen(t.ids);
-      return `<div class="hint">📱 Turno confirmado. Miralo en la pestaña “Agenda”.</div><div class="cols"><div class="card"><span class="tag ${t.estado === "CANCELADO" ? "bad" : "ok"}">${t.estado === "CANCELADO" ? "Cancelado" : "Confirmado"}</span><h3 style="margin-top:10px">${esc(x.nombre)}</h3><p>${nombreDia(t.dia)} a las ${hm(t.desde)}</p><p class="small">${t.sena ? `Seña pagada: ${pesos(t.sena)}` : "Sin seña"}</p><div class="actions">${t.estado === "CONFIRMADO" ? '<button class="btn sm sec" data-accion="cancelarMio">Cancelar turno</button>' : ""}<button class="btn sm" data-accion="otra">Hacer otra reserva</button></div></div>
-        <div class="card"><span class="label">Correo que recibe</span><h3>${t.estado === "CANCELADO" ? "Tu turno fue cancelado" : "Te esperamos"}</h3><p>Hola ${esc(t.cliente.split(" ")[0])}, ${t.estado === "CANCELADO" ? "liberamos el horario." : `tu turno de ${esc(x.nombre.toLowerCase())} es ${nombreDia(t.dia).toLowerCase()} a las ${hm(t.desde)}. Antes del turno te enviamos un recordatorio con el enlace para cambiarlo.`}</p></div></div>`;
-    }
-    if (ui.paso === 1) return `${pasos}<div class="stack">${servicios.map((s) => `<button class="option" aria-pressed="${ui.elegidos.includes(s.id)}" data-accion="servicio" data-id="${s.id}"><span><b>${s.n}</b><br><span class="small">${s.min} min${s.sena ? ` · seña ${s.sena}%` : ""}</span></span><b>${pesos(s.precio)}</b></button>`).join("")}</div>
-      <div class="card" style="margin-top:12px"><div class="row"><span>${ui.elegidos.length ? `<b>${r.nombre}</b><br><span class="small">${r.min} minutos · ${pesos(r.precio)}</span>` : '<span class="small">Elegí uno o varios servicios.</span>'}</span><button class="btn" data-accion="siguiente" ${ui.elegidos.length ? "" : "disabled"}>Elegir horario</button></div></div>`;
-    if (ui.paso === 2) return `${pasos}<div class="card"><span class="label">Día</span><div class="chips">${[0, 1, 2, 3, 4].map((d) => `<button class="option" aria-pressed="${ui.dia === d}" data-accion="dia" data-id="${d}">${nombreDia(d)}</button>`).join("")}</div><span class="label" style="margin-top:16px">Horarios para ${r.min} minutos</span><div class="chips">${HORAS.map((h) => `<button class="option" aria-pressed="${ui.hora === h}" data-accion="hora" data-id="${h}" ${ocupado(ui.dia, h, r.min) ? "disabled" : ""}>${hm(h)}</button>`).join("")}</div><div class="row" style="margin-top:16px"><button class="btn sec" data-accion="atras">Atrás</button><button class="btn" data-accion="siguiente" ${ui.hora === null ? "disabled" : ""}>Continuar</button></div></div>`;
-    return `${pasos}<div class="cols"><div class="card"><label class="field">Tu nombre y apellido<input class="input" data-entrada="nombre" data-redibuja="no" value="${esc(ui.nombre)}" placeholder="Ej.: Sofía Ramírez"></label><button class="btn sec sm" data-accion="atras">Atrás</button></div><div class="card"><span class="label">Resumen</span><h3>${r.nombre}</h3><p>${nombreDia(ui.dia)} a las ${hm(ui.hora)} · ${r.min} min</p><p>Total: <b>${pesos(r.precio)}</b></p>${r.sena ? `<p>Seña ahora: <b>${pesos(r.sena)}</b></p>` : ""}<div class="actions"><button class="btn" data-accion="confirmar">${r.sena ? "Pagar seña (simulado)" : "Confirmar turno"}</button></div></div></div>`;
-  },
-  agenda: () => {
-    const d = ui.diaAgenda;
-    const items = [...turnos.filter((t) => t.dia === d && t.estado !== "CANCELADO").map((t) => ({ desde: t.desde, t })), ...bloqueos.filter((b) => b.dia === d).map((b) => ({ desde: b.desde, b }))].sort((a, b) => a.desde - b.desde);
-    return `<div class="hint">✂️ Tu agenda. Marcá quién vino, anotá un turno por teléfono o bloqueá un rato libre.</div>
-    <div class="chips" style="margin-bottom:12px">${[0, 1, 2, 3, 4].map((x) => `<button class="option" aria-pressed="${d === x}" data-accion="diaAgenda" data-id="${x}">${nombreDia(x)}</button>`).join("")}</div>
-    <div class="cols"><div class="card"><ul class="list">${items.map(({ t, b }) => { if (b) return `<li><span><b>${hm(b.desde)} – ${hm(b.hasta)}</b><br><span class="small">Horario bloqueado</span></span><span class="tag warn">Bloqueado</span></li>`; const r = resumen(t.ids), c = ficha(t.cliente); return `<li style="flex-wrap:wrap"><span><b>${hm(t.desde)}</b> · ${esc(t.cliente)}<br><span class="small">${r.nombre} · ${r.min} min · ${pesos(r.precio)}${t.sena ? ` · seña ${pesos(t.sena)}` : ""}</span>${c?.alergia ? `<br><span class="tag bad">Alergia: ${esc(c.alergia)}</span>` : ""}</span><span class="row">${t.estado === "CONFIRMADO" ? `<button class="btn sm" data-accion="estado" data-id="${t.id}|ATENDIDO">Vino</button><button class="btn sm sec" data-accion="estado" data-id="${t.id}|AUSENTE">No vino</button>` : `<span class="tag ${TAG[t.estado][0]}">${TAG[t.estado][1]}</span>`}${c ? `<button class="btn sm sec" data-accion="verFicha" data-id="${c.id}">Ficha</button>` : ""}</span></li>`; }).join("") || "<li class='small'>Día libre por ahora.</li>"}</ul></div>
-    <div class="card">${ui.form === "turno" ? `<span class="label">Anotar turno · ${nombreDia(d)}</span><label class="field">Cliente<input class="input" data-entrada="mNombre" data-redibuja="no" value="${esc(ui.mNombre)}"></label><label class="field">Servicio<select class="input" data-entrada="mServ">${servicios.map((s) => `<option value="${s.id}" ${ui.mServ === s.id ? "selected" : ""}>${s.n}</option>`).join("")}</select></label><label class="field">Hora<select class="input" data-entrada="mHora"><option value="">Elegí</option>${HORAS.filter((h) => !ocupado(d, h, serv(ui.mServ).min)).map((h) => `<option value="${h}" ${ui.mHora === String(h) ? "selected" : ""}>${hm(h)}</option>`).join("")}</select></label><div class="row"><button class="btn sec" data-accion="form" data-id="">Cancelar</button><button class="btn" data-accion="guardarTurno">Guardar</button></div>`
-      : ui.form === "bloqueo" ? `<span class="label">Bloquear horario · ${nombreDia(d)}</span><label class="field">Desde<input class="input" type="time" data-entrada="bDesde" data-redibuja="no" value="${ui.bDesde}"></label><label class="field">Hasta<input class="input" type="time" data-entrada="bHasta" data-redibuja="no" value="${ui.bHasta}"></label><div class="row"><button class="btn sec" data-accion="form" data-id="">Cancelar</button><button class="btn" data-accion="guardarBloqueo">Bloquear</button></div>`
-      : '<span class="label">Acciones</span><div class="stack"><button class="btn" data-accion="form" data-id="turno">+ Anotar turno</button><button class="btn sec" data-accion="form" data-id="bloqueo">Bloquear horario</button></div>'}</div></div>`;
-  },
-  clientes: () => {
-    const c = clientes.find((x) => x.id === ui.cliente);
-    const historia = turnos.filter((t) => t.cliente === c.n);
-    const campo = (k, t) => `<label class="field">${t}<input class="input" data-entrada="f-${k}" data-redibuja="no" value="${esc(c[k])}"></label>`;
-    return `<div class="hint">🧴 Todo lo que querés recordar de cada persona. Editá la alergia y mirá cómo se destaca en la agenda.</div>
-    <div class="chips" style="margin-bottom:12px">${clientes.map((x) => `<button class="option" aria-pressed="${x.id === c.id}" data-accion="cliente" data-id="${x.id}">${esc(x.n)}</button>`).join("")}</div>
-    <div class="cols"><div class="card">${c.alergia ? `<div class="alert" style="margin-bottom:12px">⚠️ Alergia: <b>${esc(c.alergia)}</b></div>` : ""}${campo("color", "Color habitual")}${campo("formula", "Fórmula")}${campo("largo", "Largo y estilo")}${campo("alergia", "Alergias o sensibilidades")}${campo("nota", "Cómo le gusta que lo atiendan")}<button class="btn" data-accion="guardarFicha">Guardar ficha</button></div>
-    <div class="card"><span class="label">Turnos</span><ul class="list">${historia.map((t) => `<li><span><b>${resumen(t.ids).nombre}</b><br><span class="small">${nombreDia(t.dia)} · ${hm(t.desde)}</span></span><span class="tag ${TAG[t.estado][0]}">${TAG[t.estado][1]}</span></li>`).join("") || "<li class='small'>Sin turnos.</li>"}</ul></div></div>`;
-  },
-  dueno: () => {
-    const hoy = turnos.filter((t) => t.dia === 0 && t.estado !== "CANCELADO");
-    const atendidos = turnos.filter((t) => t.estado === "ATENDIDO");
-    const fact = atendidos.reduce((a, t) => a + resumen(t.ids).precio, 0);
-    const prev = turnos.filter((t) => t.estado === "CONFIRMADO").reduce((a, t) => a + resumen(t.ids).precio, 0);
-    return `<div class="hint">📈 Los números cambian con lo que reservás y marcás. Editá un precio y miralo al reservar.</div>
-    <div class="grid"><div class="card"><span class="label">Turnos de hoy</span><span class="big">${hoy.length}</span></div><div class="card"><span class="label">Atendidos en el mes</span><span class="big">${BASE_MES.atendidos + atendidos.length}</span></div><div class="card"><span class="label">Facturado en el mes</span><span class="big" style="font-size:1.7rem">${pesos(BASE_MES.facturado + fact)}</span></div><div class="card"><span class="label">Previsto hasta fin de mes</span><span class="big" style="font-size:1.7rem">${pesos(BASE_MES.previsto + prev)}</span></div></div>
-    <div class="card" style="margin-top:16px"><span class="label">Servicios y precios</span><div class="grid">${servicios.map((s) => `<label class="field">${s.n} (pesos)<input class="input" inputmode="numeric" data-entrada="p-${s.id}" data-redibuja="no" value="${s.precio}"></label>`).join("")}</div></div>`;
-  },
+const serv = (id) => servicios.find((s) => s.id === id);
+const res = (ids) => { const l = ids.map(serv); return { nombre: l.map((s) => s.n).join(" + "), min: l.reduce((a, s) => a + s.min, 0), precio: l.reduce((a, s) => a + s.precio, 0), sena: l.reduce((a, s) => a + Math.round((s.precio * s.sena) / 100), 0) }; };
+const ocupado = (dia, desde, min, menos) => !abierto(dia) || desde < aMin(horario.desde) || desde + min > aMin(horario.hasta) || turnos.some((t) => t.id !== menos && t.dia === dia && t.estado !== "CANCELADO" && desde < t.desde + res(t.ids).min && t.desde < desde + min) || bloqueos.some((b) => b.dia === dia && desde < b.hasta && b.desde < desde + min);
+const horas = () => { const a = aMin(horario.desde), b = aMin(horario.hasta); return Array.from({ length: Math.max(0, Math.floor((b - a) / 30)) }, (_, i) => a + i * 30); };
+const dia = (d) => (d === 0 ? "Hoy" : d === 1 ? "Mañana" : fecha(enDias(d)));
+const ficha = (nombre) => clientes.find((c) => c.n === nombre);
+const TAG = { CONFIRMADO: ["Confirmado", ""], ATENDIDO: ["Atendido", "ok"], AUSENTE: ["No vino", "bad"], CANCELADO: ["Cancelado", "bad"] };
+const estado = (t) => tag(...TAG[t.estado]);
+const armar = (texto, t) => texto.replaceAll("{nombre}", t.cliente.split(" ")[0]).replaceAll("{servicio}", res(t.ids).nombre.toLowerCase()).replaceAll("{dia}", dia(t.dia).toLowerCase()).replaceAll("{hora}", hm(t.desde));
+const dias = (accion, actual) => `<div class="chips">${habiles().map((d) => `<button type="button" class="option" aria-pressed="${actual === d}" data-accion="${accion}" data-id="${d}">${dia(d)}</button>`).join("")}</div>`;
+const horarios = (d, min, sel, accion, menos) => `<div class="chips">${horas().map((h) => `<button type="button" class="option" aria-pressed="${sel === h}" data-accion="${accion}" data-id="${h}" ${ocupado(d, h, min, menos) ? "disabled" : ""}>${hm(h)}</button>`).join("")}</div>`;
+
+function reservar() {
+  const r = res(ui.elegidos);
+  const pasos = `<span class="label">Paso ${ui.paso} de 3</span><div class="bar-line" style="margin:0 0 12px"><i style="width:${(ui.paso / 3) * 100}%"></i></div>`;
+  if (ui.paso === 4) { const t = turnos.find((x) => x.id === ui.ultimo); return `<div class="stack"><div class="alert ok">✓ ¡Turno confirmado!</div>${card("Tu turno", `<h3>${res(t.ids).nombre}</h3><span class="small">${dia(t.dia)} a las ${hm(t.desde)}</span><span class="small">${t.sena ? `Seña pagada: ${pesos(t.sena)}` : "Sin seña"}</span>`)}<span class="label">El correo que te llega</span><div class="mail">${esc(armar(mensajes.confirmacion, t))}</div><button type="button" class="btn" data-ir="cliente/turnos">Ver mis turnos</button>${boton("Reservar otro", "otra", "", "sec")}</div>`; }
+  if (ui.paso === 1) return `${pasos}<div class="stack" id="servicios">${servicios.filter((s) => s.activo).map((s) => `<button type="button" class="option" aria-pressed="${ui.elegidos.includes(s.id)}" data-accion="servicio" data-id="${s.id}"><span><b>${esc(s.n)}</b><span class="small">${s.min} min${s.sena ? ` · seña ${s.sena}%` : ""}</span></span><b>${pesos(s.precio)}</b></button>`).join("")}${card("", ui.elegidos.length ? `<h3>${r.nombre}</h3><span class="small">${r.min} minutos · ${pesos(r.precio)}</span><br>${boton("Elegir horario", "siguiente")}` : '<span class="small">Podés combinar varios servicios en un mismo turno.</span>')}</div>`;
+  if (ui.paso === 2) return `${pasos}<span class="label">Día</span>${dias("dia", ui.dia)}<span class="label">Horarios libres para ${r.min} min</span>${horarios(ui.dia, r.min, ui.hora, "hora")}<div class="row">${boton("Atrás", "atras", "", "sec")}${boton("Continuar", "siguiente", "", "", ui.hora === null ? "disabled" : "")}</div>`;
+  return `${pasos}<div class="stack">${card("Resumen", `<h3>${r.nombre}</h3><span class="small">${dia(ui.dia)} a las ${hm(ui.hora)} · ${r.min} min</span><p>Total: <b>${pesos(r.precio)}</b>${r.sena ? ` · seña ahora <b>${pesos(r.sena)}</b>` : ""}</p>`)}${card("Tus datos", `<h3>${esc(yo.n)}</h3>${campo("Correo", "tel", ui.tel)}${campo("¿Algo que debamos saber? (opcional)", "nota", ui.nota)}`)}<p class="small">${esc(textos.politica)}</p><div class="row">${boton("Atrás", "atras", "", "sec")}${boton(r.sena ? "Pagar seña (simulado)" : "Confirmar turno", "confirmar")}</div></div>`;
+}
+
+const cliente = {
+  id: "cliente", titulo: "Cliente", persona: yo.n, tipo: "movil", vistas: [
+    { id: "inicio", titulo: "Inicio", icono: "🏠", nota: "La puerta de entrada: tu marca, el próximo turno y los servicios con sus precios.", dibujar: () => { const p = turnos.filter((t) => t.cliente === yo.n && t.estado === "CONFIRMADO" && t.dia >= 0).sort((a, b) => a.dia - b.dia || a.desde - b.desde)[0]; return `<div class="hero-app" id="portada"><h3>${esc(textos.portada)}</h3><span>${esc(marca.nombre)} · reservá cuando quieras</span><br><button type="button" class="btn" data-ir="cliente/reservar">Reservar turno</button></div><div class="stack">${p ? card("Tu próximo turno", `<h3>${res(p.ids).nombre}</h3><span class="small">${dia(p.dia)} a las ${hm(p.desde)}</span>`) : ""}${card("Servicios", lista(servicios.filter((s) => s.activo).map((s) => fila(esc(s.n), `${s.min} min`, `<b>${pesos(s.precio)}</b>`))))}</div>`; } },
+    { id: "reservar", titulo: "Reservar", icono: "📅", nota: "Tres pasos: servicios, día y hora, y confirmación. Solo aparecen los horarios realmente libres.", dibujar: reservar },
+    { id: "turnos", titulo: "Mis turnos", icono: "🗓️", nota: "El cliente cambia o cancela solo, según tu política. Vos no tenés que contestar mensajes.", dibujar: () => { const mios = turnos.filter((t) => t.cliente === yo.n); const prox = mios.filter((t) => t.estado === "CONFIRMADO" && t.dia >= 0); const m = ui.mover && turnos.find((t) => t.id === ui.mover); if (m) return `<span class="label">Cambiar ${res(m.ids).nombre}</span>${dias("dia", ui.dia)}${horarios(ui.dia, res(m.ids).min, null, "moverA", m.id)}${boton("Volver", "noMover", "", "sec")}`; return `<div class="stack">${prox.map((t) => card("Próximo", `<h3>${res(t.ids).nombre}</h3><span class="small">${dia(t.dia)} a las ${hm(t.desde)}</span><br><div class="row">${boton("Cambiar horario", "mover", t.id, "sm sec")}${boton("Cancelar", "cancelar", t.id, "sm sec")}</div>`)).join("") || card("", '<span class="small">No tenés turnos próximos.</span>')}${card("Historial", lista(mios.filter((t) => !prox.includes(t)).map((t) => fila(res(t.ids).nombre, t.dia < 0 ? fecha(enDias(t.dia)) : dia(t.dia), estado(t)))))}</div>`; } },
+    { id: "perfil", titulo: "Perfil", icono: "👤", nota: "Sus datos y preferencias de contacto. También puede entrar con un enlace que le llega por correo.", dibujar: () => `<div class="stack">${card("Mis datos", `<h3>${esc(yo.n)}</h3>${campo("Correo", "tel", ui.tel)}${boton("Guardar", "guardar")}`)}${card("Política de turnos", `<p>${esc(textos.politica)}</p>`)}</div>` },
+  ],
+};
+
+const admin = {
+  id: "admin", titulo: "Administración", persona: "Peluquero y dueño", tipo: "panel", vistas: [
+    { id: "resumen", titulo: "Resumen", icono: "📊", grupo: "Mi día", nota: "Cómo viene el día y el mes, sin sacar cuentas.", dibujar: () => { const hoy = turnos.filter((t) => t.dia === D0 && t.estado !== "CANCELADO").sort((a, b) => a.desde - b.desde); const at = turnos.filter((t) => t.dia >= 0 && t.estado === "ATENDIDO"); const f = at.reduce((a, t) => a + res(t.ids).precio, 0); const p = turnos.filter((t) => t.dia >= 0 && t.estado === "CONFIRMADO").reduce((a, t) => a + res(t.ids).precio, 0); return `<div class="grid" id="numeros">${dato(`Turnos · ${dia(D0).toLowerCase()}`, hoy.length)}${dato("Atendidos en el mes", BASE.atendidos + at.length)}${dato("Facturado en el mes", pesos(BASE.facturado + f))}${dato("Previsto a fin de mes", pesos(BASE.previsto + p))}</div><div class="cols">${card(`Turnos · ${dia(D0).toLowerCase()}`, lista(hoy.map((t) => fila(`${hm(t.desde)} · ${esc(t.cliente)}`, res(t.ids).nombre, estado(t)))))}${card("Lo más pedido del mes", ["Corte:62", "Color:41", "Hidratación:28", "Mechas:17"].map((x) => { const [s, v] = x.split(":"); return `<div class="row" style="margin-top:10px"><span>${s}</span><b>${v}%</b></div><div class="bar-line"><i style="width:${v}%"></i></div>`; }).join(""))}</div>`; } },
+    { id: "agenda", titulo: "Agenda", icono: "✂️", grupo: "Mi día", nota: "Marcá quién vino, anotá a quien llama o bloqueá un rato. Las alergias aparecen destacadas.", dibujar: () => { const d = ui.diaAgenda; const items = [...turnos.filter((t) => t.dia === d && t.estado !== "CANCELADO").map((t) => ({ desde: t.desde, t })), ...bloqueos.filter((b) => b.dia === d).map((b) => ({ desde: b.desde, b }))].sort((a, b) => a.desde - b.desde); const form = ui.form === "turno" ? card(`Anotar turno · ${dia(d)}`, `${campo("Cliente", "mNombre", ui.mNombre)}<label class="field">Servicio<select class="input" data-entrada="mServ">${servicios.map((s) => `<option value="${s.id}" ${ui.mServ === s.id ? "selected" : ""}>${esc(s.n)}</option>`).join("")}</select></label><label class="field">Hora<select class="input" data-entrada="mHora"><option value="">Elegí</option>${horas().filter((h) => !ocupado(d, h, serv(ui.mServ).min)).map((h) => `<option value="${h}" ${ui.mHora === String(h) ? "selected" : ""}>${hm(h)}</option>`).join("")}</select></label><div class="row">${boton("Cancelar", "form", "", "sec")}${boton("Guardar", "guardarTurno")}</div>`) : ui.form === "bloqueo" ? card(`Bloquear · ${dia(d)}`, `${campo("Desde", "bDesde", ui.bDesde, 'type="time"')}${campo("Hasta", "bHasta", ui.bHasta, 'type="time"')}<div class="row">${boton("Cancelar", "form", "", "sec")}${boton("Bloquear", "guardarBloqueo")}</div>`) : card("Acciones", `<div class="stack">${boton("+ Anotar turno", "form", "turno")}${boton("Bloquear horario", "form", "bloqueo", "sec")}</div>`); return `${dias("diaAgenda", d)}<div class="cols"><div class="card" id="agenda">${lista(items.map(({ t, b }) => { if (b) return fila(`${hm(b.desde)} – ${hm(b.hasta)}`, "Horario bloqueado", tag("Bloqueado", "warn")); const r = res(t.ids), c = ficha(t.cliente); return fila(`${hm(t.desde)} · ${esc(t.cliente)}`, `${r.nombre} · ${r.min} min · ${pesos(r.precio)}${t.sena ? ` · seña ${pesos(t.sena)}` : ""}${c?.alergia ? ` ${tag(`Alergia: ${esc(c.alergia)}`, "bad")}` : ""}`, (t.estado === "CONFIRMADO" ? boton("Vino", "estado", `${t.id}|ATENDIDO`, "sm") + boton("No vino", "estado", `${t.id}|AUSENTE`, "sm sec") : estado(t)) + (c ? boton("Ficha", "verFicha", c.id, "sm sec") : "")); }), "Día libre por ahora.")}</div>${form}</div>`; } },
+    { id: "clientes", titulo: "Clientes", icono: "🧴", grupo: "Gestión", nota: "Color, fórmula, largo, alergias y cómo le gusta que lo atiendan. Más el historial de lo que le hiciste.", dibujar: () => { const c = clientes.find((x) => x.id === ui.cliente); const t = turnos.filter((x) => x.cliente === c.n); const k = (id, titulo) => campo(titulo, `f-${id}`, c[id]); return `<div class="chips">${clientes.map((x) => `<button type="button" class="option" aria-pressed="${x === c}" data-accion="cliente" data-id="${x.id}">${esc(x.n)}</button>`).join("")}</div><div class="cols"><div class="card" id="ficha">${c.alergia ? `<div class="alert">⚠️ Alergia: <b>${esc(c.alergia)}</b></div>` : ""}${k("color", "Color habitual")}${k("formula", "Fórmula")}${k("largo", "Largo y estilo")}${k("alergia", "Alergias o sensibilidades")}${k("nota", "Cómo le gusta que lo atiendan")}${boton("Guardar ficha", "guardar")}</div>${card("Historial", lista(t.map((x) => fila(res(x.ids).nombre, `${x.dia < 0 ? fecha(enDias(x.dia)) : dia(x.dia)} · ${hm(x.desde)}`, estado(x)))))}</div>`; } },
+    { id: "servicios", titulo: "Servicios", icono: "💈", grupo: "Gestión", nota: "Duración, precio y seña de cada servicio. Lo que cambiás acá se ve al reservar.", dibujar: () => `<div class="cols">${servicios.map((s) => card(esc(s.n), `${campo("Precio (pesos)", `p-${s.id}`, s.precio, 'inputmode="numeric"')}${campo("Duración (minutos)", `d-${s.id}`, s.min, 'inputmode="numeric"')}${campo("Seña (%)", `s-${s.id}`, s.sena, 'inputmode="numeric"')}${interruptor("Se puede reservar", "activar", s.id, s.activo)}`)).join("")}${card("Nuevo servicio", `${campo("Nombre", "ns-n", ui.ns.n, 'placeholder="Ej.: Barba"')}${campo("Duración (minutos)", "ns-min", ui.ns.min, 'inputmode="numeric"')}${campo("Precio (pesos)", "ns-precio", ui.ns.precio, 'inputmode="numeric"')}${boton("Agregar", "crear")}`)}</div>` },
+    { id: "horarios", titulo: "Horarios", icono: "⏰", grupo: "Gestión", nota: "Los días y horas de atención. Cerrá un día y deja de ofrecerse en la reserva.", dibujar: () => `<div class="cols">${card("Días de atención", ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"].map((t, i) => interruptor(t, "diaAbierto", i, horario.dias[i])).join(""))}${card("Horario", `${campo("Abre", "h-desde", horario.desde, 'type="time"')}${campo("Cierra", "h-hasta", horario.hasta, 'type="time"')}${boton("Guardar", "guardar")}`)}</div>` },
+    { id: "mensajes", titulo: "Mensajes", icono: "✉️", grupo: "Comunicación", nota: "El texto de cada correo lo escribís vos. Se completa solo con el nombre, el servicio y la hora.", dibujar: () => { const t = turnos.find((x) => x.cliente === yo.n && x.dia >= 0) ?? turnos[0]; return `<div class="chips">${[["confirmacion", "Confirmación"], ["recordatorio", "Recordatorio"], ["cancelacion", "Cancelación"]].map(([k, v]) => `<button type="button" class="option" aria-pressed="${ui.plantilla === k}" data-accion="plantilla" data-id="${k}">${v}</button>`).join("")}</div><div class="cols">${card("Texto", `${area("Podés usar {nombre}, {servicio}, {dia} y {hora}", "mensaje", mensajes[ui.plantilla])}${boton("Actualizar vista previa", "guardar")}`)}${card("Así le llega", `<div class="mail">${esc(armar(mensajes[ui.plantilla], t))}</div>`)}</div>`; } },
+    { id: "marca", titulo: "Marca", icono: "🎨", grupo: "Tu negocio", nota: "Cambiá el nombre o el color: toda la app se actualiza, también la del cliente.", dibujar: () => `<div class="cols">${card("Identidad", `${campo("Nombre del salón", "marca-nombre", marca.nombre, 'data-vivo maxlength="28"')}<label class="field">Color principal<input class="input" type="color" data-entrada="marca-color" data-vivo value="${marca.color}"></label>${campo("Frase de portada", "portada", textos.portada)}`)}${card("Vista previa", `<div class="hero-app"><h3>${esc(textos.portada)}</h3><span>${esc(marca.nombre)}</span></div>`)}</div>` },
+    { id: "legales", titulo: "Políticas", icono: "📄", grupo: "Tu negocio", nota: "La política de cambios y cancelaciones, y los textos legales que acepta el cliente.", dibujar: () => card("Política de turnos", `${area("Texto", "politica", textos.politica)}${boton("Publicar", "guardar")}`) },
+    { id: "config", titulo: "Configuración", icono: "⚙️", grupo: "Tu negocio", nota: "Qué está conectado. La puesta en marcha tiene un asistente paso a paso.", dibujar: () => card("Conexiones", lista([fila("Base de datos", "En tu servidor o en Airtable", tag("Listo", "ok")), fila("Mercado Pago", "Para cobrar señas", tag("Se conecta al instalar", "warn")), fila("Correo", "Confirmaciones y recordatorios", tag("Se conecta al instalar", "warn"))])) },
+    { id: "equipo", titulo: "Varios peluqueros", icono: "👥", grupo: "Tu negocio", proxima: true, nota: "Una agenda por persona y la opción “cualquiera disponible” al reservar.", dibujar: () => card("Equipo", lista([fila("Martín", "Corte y barba", tag("Ejemplo")), fila("Lucía", "Color y mechas", tag("Ejemplo"))])) },
+  ],
 };
 
 const acciones = {
   servicio: (id) => { ui.elegidos = ui.elegidos.includes(id) ? ui.elegidos.filter((x) => x !== id) : [...ui.elegidos, id]; ui.hora = null; },
-  siguiente: () => { ui.paso++; },
-  atras: () => { ui.paso--; },
-  dia: (d) => { ui.dia = Number(d); ui.hora = null; },
-  hora: (h) => { ui.hora = Number(h); },
-  confirmar: () => {
-    const nombre = ui.nombre.trim();
-    if (nombre.length < 3) return avisar("Escribí tu nombre y apellido.");
-    const r = resumen(ui.elegidos);
-    if (ocupado(ui.dia, ui.hora, r.min)) { ui.paso = 2; ui.hora = null; return avisar("Ese horario se ocupó. Elegí otro."); }
-    const t = turno(ui.dia, ui.hora, nombre, ui.elegidos, "CONFIRMADO", r.sena);
-    turnos.push(t);
-    if (!ficha(nombre)) clientes.push({ id: `c${clientes.length + 1}`, n: nombre, color: "", formula: "", largo: "", alergia: "", nota: "" });
-    Object.assign(ui, { ultimo: t.id, paso: 4, diaAgenda: t.dia });
-    avisar(r.sena ? "Seña acreditada y turno confirmado." : "Turno confirmado.");
-  },
-  cancelarMio: () => { turnos.find((t) => t.id === ui.ultimo).estado = "CANCELADO"; avisar("Turno cancelado: el horario volvió a quedar libre."); },
-  otra: () => { Object.assign(ui, { elegidos: [], hora: null, paso: 1, nombre: "" }); },
+  siguiente: () => { ui.paso++; }, atras: () => { ui.paso--; },
+  dia: (d) => { ui.dia = Number(d); ui.hora = null; }, hora: (h) => { ui.hora = Number(h); },
+  confirmar: () => { const r = res(ui.elegidos); if (ocupado(ui.dia, ui.hora, r.min)) { ui.paso = 2; ui.hora = null; return avisar("Ese horario ya no está libre. Elegí otro."); } const t = turno(ui.dia, ui.hora, yo.n, ui.elegidos, "CONFIRMADO", r.sena); turnos.push(t); Object.assign(ui, { ultimo: t.id, paso: 4, diaAgenda: t.dia }); avisar(r.sena ? "Seña acreditada (simulada) y turno confirmado." : "Turno confirmado."); },
+  otra: () => { Object.assign(ui, { elegidos: [], hora: null, paso: 1 }); },
+  cancelar: (id) => { turnos.find((t) => t.id === id).estado = "CANCELADO"; avisar("Turno cancelado: el horario quedó libre."); },
+  mover: (id) => { ui.mover = id; ui.dia = turnos.find((t) => t.id === id).dia; }, noMover: () => { ui.mover = null; },
+  moverA: (h) => { const t = turnos.find((x) => x.id === ui.mover); t.dia = ui.dia; t.desde = Number(h); ui.mover = null; avisar("Turno cambiado."); },
   diaAgenda: (d) => { ui.diaAgenda = Number(d); ui.form = null; ui.mHora = ""; },
-  estado: (v) => { const [id, e] = v.split("|"); turnos.find((t) => t.id === id).estado = e; avisar(e === "ATENDIDO" ? "Marcado como atendido: suma a lo facturado." : "Marcado como ausente."); },
+  estado: (v) => { const [id, e] = v.split("|"); turnos.find((t) => t.id === id).estado = e; avisar(e === "ATENDIDO" ? "Atendido: suma a lo facturado." : "Marcado como ausente."); },
   form: (f) => { ui.form = f || null; },
   guardarTurno: () => { if (ui.mNombre.trim().length < 3 || !ui.mHora) return avisar("Completá el cliente y la hora."); turnos.push(turno(ui.diaAgenda, Number(ui.mHora), ui.mNombre.trim(), [ui.mServ])); Object.assign(ui, { form: null, mNombre: "", mHora: "" }); avisar("Turno anotado."); },
-  guardarBloqueo: () => { const a = aMin(ui.bDesde), b = aMin(ui.bHasta); if (!(a < b)) return avisar("La hora final tiene que ser posterior."); if (ocupado(ui.diaAgenda, a, b - a)) return avisar("Ese rato ya tiene un turno, un bloqueo o queda fuera de horario."); bloqueos.push({ dia: ui.diaAgenda, desde: a, hasta: b }); ui.form = null; avisar("Horario bloqueado: ya no se ofrece al reservar."); },
-  verFicha: (id) => { ui.cliente = id; document.querySelector('[data-vista="clientes"]').click(); },
-  cliente: (id) => { ui.cliente = id; },
-  guardarFicha: () => avisar("Ficha guardada (en esta demo, hasta recargar la página)."),
+  guardarBloqueo: () => { const a = aMin(ui.bDesde), b = aMin(ui.bHasta); if (!(a < b)) return avisar("La hora final tiene que ser posterior."); if (ocupado(ui.diaAgenda, a, b - a)) return avisar("Ese rato tiene un turno, un bloqueo o queda fuera de horario."); bloqueos.push({ dia: ui.diaAgenda, desde: a, hasta: b }); ui.form = null; avisar("Bloqueado: ya no se ofrece al reservar."); },
+  verFicha: (id) => { ui.cliente = id; return "admin/clientes"; }, cliente: (id) => { ui.cliente = id; },
+  activar: (id, el) => { serv(id).activo = el.checked; ui.elegidos = ui.elegidos.filter((x) => serv(x).activo); },
+  crear: () => { const nombre = ui.ns.n.trim(), min = soloNumeros(ui.ns.min), precio = soloNumeros(ui.ns.precio); if (nombre.length < 3 || !min || !precio) return avisar("Completá nombre, duración y precio."); servicios.push({ id: `x${Date.now()}`, n: nombre, min, precio, sena: 0, activo: true }); ui.ns.n = ""; avisar("Servicio agregado: ya se puede reservar."); },
+  diaAbierto: (i, el) => { if (!el.checked && horario.dias.filter(Boolean).length === 1) { el.checked = true; return avisar("Tiene que quedar al menos un día abierto."); } horario.dias[i] = el.checked; ui.dia = ui.diaAgenda = habiles()[0]; ui.hora = null; },
+  plantilla: (k) => { ui.plantilla = k; },
+  guardar: () => avisar("Guardado (en esta demo, hasta recargar la página)."),
 };
 const entradas = {
-  nombre: (v) => { ui.nombre = v; }, mNombre: (v) => { ui.mNombre = v; }, mServ: (v) => { ui.mServ = v; ui.mHora = ""; }, mHora: (v) => { ui.mHora = v; }, bDesde: (v) => { ui.bDesde = v; }, bHasta: (v) => { ui.bHasta = v; },
+  tel: (v) => { ui.tel = v; }, nota: (v) => { ui.nota = v; }, mNombre: (v) => { ui.mNombre = v; }, mServ: (v) => { ui.mServ = v; ui.mHora = ""; }, mHora: (v) => { ui.mHora = v; }, bDesde: (v) => { ui.bDesde = v; }, bHasta: (v) => { ui.bHasta = v; },
+  "ns-n": (v) => { ui.ns.n = v; }, "ns-min": (v) => { ui.ns.min = v; }, "ns-precio": (v) => { ui.ns.precio = v; },
+  "h-desde": (v) => { if (v) horario.desde = v; }, "h-hasta": (v) => { if (v) horario.hasta = v; },
+  mensaje: (v) => { mensajes[ui.plantilla] = v; }, politica: (v) => { textos.politica = v; }, portada: (v) => { textos.portada = v; },
+  "marca-nombre": (v) => { marca.nombre = v; }, "marca-color": (v) => { marca.color = v; },
 };
 for (const k of ["color", "formula", "largo", "alergia", "nota"]) entradas[`f-${k}`] = (v) => { clientes.find((c) => c.id === ui.cliente)[k] = v; };
-for (const s of servicios) entradas[`p-${s.id}`] = (v) => { const x = Number(v.replace(/\D/g, "")); if (x > 0) s.precio = x; };
-simulador(vistas, acciones, entradas);
+for (const s of servicios) { entradas[`p-${s.id}`] = (v) => { const x = soloNumeros(v); if (x) s.precio = x; }; entradas[`d-${s.id}`] = (v) => { const x = soloNumeros(v); if (x >= 15 && x <= 480) s.min = x; }; entradas[`s-${s.id}`] = (v) => { s.sena = Math.min(100, soloNumeros(v)); }; }
+
+iniciarDemo({
+  marca, modos: [cliente, admin], acciones, entradas,
+  bienvenida: "Recorré la app completa de una peluquería: cómo reserva tu cliente y cómo lo administrás vos. Podés tocar todo: nada se guarda ni se cobra.",
+  tour: [
+    { modo: "cliente", vista: "inicio", sel: "#portada", titulo: "Así te encuentra tu cliente", texto: "Tu marca, tu próximo turno y la lista de servicios, en el celular." },
+    { modo: "cliente", vista: "reservar", sel: "#servicios", titulo: "Reserva sin llamadas", texto: "Elige uno o varios servicios; el sistema suma duración y precio y muestra solo horarios libres." },
+    { modo: "cliente", vista: "turnos", sel: ".tabbar", titulo: "Se gestiona solo", texto: "Desde “Mis turnos” cambia o cancela según tu política." },
+    { modo: "admin", vista: "resumen", sel: "#numeros", titulo: "Tu negocio de un vistazo", texto: "Turnos del día, lo facturado y lo previsto hasta fin de mes." },
+    { modo: "admin", vista: "agenda", sel: "#agenda", titulo: "La agenda de trabajo", texto: "Marcás quién vino, ves alergias y anotás turnos o descansos." },
+    { modo: "admin", vista: "clientes", sel: "#ficha", titulo: "La memoria de cada cliente", texto: "Color, fórmula y preferencias, siempre a mano." },
+    { modo: "admin", vista: "marca", sel: ".content .cols", titulo: "Con tu marca", texto: "Probá cambiar el nombre y el color: toda la app se transforma." },
+    { modo: "admin", vista: "resumen", sel: ".modes", titulo: "Cambiá de mirada cuando quieras", texto: "Saltá entre cliente y administración: lo que hacés en una se ve en la otra." },
+  ],
+});
