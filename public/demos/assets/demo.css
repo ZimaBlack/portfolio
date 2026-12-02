@@ -97,6 +97,8 @@ input[type=color].input{padding:4px;width:80px}
 .tcard h3{margin-bottom:6px;font-size:1.15rem}.tcard p{font-size:.92rem;color:#55504b;margin-bottom:14px}.tcard .label{color:#77716a}
 .tcard .btn.sec{background:#eeece9;color:#1c1b1a}
 .welcome{width:min(420px,calc(100vw - 24px))}
+/* Centrada por estilo: sigue en el medio aunque cambie el tamaño de la ventana. */
+.tcard.welcome,.tcard.centrada{left:50%;top:50%;transform:translate(-50%,-50%)}
 /* Celular real: la app ocupa la pantalla */
 @media (max-width:760px){
   .bar{gap:8px;padding:8px 10px}.brand{flex:1;overflow:hidden;text-overflow:ellipsis}.modes{order:3;width:100%;overflow-x:auto}.modes button{flex:1}

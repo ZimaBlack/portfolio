@@ -105,7 +105,7 @@ export function iniciarDemo(config) {
     const el = tour[paso].sel ? $(tour[paso].sel) : null;
     const t = $(".tcard"), s = $(".spot");
     const alto = innerHeight, ancho = innerWidth, th = t.offsetHeight, tw = t.offsetWidth;
-    if (!el || !s) { t.style.left = `${(ancho - tw) / 2}px`; t.style.top = `${(alto - th) / 2}px`; return; }
+    if (!el || !s) { t.classList.add("centrada"); return; }
     const r = el.getBoundingClientRect();
     const x = Math.max(4, r.left - 6), y = Math.max(4, r.top - 6), w = Math.min(ancho - x - 4, r.width + 12), h = Math.min(alto - y - 4, r.height + 12);
     Object.assign(s.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
@@ -122,7 +122,6 @@ export function iniciarDemo(config) {
     paso = null;
     capa.className = "on";
     capa.innerHTML = `<div class="veil"></div><div class="tcard welcome" role="dialog" aria-modal="true" aria-labelledby="tt"><span class="label">Demostración · datos ficticios</span><h3 id="tt">${esc(marca.nombre)}</h3><p>${config.bienvenida}</p><div class="stack"><button type="button" class="btn" data-tour="iniciar">▶ Hacer el recorrido guiado</button>${modos.map((m) => `<button type="button" class="btn sec" data-entrar="${m.id}">Explorar como ${m.titulo.toLowerCase()}</button>`).join("")}</div></div>`;
-    const t = $(".tcard"); t.style.left = `${(innerWidth - t.offsetWidth) / 2}px`; t.style.top = `${Math.max(12, (innerHeight - t.offsetHeight) / 2)}px`;
     $('[data-tour="iniciar"]', capa).focus({ preventScroll: true });
   }
 

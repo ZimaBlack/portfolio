@@ -1,4 +1,4 @@
-import { iniciarDemo, esc, pesos, fecha, enDias, soloNumeros, avisar, card, dato, tag, lista, fila, boton, campo, area, interruptor } from "../assets/shell.js";
+import { iniciarDemo, esc, pesos, fecha, enDias, soloNumeros, avisar, card, dato, tag, lista, fila, boton, campo, area, interruptor } from "../assets/shell.js?v=2";
 
 const marca = { nombre: "Fuerza Norte", color: "#d4472b" };
 const packs = [
