@@ -15,10 +15,15 @@ let pedido, entro = false;
 const nuevo = () => ({ paso: 1, ids: [], promo: null, p: "", mes: hoy.slice(0, 7), dia: "", hora: "", cant: {}, datos: {} });
 pedido = nuevo();
 
-document.body.insertAdjacentHTML("afterbegin", `<div id="franja"><a href="../">← Demos</a><span>Datos ficticios</span><span class="modos"><a href="#/">Cliente</a><a href="#/admin">Salón</a></span></div><div id="pantalla"></div><div id="aviso" role="status"></div>`);
+document.body.insertAdjacentHTML("afterbegin", `<div id="franja"><a href="../">← Demos</a><span>Datos ficticios</span><span class="modos"><a href="#/">Cliente</a><a href="#/admin">Salón</a></span></div><div id="pantalla"></div><dialog id="demo-ventana" aria-labelledby="demo-titulo"><div class="demo-cabeza"><small>Demo</small><h2 id="demo-titulo">Esto es una prueba</h2></div><div class="demo-cuerpo"><p></p><button type="button">Seguir mirando</button><a href="../../#contacto">Lo quiero para mi salón</a></div></dialog>`);
 const caja = document.getElementById("pantalla");
-let reloj;
-const avisar = (t = "Es una demo: esta acción no se guarda.") => { const a = document.getElementById("aviso"); a.textContent = t; a.classList.add("ver"); clearTimeout(reloj); reloj = setTimeout(() => a.classList.remove("ver"), 2600); };
+const ventana = document.getElementById("demo-ventana");
+function avisar(texto = "Acá no se guarda ni se envía nada. En tu salón, esto funciona de verdad.") {
+  ventana.querySelector("p").textContent = texto;
+  if (!ventana.open) ventana.showModal();
+}
+// Se cierra con el botón, con Escape o tocando afuera.
+ventana.addEventListener("click", (e) => { if (e.target === ventana || e.target.closest("button")) ventana.close(); });
 
 // ---------- Marco: estilos y colores de cada pantalla capturada ----------
 const hojas = new Map();
