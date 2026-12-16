@@ -1,123 +1,226 @@
-import { iniciarDemo, esc, pesos, fecha, enDias, soloNumeros, avisar, card, dato, tag, lista, fila, boton, campo, area, interruptor } from "../assets/shell.js?v=2";
+// La demo vive en la memoria del navegador: al recargar vuelve al principio. Nada se envía a ningún lado.
+import { DATOS, HOY, PANTALLAS } from "./datos.js";
+import { contraste, realce, tonos, vecinos } from "./tono.js";
 
-const marca = { nombre: "Estudio Tijera", color: "#8c4a58" };
-const servicios = [
-  { id: "corte", n: "Corte", min: 45, precio: 12000, sena: 0, activo: true },
-  { id: "color", n: "Color", min: 120, precio: 38000, sena: 30, activo: true },
-  { id: "mechas", n: "Mechas", min: 150, precio: 52000, sena: 30, activo: true },
-  { id: "hidra", n: "Hidratación", min: 60, precio: 18000, sena: 0, activo: true },
-  { id: "alisado", n: "Alisado", min: 150, precio: 60000, sena: 30, activo: true },
-  { id: "peinado", n: "Peinado", min: 45, precio: 14000, sena: 0, activo: true },
-];
-const clientes = [
-  { id: "c1", n: "Sofía Ramírez", tel: "sofia@ejemplo.com", color: "Castaño cobrizo", formula: "6.4 + 20 vol, 35 min", largo: "Media melena en capas", alergia: "Amoníaco", nota: "Prefiere que no le corten el flequillo." },
-  { id: "c2", n: "Diego Fernández", tel: "diego@ejemplo.com", color: "Sin color", formula: "", largo: "Corto, degradé bajo", alergia: "", nota: "Café sin azúcar." },
-  { id: "c3", n: "Valeria Gómez", tel: "valeria@ejemplo.com", color: "Rubio ceniza", formula: "Decoloración + matiz 9.1", largo: "Largo recto", alergia: "", nota: "Cuero cabelludo sensible al calor." },
-];
-const yo = clientes[0];
-const horario = { desde: "09:00", hasta: "19:00", dias: [false, true, true, true, true, true, true] }; // domingo cerrado
-const aMin = (t) => { const [h, m] = String(t).split(":").map(Number); return h * 60 + (m || 0); };
-const hm = (m) => `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
-const abierto = (d) => horario.dias[enDias(d).getDay()];
-// Los próximos días hábiles, para que la demo nunca abra en un día cerrado.
-const habiles = () => Array.from({ length: 14 }, (_, i) => i).filter(abierto).slice(0, 5);
-const [D0 = 0, D1 = 1] = habiles();
-let n = 0;
-const turno = (dia, desde, cliente, ids, estado = "CONFIRMADO", sena = 0) => ({ id: `t${++n}`, dia, desde, cliente, ids, estado, sena, detalle: "" });
-const turnos = [turno(D0, 540, "Diego Fernández", ["corte"], "ATENDIDO"), turno(D0, 600, "Sofía Ramírez", ["color"], "CONFIRMADO", 11400), turno(D0, 900, "Valeria Gómez", ["hidra", "peinado"]), turno(D1, 660, "Valeria Gómez", ["mechas"], "CONFIRMADO", 15600), turno(-30, 600, "Sofía Ramírez", ["color", "corte"], "ATENDIDO", 11400)];
-const bloqueos = [{ dia: D0, desde: 780, hasta: 840 }, { dia: D1, desde: 780, hasta: 840 }];
-const mensajes = { confirmacion: "Hola {nombre}, tu turno de {servicio} quedó confirmado: {dia} a las {hora}.", recordatorio: "Hola {nombre}, te recordamos tu turno de mañana a las {hora}. Si no podés venir, cambialo desde la app.", cancelacion: "Hola {nombre}, cancelamos tu turno de {servicio}. Cuando quieras, reservá otro." };
-const textos = { portada: "Tu momento, sin llamadas", politica: "Podés cambiar o cancelar tu turno hasta 24 horas antes. Pasado ese plazo, la seña no se devuelve." };
-const BASE = { facturado: 824000, previsto: 396000, atendidos: 47 };
-const ui = { elegidos: [], dia: D0, hora: null, paso: 1, tel: yo.tel, nota: "", ultimo: null, mover: null, diaAgenda: D0, form: null, mNombre: "", mServ: "corte", mHora: "", bDesde: "17:00", bHasta: "18:00", cliente: "c1", ns: { n: "", min: "30", precio: "10000" }, plantilla: "recordatorio" };
+const D = DATOS;
+const esc = (t) => String(t ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const pesos = (c) => new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 }).format(c / 100);
+const foto = (id) => `img/${id || "muestra"}.webp`;
+const f = (dia, o) => new Intl.DateTimeFormat("es-AR", { timeZone: "UTC", ...o }).format(new Date(`${dia}T12:00:00Z`));
+const corta = (dia) => f(dia, { weekday: "short", day: "numeric", month: "short" }).replace(/\./g, "");
+const hoy = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Argentina/Mendoza" }).format(Date.now());
+const sumar = (dia, n) => new Date(Date.parse(`${dia}T12:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+const reservas = [];
+let pedido, entro = false;
+const nuevo = () => ({ paso: 1, ids: [], promo: null, p: "", mes: hoy.slice(0, 7), dia: "", hora: "", cant: {}, datos: {} });
+pedido = nuevo();
 
-const serv = (id) => servicios.find((s) => s.id === id);
-const res = (ids) => { const l = ids.map(serv); return { nombre: l.map((s) => s.n).join(" + "), min: l.reduce((a, s) => a + s.min, 0), precio: l.reduce((a, s) => a + s.precio, 0), sena: l.reduce((a, s) => a + Math.round((s.precio * s.sena) / 100), 0) }; };
-const ocupado = (dia, desde, min, menos) => !abierto(dia) || desde < aMin(horario.desde) || desde + min > aMin(horario.hasta) || turnos.some((t) => t.id !== menos && t.dia === dia && t.estado !== "CANCELADO" && desde < t.desde + res(t.ids).min && t.desde < desde + min) || bloqueos.some((b) => b.dia === dia && desde < b.hasta && b.desde < desde + min);
-const horas = () => { const a = aMin(horario.desde), b = aMin(horario.hasta); return Array.from({ length: Math.max(0, Math.floor((b - a) / 30)) }, (_, i) => a + i * 30); };
-const dia = (d) => (d === 0 ? "Hoy" : d === 1 ? "Mañana" : fecha(enDias(d)));
-const ficha = (nombre) => clientes.find((c) => c.n === nombre);
-const TAG = { CONFIRMADO: ["Confirmado", ""], ATENDIDO: ["Atendido", "ok"], AUSENTE: ["No vino", "bad"], CANCELADO: ["Cancelado", "bad"] };
-const estado = (t) => tag(...TAG[t.estado]);
-const armar = (texto, t) => texto.replaceAll("{nombre}", t.cliente.split(" ")[0]).replaceAll("{servicio}", res(t.ids).nombre.toLowerCase()).replaceAll("{dia}", dia(t.dia).toLowerCase()).replaceAll("{hora}", hm(t.desde));
-const dias = (accion, actual) => `<div class="chips">${habiles().map((d) => `<button type="button" class="option" aria-pressed="${actual === d}" data-accion="${accion}" data-id="${d}">${dia(d)}</button>`).join("")}</div>`;
-const horarios = (d, min, sel, accion, menos) => `<div class="chips">${horas().map((h) => `<button type="button" class="option" aria-pressed="${sel === h}" data-accion="${accion}" data-id="${h}" ${ocupado(d, h, min, menos) ? "disabled" : ""}>${hm(h)}</button>`).join("")}</div>`;
+document.body.insertAdjacentHTML("afterbegin", `<div id="franja"><a href="../">← Demos</a><span>Datos ficticios</span><span class="modos"><a href="#/">Cliente</a><a href="#/admin">Salón</a></span></div><div id="pantalla"></div><div id="aviso" role="status"></div>`);
+const caja = document.getElementById("pantalla");
+let reloj;
+const avisar = (t = "Es una demo: esta acción no se guarda.") => { const a = document.getElementById("aviso"); a.textContent = t; a.classList.add("ver"); clearTimeout(reloj); reloj = setTimeout(() => a.classList.remove("ver"), 2600); };
 
-function reservar() {
-  const r = res(ui.elegidos);
-  const pasos = `<span class="label">Paso ${ui.paso} de 3</span><div class="bar-line" style="margin:0 0 12px"><i style="width:${(ui.paso / 3) * 100}%"></i></div>`;
-  if (ui.paso === 4) { const t = turnos.find((x) => x.id === ui.ultimo); return `<div class="stack"><div class="alert ok">✓ ¡Turno confirmado!</div>${card("Tu turno", `<h3>${res(t.ids).nombre}</h3><span class="small">${dia(t.dia)} a las ${hm(t.desde)}</span><span class="small">${t.sena ? `Seña pagada: ${pesos(t.sena)}` : "Sin seña"}</span>`)}<span class="label">El correo que te llega</span><div class="mail">${esc(armar(mensajes.confirmacion, t))}</div><button type="button" class="btn" data-ir="cliente/turnos">Ver mis turnos</button>${boton("Reservar otro", "otra", "", "sec")}</div>`; }
-  if (ui.paso === 1) return `${pasos}<div class="stack" id="servicios">${servicios.filter((s) => s.activo).map((s) => `<button type="button" class="option" aria-pressed="${ui.elegidos.includes(s.id)}" data-accion="servicio" data-id="${s.id}"><span><b>${esc(s.n)}</b><span class="small">${s.min} min${s.sena ? ` · seña ${s.sena}%` : ""}</span></span><b>${pesos(s.precio)}</b></button>`).join("")}${card("", ui.elegidos.length ? `<h3>${r.nombre}</h3><span class="small">${r.min} minutos · ${pesos(r.precio)}</span><br>${boton("Elegir horario", "siguiente")}` : '<span class="small">Podés combinar varios servicios en un mismo turno.</span>')}</div>`;
-  if (ui.paso === 2) return `${pasos}<span class="label">Día</span>${dias("dia", ui.dia)}<span class="label">Horarios libres para ${r.min} min</span>${horarios(ui.dia, r.min, ui.hora, "hora")}<div class="row">${boton("Atrás", "atras", "", "sec")}${boton("Continuar", "siguiente", "", "", ui.hora === null ? "disabled" : "")}</div>`;
-  return `${pasos}<div class="stack">${card("Resumen", `<h3>${r.nombre}</h3><span class="small">${dia(ui.dia)} a las ${hm(ui.hora)} · ${r.min} min</span><p>Total: <b>${pesos(r.precio)}</b>${r.sena ? ` · seña ahora <b>${pesos(r.sena)}</b>` : ""}</p>`)}${card("Tus datos", `<h3>${esc(yo.n)}</h3>${campo("Correo", "tel", ui.tel)}${campo("¿Algo que debamos saber? (opcional)", "nota", ui.nota)}`)}<p class="small">${esc(textos.politica)}</p><div class="row">${boton("Atrás", "atras", "", "sec")}${boton(r.sena ? "Pagar seña (simulado)" : "Confirmar turno", "confirmar")}</div></div>`;
+// ---------- Marco: estilos y colores de cada pantalla capturada ----------
+const hojas = new Map();
+for (const h of new Set(Object.values(PANTALLAS).flatMap((p) => p.css))) {
+  const l = Object.assign(document.createElement("link"), { rel: "stylesheet", href: h, media: "not all" });
+  document.head.insertBefore(l, document.querySelector('link[href="demo.css"]'));
+  hojas.set(h, l);
+}
+function vestir(p) {
+  for (const [h, l] of hojas) l.media = p.css.includes(h) ? "all" : "not all";
+  const r = document.documentElement;
+  r.setAttribute("style", p.estilo);
+  for (const a of ["data-fluye", "data-adapta", "data-oscuro"]) r.toggleAttribute(a, p.attrs.includes(a));
+  r.className = p.clase;
+  document.body.className = p.cuerpo;
+}
+/** Igual que la app: el acento sale de la foto (o del color propio del servicio). */
+function pintar(img, tono) {
+  const r = document.documentElement;
+  if (!r.hasAttribute("data-adapta")) return;
+  const listo = () => {
+    const papel = r.style.getPropertyValue("--papel");
+    let par;
+    if (tono) par = vecinos(tono);
+    else { const c = document.createElement("canvas"); c.width = 48; c.height = 64; const x = c.getContext("2d", { willReadFrequently: true }); x.drawImage(img, 0, 0, 48, 64); par = tonos(x.getImageData(0, 0, 48, 64).data, 48, papel); }
+    if (!par) return;
+    const peor = (color) => Math.min(...par.map((y) => contraste(y, color)));
+    const claro = peor("#ffffff") >= peor("#000000");
+    const v = { "--acento": par[0], "--acento-a": par[0], "--acento-b": r.hasAttribute("data-fluye") ? par[1] : par[0], "--sobre-acento": claro ? "#ffffff" : "#000000", "--contra-acento": claro ? "#000000" : "#ffffff", "--destacado": peor(papel) >= 4.5 ? "var(--acento)" : "var(--tinta)", "--realce": realce(par[0], papel) };
+    for (const [k, x] of Object.entries(v)) r.style.setProperty(k, x);
+  };
+  if (img.complete && img.naturalWidth) listo(); else img.addEventListener("load", listo, { once: true });
 }
 
-const cliente = {
-  id: "cliente", titulo: "Cliente", persona: yo.n, tipo: "movil", vistas: [
-    { id: "inicio", titulo: "Inicio", icono: "🏠", nota: "La puerta de entrada: tu marca, el próximo turno y los servicios con sus precios.", dibujar: () => { const p = turnos.filter((t) => t.cliente === yo.n && t.estado === "CONFIRMADO" && t.dia >= 0).sort((a, b) => a.dia - b.dia || a.desde - b.desde)[0]; return `<div class="hero-app" id="portada"><h3>${esc(textos.portada)}</h3><span>${esc(marca.nombre)} · reservá cuando quieras</span><br><button type="button" class="btn" data-ir="cliente/reservar">Reservar turno</button></div><div class="stack">${p ? card("Tu próximo turno", `<h3>${res(p.ids).nombre}</h3><span class="small">${dia(p.dia)} a las ${hm(p.desde)}</span>`) : ""}${card("Servicios", lista(servicios.filter((s) => s.activo).map((s) => fila(esc(s.n), `${s.min} min`, `<b>${pesos(s.precio)}</b>`))))}</div>`; } },
-    { id: "reservar", titulo: "Reservar", icono: "📅", nota: "Tres pasos: servicios, día y hora, y confirmación. Solo aparecen los horarios realmente libres.", dibujar: reservar },
-    { id: "turnos", titulo: "Mis turnos", icono: "🗓️", nota: "El cliente cambia o cancela solo, según tu política. Vos no tenés que contestar mensajes.", dibujar: () => { const mios = turnos.filter((t) => t.cliente === yo.n); const prox = mios.filter((t) => t.estado === "CONFIRMADO" && t.dia >= 0); const m = ui.mover && turnos.find((t) => t.id === ui.mover); if (m) return `<span class="label">Cambiar ${res(m.ids).nombre}</span>${dias("dia", ui.dia)}${horarios(ui.dia, res(m.ids).min, null, "moverA", m.id)}${boton("Volver", "noMover", "", "sec")}`; return `<div class="stack">${prox.map((t) => card("Próximo", `<h3>${res(t.ids).nombre}</h3><span class="small">${dia(t.dia)} a las ${hm(t.desde)}</span><br><div class="row">${boton("Cambiar horario", "mover", t.id, "sm sec")}${boton("Cancelar", "cancelar", t.id, "sm sec")}</div>`)).join("") || card("", '<span class="small">No tenés turnos próximos.</span>')}${card("Historial", lista(mios.filter((t) => !prox.includes(t)).map((t) => fila(res(t.ids).nombre, t.dia < 0 ? fecha(enDias(t.dia)) : dia(t.dia), estado(t)))))}</div>`; } },
-    { id: "perfil", titulo: "Perfil", icono: "👤", nota: "Sus datos y preferencias de contacto. También puede entrar con un enlace que le llega por correo.", dibujar: () => `<div class="stack">${card("Mis datos", `<h3>${esc(yo.n)}</h3>${campo("Correo", "tel", ui.tel)}${boton("Guardar", "guardar")}`)}${card("Política de turnos", `<p>${esc(textos.politica)}</p>`)}</div>` },
-  ],
-};
+// ---------- Inicio: la vidriera capturada, con su carrusel ----------
+let giro;
+function vidriera() {
+  const pista = caja.querySelector(".pista");
+  if (!pista) return;
+  const laminas = [...pista.querySelectorAll(".lamina")];
+  const datos = [...D.promos.map((x) => ({ href: `#/reservar?promo=${x.id}`, tono: x.tono, titulo: x.titulo })), ...D.servicios.map((x) => ({ href: `#/reservar?s=${x.id}`, tono: x.tono, titulo: x.nombre }))];
+  const boton = caja.querySelector(".caminos .principal");
+  const puntos = caja.querySelector(".puntos");
+  if (puntos) puntos.innerHTML = `<div class="puntos-demo">${datos.map((x, i) => `<button type="button" data-ir="${i}" aria-label="${esc(x.titulo)}"></button>`).join("")}</div>`;
+  let viendo = 0, solo = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const marcar = (i) => {
+    viendo = i;
+    laminas.forEach((l, j) => l.classList.toggle("viendo", i === j));
+    puntos?.querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-current", String(i === j)));
+    boton.setAttribute("href", datos[i].href);
+    pintar(laminas[i].querySelector("img"), datos[i].tono);
+  };
+  const ir = (i) => { const n = (i + laminas.length) % laminas.length; marcar(n); pista.scrollTo({ left: n * pista.clientWidth, behavior: "smooth" }); };
+  let espera;
+  pista.addEventListener("scroll", () => { clearTimeout(espera); espera = setTimeout(() => { if (pista.scrollWidth > pista.clientWidth) marcar(Math.round(pista.scrollLeft / pista.clientWidth)); }, 120); });
+  laminas.forEach((l, i) => l.addEventListener("click", () => { if (i !== viendo) ir(i); }));
+  caja.querySelector('[aria-label="Anterior"]')?.addEventListener("click", () => ir(viendo - 1));
+  caja.querySelector('[aria-label="Siguiente"]')?.addEventListener("click", () => ir(viendo + 1));
+  puntos?.addEventListener("click", (e) => { if (e.target.dataset.ir) ir(Number(e.target.dataset.ir)); });
+  caja.querySelector(".vidriera").addEventListener("pointerdown", () => (solo = false));
+  clearInterval(giro);
+  giro = setInterval(() => { if (solo && pista.isConnected) ir(viendo + 1); }, 4500);
+  marcar(0);
+}
 
-const admin = {
-  id: "admin", titulo: "Administración", persona: "Peluquero y dueño", tipo: "panel", vistas: [
-    { id: "resumen", titulo: "Resumen", icono: "📊", grupo: "Mi día", nota: "Cómo viene el día y el mes, sin sacar cuentas.", dibujar: () => { const hoy = turnos.filter((t) => t.dia === D0 && t.estado !== "CANCELADO").sort((a, b) => a.desde - b.desde); const at = turnos.filter((t) => t.dia >= 0 && t.estado === "ATENDIDO"); const f = at.reduce((a, t) => a + res(t.ids).precio, 0); const p = turnos.filter((t) => t.dia >= 0 && t.estado === "CONFIRMADO").reduce((a, t) => a + res(t.ids).precio, 0); return `<div class="grid" id="numeros">${dato(`Turnos · ${dia(D0).toLowerCase()}`, hoy.length)}${dato("Atendidos en el mes", BASE.atendidos + at.length)}${dato("Facturado en el mes", pesos(BASE.facturado + f))}${dato("Previsto a fin de mes", pesos(BASE.previsto + p))}</div><div class="cols">${card(`Turnos · ${dia(D0).toLowerCase()}`, lista(hoy.map((t) => fila(`${hm(t.desde)} · ${esc(t.cliente)}`, res(t.ids).nombre, estado(t)))))}${card("Lo más pedido del mes", ["Corte:62", "Color:41", "Hidratación:28", "Mechas:17"].map((x) => { const [s, v] = x.split(":"); return `<div class="row" style="margin-top:10px"><span>${s}</span><b>${v}%</b></div><div class="bar-line"><i style="width:${v}%"></i></div>`; }).join(""))}</div>`; } },
-    { id: "agenda", titulo: "Agenda", icono: "✂️", grupo: "Mi día", nota: "Marcá quién vino, anotá a quien llama o bloqueá un rato. Las alergias aparecen destacadas.", dibujar: () => { const d = ui.diaAgenda; const items = [...turnos.filter((t) => t.dia === d && t.estado !== "CANCELADO").map((t) => ({ desde: t.desde, t })), ...bloqueos.filter((b) => b.dia === d).map((b) => ({ desde: b.desde, b }))].sort((a, b) => a.desde - b.desde); const form = ui.form === "turno" ? card(`Anotar turno · ${dia(d)}`, `${campo("Cliente", "mNombre", ui.mNombre)}<label class="field">Servicio<select class="input" data-entrada="mServ">${servicios.map((s) => `<option value="${s.id}" ${ui.mServ === s.id ? "selected" : ""}>${esc(s.n)}</option>`).join("")}</select></label><label class="field">Hora<select class="input" data-entrada="mHora"><option value="">Elegí</option>${horas().filter((h) => !ocupado(d, h, serv(ui.mServ).min)).map((h) => `<option value="${h}" ${ui.mHora === String(h) ? "selected" : ""}>${hm(h)}</option>`).join("")}</select></label><div class="row">${boton("Cancelar", "form", "", "sec")}${boton("Guardar", "guardarTurno")}</div>`) : ui.form === "bloqueo" ? card(`Bloquear · ${dia(d)}`, `${campo("Desde", "bDesde", ui.bDesde, 'type="time"')}${campo("Hasta", "bHasta", ui.bHasta, 'type="time"')}<div class="row">${boton("Cancelar", "form", "", "sec")}${boton("Bloquear", "guardarBloqueo")}</div>`) : card("Acciones", `<div class="stack">${boton("+ Anotar turno", "form", "turno")}${boton("Bloquear horario", "form", "bloqueo", "sec")}</div>`); return `${dias("diaAgenda", d)}<div class="cols"><div class="card" id="agenda">${lista(items.map(({ t, b }) => { if (b) return fila(`${hm(b.desde)} – ${hm(b.hasta)}`, "Horario bloqueado", tag("Bloqueado", "warn")); const r = res(t.ids), c = ficha(t.cliente); return fila(`${hm(t.desde)} · ${esc(t.cliente)}`, `${r.nombre} · ${r.min} min · ${pesos(r.precio)}${t.sena ? ` · seña ${pesos(t.sena)}` : ""}${c?.alergia ? ` ${tag(`Alergia: ${esc(c.alergia)}`, "bad")}` : ""}`, (t.estado === "CONFIRMADO" ? boton("Vino", "estado", `${t.id}|ATENDIDO`, "sm") + boton("No vino", "estado", `${t.id}|AUSENTE`, "sm sec") : estado(t)) + (c ? boton("Ficha", "verFicha", c.id, "sm sec") : "")); }), "Día libre por ahora.")}</div>${form}</div>`; } },
-    { id: "clientes", titulo: "Clientes", icono: "🧴", grupo: "Gestión", nota: "Color, fórmula, largo, alergias y cómo le gusta que lo atiendan. Más el historial de lo que le hiciste.", dibujar: () => { const c = clientes.find((x) => x.id === ui.cliente); const t = turnos.filter((x) => x.cliente === c.n); const k = (id, titulo) => campo(titulo, `f-${id}`, c[id]); return `<div class="chips">${clientes.map((x) => `<button type="button" class="option" aria-pressed="${x === c}" data-accion="cliente" data-id="${x.id}">${esc(x.n)}</button>`).join("")}</div><div class="cols"><div class="card" id="ficha">${c.alergia ? `<div class="alert">⚠️ Alergia: <b>${esc(c.alergia)}</b></div>` : ""}${k("color", "Color habitual")}${k("formula", "Fórmula")}${k("largo", "Largo y estilo")}${k("alergia", "Alergias o sensibilidades")}${k("nota", "Cómo le gusta que lo atiendan")}${boton("Guardar ficha", "guardar")}</div>${card("Historial", lista(t.map((x) => fila(res(x.ids).nombre, `${x.dia < 0 ? fecha(enDias(x.dia)) : dia(x.dia)} · ${hm(x.desde)}`, estado(x)))))}</div>`; } },
-    { id: "servicios", titulo: "Servicios", icono: "💈", grupo: "Gestión", nota: "Duración, precio y seña de cada servicio. Lo que cambiás acá se ve al reservar.", dibujar: () => `<div class="cols">${servicios.map((s) => card(esc(s.n), `${campo("Precio (pesos)", `p-${s.id}`, s.precio, 'inputmode="numeric"')}${campo("Duración (minutos)", `d-${s.id}`, s.min, 'inputmode="numeric"')}${campo("Seña (%)", `s-${s.id}`, s.sena, 'inputmode="numeric"')}${interruptor("Se puede reservar", "activar", s.id, s.activo)}`)).join("")}${card("Nuevo servicio", `${campo("Nombre", "ns-n", ui.ns.n, 'placeholder="Ej.: Barba"')}${campo("Duración (minutos)", "ns-min", ui.ns.min, 'inputmode="numeric"')}${campo("Precio (pesos)", "ns-precio", ui.ns.precio, 'inputmode="numeric"')}${boton("Agregar", "crear")}`)}</div>` },
-    { id: "horarios", titulo: "Horarios", icono: "⏰", grupo: "Gestión", nota: "Los días y horas de atención. Cerrá un día y deja de ofrecerse en la reserva.", dibujar: () => `<div class="cols">${card("Días de atención", ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"].map((t, i) => interruptor(t, "diaAbierto", i, horario.dias[i])).join(""))}${card("Horario", `${campo("Abre", "h-desde", horario.desde, 'type="time"')}${campo("Cierra", "h-hasta", horario.hasta, 'type="time"')}${boton("Guardar", "guardar")}`)}</div>` },
-    { id: "mensajes", titulo: "Mensajes", icono: "✉️", grupo: "Comunicación", nota: "El texto de cada correo lo escribís vos. Se completa solo con el nombre, el servicio y la hora.", dibujar: () => { const t = turnos.find((x) => x.cliente === yo.n && x.dia >= 0) ?? turnos[0]; return `<div class="chips">${[["confirmacion", "Confirmación"], ["recordatorio", "Recordatorio"], ["cancelacion", "Cancelación"]].map(([k, v]) => `<button type="button" class="option" aria-pressed="${ui.plantilla === k}" data-accion="plantilla" data-id="${k}">${v}</button>`).join("")}</div><div class="cols">${card("Texto", `${area("Podés usar {nombre}, {servicio}, {dia} y {hora}", "mensaje", mensajes[ui.plantilla])}${boton("Actualizar vista previa", "guardar")}`)}${card("Así le llega", `<div class="mail">${esc(armar(mensajes[ui.plantilla], t))}</div>`)}</div>`; } },
-    { id: "marca", titulo: "Marca", icono: "🎨", grupo: "Tu negocio", nota: "Cambiá el nombre o el color: toda la app se actualiza, también la del cliente.", dibujar: () => `<div class="cols">${card("Identidad", `${campo("Nombre del salón", "marca-nombre", marca.nombre, 'data-vivo maxlength="28"')}<label class="field">Color principal<input class="input" type="color" data-entrada="marca-color" data-vivo value="${marca.color}"></label>${campo("Frase de portada", "portada", textos.portada)}`)}${card("Vista previa", `<div class="hero-app"><h3>${esc(textos.portada)}</h3><span>${esc(marca.nombre)}</span></div>`)}</div>` },
-    { id: "legales", titulo: "Políticas", icono: "📄", grupo: "Tu negocio", nota: "La política de cambios y cancelaciones, y los textos legales que acepta el cliente.", dibujar: () => card("Política de turnos", `${area("Texto", "politica", textos.politica)}${boton("Publicar", "guardar")}`) },
-    { id: "config", titulo: "Configuración", icono: "⚙️", grupo: "Tu negocio", nota: "Qué está conectado. La puesta en marcha tiene un asistente paso a paso.", dibujar: () => card("Conexiones", lista([fila("Base de datos", "En tu servidor o en Airtable", tag("Listo", "ok")), fila("Mercado Pago", "Para cobrar señas", tag("Se conecta al instalar", "warn")), fila("Correo", "Confirmaciones y recordatorios", tag("Se conecta al instalar", "warn"))])) },
-    { id: "equipo", titulo: "Varios peluqueros", icono: "👥", grupo: "Tu negocio", proxima: true, nota: "Una agenda por persona y la opción “cualquiera disponible” al reservar.", dibujar: () => card("Equipo", lista([fila("Martín", "Corte y barba", tag("Ejemplo")), fila("Lucía", "Color y mechas", tag("Ejemplo"))])) },
-  ],
-};
+// ---------- Reserva ----------
+const PASOS = ["Servicio", "Día y hora", "Productos", "Confirmar"];
+const avance = (n) => `<ol class="avance" aria-label="Pasos">${PASOS.map((x, i) => `<li class="${i <= n ? "hecho" : ""}" style="--i:${i}">${x}</li>`).join("")}</ol>`;
+const promo = () => D.promos.find((x) => x.id === pedido.promo);
+const elegidos = () => pedido.ids.map((id) => D.servicios.find((x) => x.id === id));
+const titulo = () => promo()?.titulo ?? elegidos().map((x) => x.nombre).join(" + ");
+const minutos = () => elegidos().reduce((n, x) => n + x.duracionMin, 0);
+const total = () => promo()?.precio ?? elegidos().reduce((n, x) => n + x.precio, 0);
+const extra = () => D.productos.reduce((n, p) => n + p.precio * (pedido.cant[p.id] ?? 0), 0);
+const lienzo = () => { const x = elegidos().at(-1); return `<aside class="lienzo" aria-hidden="true"><img src="${foto(promo()?.foto || x?.foto || D.servicios[0].foto)}" alt="">${x ? `<p><b>${esc(titulo())}</b><small>${minutos()} min</small></p>` : ""}</aside>`; };
+const resumen = () => `<div class="tarjeta resumen"><div><b>${esc(titulo())}</b><p class="chico suave">${minutos()} min · ${pesos(total())}</p></div><span class="botones"><button type="button" class="insignia" data-paso="1">Cambiar</button></span></div>`;
+const posibles = () => D.equipo.filter((p) => elegidos().every((x) => x.profesionales.includes(p.id)));
+const HORAS = ["09:00", "09:30", "10:00", "10:30", "11:00", "11:30", "12:00", "15:00", "15:30", "16:00", "16:30", "17:00", "17:30", "18:00", "18:30", "19:00"];
+/** Unos horarios ya ocupados, distintos cada día, para que se vea como una agenda real. */
+const libres = (dia) => HORAS.filter((h, i) => (i * 7 + Number(dia.slice(8)) * 3) % 5 > 1 && (dia !== hoy || Date.parse(`${dia}T${h}:00-03:00`) > Date.now()) && !reservas.some((r) => r.dia === dia && r.hora === h));
+const abre = (dia) => dia >= hoy && dia <= sumar(hoy, 45) && new Date(`${dia}T12:00:00Z`).getUTCDay() !== 0 && libres(dia).length > 0;
+const conLo = (h) => { const t = Number(h.slice(0, 2)) * 60 + Number(h.slice(3)) + minutos(); return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`; };
 
-const acciones = {
-  servicio: (id) => { ui.elegidos = ui.elegidos.includes(id) ? ui.elegidos.filter((x) => x !== id) : [...ui.elegidos, id]; ui.hora = null; },
-  siguiente: () => { ui.paso++; }, atras: () => { ui.paso--; },
-  dia: (d) => { ui.dia = Number(d); ui.hora = null; }, hora: (h) => { ui.hora = Number(h); },
-  confirmar: () => { const r = res(ui.elegidos); if (ocupado(ui.dia, ui.hora, r.min)) { ui.paso = 2; ui.hora = null; return avisar("Ese horario ya no está libre. Elegí otro."); } const t = turno(ui.dia, ui.hora, yo.n, ui.elegidos, "CONFIRMADO", r.sena); turnos.push(t); Object.assign(ui, { ultimo: t.id, paso: 4, diaAgenda: t.dia }); avisar(r.sena ? "Seña acreditada (simulada) y turno confirmado." : "Turno confirmado."); },
-  otra: () => { Object.assign(ui, { elegidos: [], hora: null, paso: 1 }); },
-  cancelar: (id) => { turnos.find((t) => t.id === id).estado = "CANCELADO"; avisar("Turno cancelado: el horario quedó libre."); },
-  mover: (id) => { ui.mover = id; ui.dia = turnos.find((t) => t.id === id).dia; }, noMover: () => { ui.mover = null; },
-  moverA: (h) => { const t = turnos.find((x) => x.id === ui.mover); t.dia = ui.dia; t.desde = Number(h); ui.mover = null; avisar("Turno cambiado."); },
-  diaAgenda: (d) => { ui.diaAgenda = Number(d); ui.form = null; ui.mHora = ""; },
-  estado: (v) => { const [id, e] = v.split("|"); turnos.find((t) => t.id === id).estado = e; avisar(e === "ATENDIDO" ? "Atendido: suma a lo facturado." : "Marcado como ausente."); },
-  form: (f) => { ui.form = f || null; },
-  guardarTurno: () => { if (ui.mNombre.trim().length < 3 || !ui.mHora) return avisar("Completá el cliente y la hora."); turnos.push(turno(ui.diaAgenda, Number(ui.mHora), ui.mNombre.trim(), [ui.mServ])); Object.assign(ui, { form: null, mNombre: "", mHora: "" }); avisar("Turno anotado."); },
-  guardarBloqueo: () => { const a = aMin(ui.bDesde), b = aMin(ui.bHasta); if (!(a < b)) return avisar("La hora final tiene que ser posterior."); if (ocupado(ui.diaAgenda, a, b - a)) return avisar("Ese rato tiene un turno, un bloqueo o queda fuera de horario."); bloqueos.push({ dia: ui.diaAgenda, desde: a, hasta: b }); ui.form = null; avisar("Bloqueado: ya no se ofrece al reservar."); },
-  verFicha: (id) => { ui.cliente = id; return "admin/clientes"; }, cliente: (id) => { ui.cliente = id; },
-  activar: (id, el) => { serv(id).activo = el.checked; ui.elegidos = ui.elegidos.filter((x) => serv(x).activo); },
-  crear: () => { const nombre = ui.ns.n.trim(), min = soloNumeros(ui.ns.min), precio = soloNumeros(ui.ns.precio); if (nombre.length < 3 || !min || !precio) return avisar("Completá nombre, duración y precio."); servicios.push({ id: `x${Date.now()}`, n: nombre, min, precio, sena: 0, activo: true }); ui.ns.n = ""; avisar("Servicio agregado: ya se puede reservar."); },
-  diaAbierto: (i, el) => { if (!el.checked && horario.dias.filter(Boolean).length === 1) { el.checked = true; return avisar("Tiene que quedar al menos un día abierto."); } horario.dias[i] = el.checked; ui.dia = ui.diaAgenda = habiles()[0]; ui.hora = null; },
-  plantilla: (k) => { ui.plantilla = k; },
-  guardar: () => avisar("Guardado (en esta demo, hasta recargar la página)."),
-};
-const entradas = {
-  tel: (v) => { ui.tel = v; }, nota: (v) => { ui.nota = v; }, mNombre: (v) => { ui.mNombre = v; }, mServ: (v) => { ui.mServ = v; ui.mHora = ""; }, mHora: (v) => { ui.mHora = v; }, bDesde: (v) => { ui.bDesde = v; }, bHasta: (v) => { ui.bHasta = v; },
-  "ns-n": (v) => { ui.ns.n = v; }, "ns-min": (v) => { ui.ns.min = v; }, "ns-precio": (v) => { ui.ns.precio = v; },
-  "h-desde": (v) => { if (v) horario.desde = v; }, "h-hasta": (v) => { if (v) horario.hasta = v; },
-  mensaje: (v) => { mensajes[ui.plantilla] = v; }, politica: (v) => { textos.politica = v; }, portada: (v) => { textos.portada = v; },
-  "marca-nombre": (v) => { marca.nombre = v; }, "marca-color": (v) => { marca.color = v; },
-};
-for (const k of ["color", "formula", "largo", "alergia", "nota"]) entradas[`f-${k}`] = (v) => { clientes.find((c) => c.id === ui.cliente)[k] = v; };
-for (const s of servicios) { entradas[`p-${s.id}`] = (v) => { const x = soloNumeros(v); if (x) s.precio = x; }; entradas[`d-${s.id}`] = (v) => { const x = soloNumeros(v); if (x >= 15 && x <= 480) s.min = x; }; entradas[`s-${s.id}`] = (v) => { s.sena = Math.min(100, soloNumeros(v)); }; }
+const paso1 = () => `<h1>¿Qué te hacemos?</h1><fieldset class="junta"><legend>Promos</legend>${D.promos.map((x) => `<button type="button" class="tarjeta promo" data-promo="${x.id}"><span class="nombre"><b>${esc(x.titulo)}</b></span><span class="chico suave">${esc(x.nombres.join(" + "))}</span><span class="datos"><span class="chico suave">${x.duracionMin} min</span><span><s class="chico suave">${pesos(x.lista)}</s> <b>${pesos(x.precio)}</b></span></span></button>`).join("")}</fieldset><div class="pila">${lienzo()}${[...new Set(D.servicios.map((x) => x.categoria))].map((c) => `<fieldset class="junta"><legend>${esc(c)}</legend>${D.servicios.filter((x) => x.categoria === c).map((x) => `<label class="servicio"><input type="checkbox" data-servicio="${x.id}" ${pedido.ids.includes(x.id) ? "checked" : ""}><span class="tarjeta"><img src="${foto(x.foto)}" alt=""><span class="nombre"><b>${esc(x.nombre)}</b><i aria-hidden="true"></i></span><span class="datos"><span class="chico suave">${x.duracionMin} min</span><b>${x.desde ? '<small class="suave">desde </small>' : ""}${pesos(x.precio)}</b></span></span></label>`).join("")}</fieldset>`).join("")}<div class="barra">${avance(0)}${pedido.ids.length ? `<p class="chico" role="status"><b>${pesos(total())}</b> · ${minutos()} min</p><button type="button" class="boton acento" data-paso="2">Continuar</button>` : ""}</div></div>`;
 
-iniciarDemo({
-  marca, modos: [cliente, admin], acciones, entradas,
-  bienvenida: "Recorré la app completa de una peluquería: cómo reserva tu cliente y cómo lo administrás vos. Podés tocar todo: nada se guarda ni se cobra.",
-  tour: [
-    { modo: "cliente", vista: "inicio", sel: "#portada", titulo: "Así te encuentra tu cliente", texto: "Tu marca, tu próximo turno y la lista de servicios, en el celular." },
-    { modo: "cliente", vista: "reservar", sel: "#servicios", titulo: "Reserva sin llamadas", texto: "Elige uno o varios servicios; el sistema suma duración y precio y muestra solo horarios libres." },
-    { modo: "cliente", vista: "turnos", sel: ".tabbar", titulo: "Se gestiona solo", texto: "Desde “Mis turnos” cambia o cancela según tu política." },
-    { modo: "admin", vista: "resumen", sel: "#numeros", titulo: "Tu negocio de un vistazo", texto: "Turnos del día, lo facturado y lo previsto hasta fin de mes." },
-    { modo: "admin", vista: "agenda", sel: "#agenda", titulo: "La agenda de trabajo", texto: "Marcás quién vino, ves alergias y anotás turnos o descansos." },
-    { modo: "admin", vista: "clientes", sel: "#ficha", titulo: "La memoria de cada cliente", texto: "Color, fórmula y preferencias, siempre a mano." },
-    { modo: "admin", vista: "marca", sel: ".content .cols", titulo: "Con tu marca", texto: "Probá cambiar el nombre y el color: toda la app se transforma." },
-    { modo: "admin", vista: "resumen", sel: ".modes", titulo: "Cambiá de mirada cuando quieras", texto: "Saltá entre cliente y administración: lo que hacés en una se ve en la otra." },
-  ],
+function paso2() {
+  const hacen = posibles();
+  if (!pedido.dia) pedido.dia = Array.from({ length: 30 }, (_, i) => sumar(hoy, i)).find(abre);
+  const [a, m] = pedido.mes.split("-").map(Number);
+  const vacios = (new Date(Date.UTC(a, m - 1, 1)).getUTCDay() + 6) % 7;
+  const dias = Array.from({ length: new Date(Date.UTC(a, m, 0)).getUTCDate() }, (_, i) => `${pedido.mes}-${String(i + 1).padStart(2, "0")}`);
+  const persona = (id, clase, retrato, nombre, detalle) => `<button type="button" class="persona${clase}" aria-current="${pedido.p === id}" data-persona="${id}"><span class="retrato">${retrato}</span><span class="datos"><b>${esc(nombre)}</b><small>${esc(detalle)}</small></span></button>`;
+  const tijera = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm0 12a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM8.5 7.500 20 17M8.500 16.500 20 7"/></svg>';
+  const horas = libres(pedido.dia);
+  const momentos = [["Mañana", "00", "12"], ["Tarde", "12", "18"], ["Noche", "18", "24"]];
+  return `<h1>¿Cuándo venís?</h1>${resumen()}<section class="pila" aria-label="Con quién"><h2>¿Con quién?</h2><div class="equipo">${persona("", " cualquiera", tijera, "Cualquiera", "El primer lugar libre")}${hacen.map((x) => persona(x.id, "", x.foto ? `<img src="${foto(x.foto)}" alt="">` : esc(x.nombre[0]), x.nombre, x.especialidad)).join("")}</div></section>
+  <div class="calendario"><div class="mes"><h2>${f(`${pedido.mes}-15`, { month: "long" })}</h2><span>${pedido.mes > hoy.slice(0, 7) ? '<button type="button" class="icono" data-mes="-1" aria-label="Mes anterior">‹</button>' : '<span class="icono"></span>'}<button type="button" class="icono" data-mes="1" aria-label="Mes siguiente">›</button></span></div><div class="semana" aria-hidden="true">${["L", "M", "M", "J", "V", "S", "D"].map((x) => `<span>${x}</span>`).join("")}</div><div class="dias">${"<i></i>".repeat(vacios)}${dias.map((d) => abre(d) ? `<button type="button" data-dia="${d}" ${d === hoy ? "data-hoy" : ""} ${d === pedido.dia ? 'aria-current="date"' : ""}><b>${Number(d.slice(8))}</b></button>` : `<span ${d === hoy ? "data-hoy" : ""}><b>${Number(d.slice(8))}</b></span>`).join("")}</div></div>
+  <form class="pila" id="horarios">${momentos.map(([n, de, hasta]) => { const s = horas.filter((h) => h >= de && h < hasta); return s.length ? `<fieldset class="junta"><legend>${n}</legend><div class="opciones">${s.map((h) => `<label class="opcion"><input type="radio" name="inicio" data-hora="${h}" ${pedido.hora === h ? "checked" : ""}><span>${h}</span></label>`).join("")}</div></fieldset>` : ""; }).join("")}<div class="barra">${avance(1)}<p class="chico" role="status">${pedido.hora ? `<b>${corta(pedido.dia)}, ${pedido.hora} a ${conLo(pedido.hora)}</b>` : "Elegí un horario"}</p>${pedido.hora ? '<button type="button" class="boton acento" data-paso="3">Continuar</button>' : ""}</div></form>`;
+}
+
+const paso3 = () => `<h1>¿Sumás algo?</h1><p class="suave chico">Opcional. Se paga en el local.</p><div class="pila"><fieldset class="junta"><legend>Productos</legend><div class="productos">${D.productos.map((p) => { const n = pedido.cant[p.id] ?? 0; return `<div class="producto-paso${n ? " elegido" : ""}"><span class="foto">${p.foto ? `<img src="${foto(p.foto)}" alt="">` : '<svg viewBox="0 0 24 24" aria-hidden="true" style="width:40px;height:40px;fill:none;stroke:currentColor;stroke-width:1.5"><path d="M10 3h4v4h-4zM8 10a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v11H8z"/></svg>'}</span><b>${esc(p.nombre)}</b>${p.descripcion ? `<small class="suave">${esc(p.descripcion)}</small>` : ""}<span class="precio">${pesos(p.precio)}</span><span class="cantidad"><button type="button" data-prod="${p.id}" data-n="-1" ${n ? "" : "disabled"} aria-label="Sacar">−</button><b>${n}</b><button type="button" data-prod="${p.id}" data-n="1" aria-label="Sumar">+</button></span></div>`; }).join("")}</div></fieldset><div class="barra">${avance(2)}<p class="chico" role="status">${extra() ? `<b>${pesos(extra())}</b> en el local` : ""}</p><button type="button" class="boton acento" data-paso="4">${extra() ? "Continuar" : "Seguir sin productos"}</button></div></div>`;
+
+function paso4() {
+  const quien = D.equipo.find((x) => x.id === pedido.p);
+  const lineas = D.productos.filter((p) => pedido.cant[p.id]).map((p) => `${pedido.cant[p.id]} × ${p.nombre}`);
+  const campo = (et, n, tipo, v) => `<label class="campo"><span>${et}</span><input name="${n}" type="${tipo}" required value="${esc(v)}"></label>`;
+  return `<h1>Revisá y reservá</h1><div class="tarjeta detalle"><ul class="elecciones"><li><span><small>Servicio</small><b>${esc(titulo())}</b><span>${pesos(total())} · ${minutos()} min</span></span><button type="button" class="insignia" data-paso="1">Cambiar</button></li><li><span><small>Día y hora</small><b class="primera">${corta(pedido.dia)} · ${pedido.hora}</b></span><button type="button" class="insignia" data-paso="2">Cambiar</button></li><li>${quien?.foto ? `<img class="avatar grande" src="${foto(quien.foto)}" alt="">` : '<span class="avatar grande" aria-hidden="true">✂</span>'}<span><small>Te atiende</small><b>${esc(quien?.nombre ?? "Quien esté disponible")}</b></span></li><li><span><small>Productos</small><b>${esc(lineas.join(", ") || "Ninguno")}</b></span><button type="button" class="insignia" data-paso="3">Cambiar</button></li></ul><dl><div class="total"><dt>Total</dt><dd>${pesos(total() + extra())}</dd></div></dl></div>
+  <form class="formulario pila" id="confirmar"><div class="pila">${campo("Nombre y apellido", "nombre", "text", "Persona de Ejemplo")}${campo("Correo", "correo", "email", "persona@ejemplo.com")}${campo("Teléfono", "telefono", "tel", "261 000 0000")}</div><p class="suave chico">Pagás en el local. No escribas datos reales: es una demo.</p><div class="barra">${avance(3)}<button class="boton acento ancho">Reservar</button></div></form>`;
+}
+const listo = () => { const r = reservas.at(-1); return `<h1>¡Turno reservado!</h1><div class="tarjeta proximo"><p class="chico">${corta(r.dia)} · ${r.hora}</p><h2>${esc(r.titulo)}</h2><p>${esc(r.con)}</p></div><a class="boton acento ancho" href="#/admin">Ver cómo le llega al salón</a><a class="boton ancho" href="#/">Volver al inicio</a>`; };
+
+function reservar() {
+  const main = caja.querySelector("main");
+  main.innerHTML = `<div class="formulario pila">${[paso1, paso2, paso3, paso4, listo][pedido.paso - 1]()}</div>`;
+  const x = elegidos()[0];
+  if (x) pintar(Object.assign(new Image(), { src: foto(promo()?.foto || x.foto) }), promo()?.tono || x.tono);
+}
+const aPaso = (n) => { pedido.paso = n; reservar(); caja.querySelector("main").scrollTop = 0; };
+
+function alTocar(e) {
+  const t = e.target.closest("[data-paso], [data-promo], [data-persona], [data-dia], [data-mes], [data-prod]");
+  if (!t) return;
+  const d = t.dataset;
+  if (d.promo) { const x = D.promos.find((y) => y.id === d.promo); pedido = { ...nuevo(), promo: x.id, ids: [...x.servicios] }; return aPaso(2); }
+  if (d.paso) return aPaso(Number(d.paso));
+  if (d.persona !== undefined) pedido.p = d.persona;
+  if (d.dia) { pedido.dia = d.dia; pedido.hora = ""; }
+  if (d.mes) { const [a, m] = pedido.mes.split("-").map(Number); pedido.mes = new Date(Date.UTC(a, m - 1 + Number(d.mes), 1)).toISOString().slice(0, 7); }
+  if (d.prod) pedido.cant[d.prod] = Math.min(5, Math.max(0, (pedido.cant[d.prod] ?? 0) + Number(d.n)));
+  reservar();
+}
+function alCambiar(e) {
+  const d = e.target.dataset;
+  if (d.servicio) { pedido.promo = null; pedido.ids = e.target.checked ? [...pedido.ids, d.servicio] : pedido.ids.filter((x) => x !== d.servicio); pedido.hora = ""; reservar(); }
+  if (d.hora) { pedido.hora = d.hora; reservar(); }
+}
+
+// ---------- Cuenta y panel ----------
+const enHoy = (texto) => f(texto, { weekday: "long", day: "numeric", month: "long" });
+function actualizar() {
+  // La captura tiene la fecha del día en que se armó: se muestra la de hoy.
+  for (const el of caja.querySelectorAll("p, small, h2")) if (el.children.length === 0 && el.textContent.toLowerCase() === enHoy(HOY).toLowerCase()) el.textContent = enHoy(hoy).replace(/^./, (c) => c.toUpperCase());
+}
+function delSalon(ruta) {
+  if (!reservas.length || !["/admin", "/admin/agenda"].includes(ruta)) return;
+  const donde = caja.querySelector(".panel main") ?? caja.querySelector("main");
+  donde?.querySelector(".titulo-panel, .encabezado")?.insertAdjacentHTML("afterend", `<section class="tarjeta" style="margin:12px 0"><h2>Recién reservados desde la demo</h2>${reservas.map((r) => `<p><b>${corta(r.dia)} · ${r.hora}</b> — ${esc(r.titulo)} · ${esc(r.cliente)} · ${esc(r.con)}</p>`).join("")}</section>`);
+}
+
+// ---------- Rutas ----------
+function mostrar() {
+  clearInterval(giro);
+  const [ruta, q] = (location.hash.slice(1) || "/").split("?");
+  const consulta = new URLSearchParams(q);
+  const admin = ruta.startsWith("/admin");
+  let cual = ruta;
+  if (ruta === "/mi-cuenta" && !entro) cual = "/reservar";
+  const p = PANTALLAS[cual] ?? PANTALLAS["/"];
+  vestir(p);
+  caja.innerHTML = p.html;
+  for (const a of caja.querySelectorAll('a[href^="/"]')) a.setAttribute("href", `#${a.getAttribute("href")}`);
+  document.querySelectorAll("#franja .modos a").forEach((a) => a.toggleAttribute("aria-current", (a.getAttribute("href") === "#/admin") === admin));
+  if (ruta === "/reservar") {
+    if (consulta.get("s")) pedido = { ...nuevo(), paso: 2, ids: [consulta.get("s")] };
+    else if (consulta.get("promo")) { const x = D.promos.find((y) => y.id === consulta.get("promo")); pedido = { ...nuevo(), paso: 2, promo: x.id, ids: [...x.servicios] }; }
+    else if (pedido.paso === 5 || !q) pedido = nuevo();
+    reservar();
+  } else if (ruta === "/mi-cuenta" && !entro) {
+    caja.querySelector("main").innerHTML = `<div class="formulario pila ingreso"><h1>Tengo cuenta</h1><form class="pila" id="ingresar"><label class="campo"><span>Correo</span><input type="email" required value="clara@ejemplo.com"></label><label class="campo"><span>Contraseña</span><input type="password" required value="demo-demo-demo"></label><button class="boton acento ancho">Ingresar</button></form><p class="suave chico">En la demo entra con cualquier dato. No escribas contraseñas reales.</p></div>`;
+  }
+  if (ruta === "/") vidriera();
+  actualizar();
+  delSalon(ruta);
+  if (ruta !== "/reservar") { const m = caja.querySelector("main"); if (m) m.scrollTop = 0; }
+  scrollTo(0, 0);
+}
+
+caja.addEventListener("click", (e) => {
+  const a = e.target.closest("a");
+  const ruta = (location.hash.slice(1) || "/").split("?")[0];
+  if (a) {
+    const h = a.getAttribute("href") ?? "";
+    if (h.startsWith("#/")) {
+      const r = h.slice(1).split("?")[0];
+      if (!PANTALLAS[r] && !["/reservar", "/mi-cuenta"].includes(r)) { e.preventDefault(); avisar("Esa pantalla no está incluida en la demo."); }
+    } else if (!h.startsWith("#")) { e.preventDefault(); avisar("En la demo los enlaces externos no se abren."); }
+    return;
+  }
+  if (ruta === "/reservar") return alTocar(e);
+  const b = e.target.closest("button");
+  if (b && ruta !== "/" && !b.closest("#ingresar")) { e.preventDefault(); avisar(); }
 });
+caja.addEventListener("change", (e) => { if (location.hash.startsWith("#/reservar")) alCambiar(e); });
+caja.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (e.target.id === "confirmar") {
+    const quien = D.equipo.find((x) => x.id === pedido.p);
+    reservas.push({ dia: pedido.dia, hora: pedido.hora, titulo: titulo(), cliente: new FormData(e.target).get("nombre"), con: quien ? `Con ${quien.nombre}` : "Con quien esté disponible" });
+    return aPaso(5);
+  }
+  if (e.target.id === "ingresar") { entro = true; return mostrar(); }
+  if (e.target.closest("#pantalla") && !e.target.id) { if (location.hash.startsWith("#/admin/ingresar")) location.hash = "#/admin"; else avisar(); }
+});
+addEventListener("hashchange", mostrar);
+mostrar();
