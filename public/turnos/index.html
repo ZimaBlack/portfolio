@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de turnos para peluquerías y barberías · ZMA BLK</title>
+<meta name="description" content="Página de turnos con la marca de su salón y agenda del equipo en un solo lugar. Alojamiento, dominio y soporte incluidos. Planes y valores publicados.">
+<meta property="og:title" content="Sistema de turnos para peluquerías y barberías">
+<meta property="og:description" content="Menos mensajes. Más turnos. Planes desde $50.000 por mes.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f5f0e8">
+<link rel="preload" href="fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add("js")</script>
+<style>
+  @font-face { font-family: "Nunito Sans"; src: url(fonts/nunito-sans.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
+  /* El acento cambia de paleta con suavidad, como en el panel de la demo. */
+  @property --c  { syntax: "<color>"; inherits: true; initial-value: #e8502f; }
+  @property --c2 { syntax: "<color>"; inherits: true; initial-value: #ffb199; }
+  @property --cl { syntax: "<color>"; inherits: true; initial-value: #ff7a5c; }
+  :root {
+    --fondo: #f5f0e8; --papel: #fffdf9; --tinta: #141414; --suave: #6b665e; --linea: #e0d8ca;
+    --c: #e8502f; --c2: #ffb199; --cl: #ff7a5c; --r: 28px; --ancho: 1120px;
+    transition: --c 1.6s ease, --c2 1.6s ease, --cl 1.6s ease;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  html, body { overflow-x: clip; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 400 17px/1.6 "Nunito Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img, svg { display: block; max-width: 100%; }
+  img { height: auto; }
+  a { color: inherit; }
+  p { margin: 0; }
+  .caja { max-width: var(--ancho); margin: 0 auto; padding: 0 20px; }
+  section { padding: 72px 0; }
+  h1, h2, h3, h4 { margin: 0; line-height: 1.05; letter-spacing: -.03em; font-weight: 900; }
+  h1 { font-size: clamp(2.2rem, 8vw, 4.3rem); }
+  h2 { font-size: clamp(2rem, 6vw, 3.2rem); }
+  h3 { font-size: 1.2rem; letter-spacing: -.01em; }
+  .suave { color: var(--suave); }
+  .ojo { display: inline-block; font-size: .78rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--c); margin-bottom: 14px; }
+  .intro { margin-top: 16px; max-width: 60ch; color: var(--suave); font-size: 1.08rem; }
+  .marca-t { background: linear-gradient(transparent 62%, var(--c2) 62%); padding: 0 .06em; }
+  .nota { margin-top: 18px; font-size: .88rem; color: var(--suave); max-width: 70ch; }
+
+  /* Botones */
+  .btn { white-space: nowrap; --hueco: var(--c); display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 28px; border-radius: 999px; border: 0; font-family: inherit; font-size: .88rem; font-weight: 900; line-height: 1; letter-spacing: .08em; text-transform: uppercase; text-decoration: none; cursor: pointer; color: #fff; background: var(--tinta); transition: transform .15s, background .15s, color .15s; }
+  .btn:hover { transform: translateY(-2px); background: var(--c); }
+  .btn.sec { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 2px var(--tinta); }
+  .btn.sec:hover { background: var(--tinta); color: #fff; }
+  .btn.c { background: var(--c); }
+  .btn.c:hover { background: var(--tinta); }
+  .btn .ico { width: 26px; height: 26px; }
+  .btn:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible, button:focus-visible { outline: 3px solid var(--c); outline-offset: 3px; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  /* Cabecera */
+  header { position: sticky; top: 0; z-index: 10; background: #f5f0e8ee; backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
+  header .caja { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+  .marca { font-weight: 900; font-size: 1.1rem; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+  .marca span { color: var(--suave); font-weight: 600; }
+  header nav { display: none; gap: 26px; font-size: .92rem; font-weight: 800; }
+  header nav a { text-decoration: none; color: var(--suave); }
+  header nav a:hover { color: var(--tinta); }
+  header .btn { min-height: 42px; padding: 0 18px; font-size: .78rem; }
+
+  /* Teléfono con la demo en vivo adentro */
+  .tel { position: relative; z-index: 1; width: min(58vw, 230px); border-radius: 36px; padding: 7px; background: var(--tinta); box-shadow: 0 30px 60px #14141440; }
+  .pant { position: relative; overflow: hidden; border-radius: 30px; aspect-ratio: 390 / 800; background: #0e0e0e; container-type: inline-size; }
+  .pant .poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .pant iframe { position: absolute; left: 0; top: 0; width: 390px; height: 800px; border: 0; transform-origin: 0 0; background: #0e0e0e; opacity: 0; transition: opacity .6s; pointer-events: none; }
+  .pant.viva iframe { opacity: 1; }
+  .guia { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+  .anillo { position: absolute; left: 0; top: 0; width: 0; height: 0; border: 3px solid var(--c); border-radius: 16px; opacity: 0; transition: left .8s cubic-bezier(.22,.8,.2,1), top .8s cubic-bezier(.22,.8,.2,1), width .8s cubic-bezier(.22,.8,.2,1), height .8s cubic-bezier(.22,.8,.2,1), opacity .4s; }
+  .anillo::after { content: ""; position: absolute; inset: -9px; border: 2px solid var(--c); border-radius: 20px; opacity: 0; animation: latido 1.8s ease-out infinite; }
+  @keyframes latido { 0% { opacity: .7; transform: scale(.97); } 100% { opacity: 0; transform: scale(1.05); } }
+  .mano { position: absolute; left: 0; top: 0; width: 34px; height: 34px; margin: -6px 0 0 -8px; opacity: 0; transform: translate(260px, 640px); transition: transform 1s cubic-bezier(.22,.8,.2,1), opacity .4s; filter: drop-shadow(0 4px 6px #0006); }
+  .mano svg { width: 100%; height: 100%; }
+  .mano::before { content: ""; position: absolute; left: 3px; top: 0; width: 26px; height: 26px; border-radius: 50%; background: var(--c); opacity: 0; transform: scale(.2); }
+  .mano.toca::before { animation: toque .7s ease-out; }
+  @keyframes toque { 0% { opacity: .7; transform: scale(.2); } 100% { opacity: 0; transform: scale(2.1); } }
+
+  /* Entrada */
+  .hero { padding: 40px 0 56px; overflow: hidden; }
+  .hero .caja { display: grid; gap: 28px; }
+  .hero .lead { font-size: 1.18rem; color: var(--tinta); margin: 22px 0 28px; max-width: 46ch; }
+  .hero .condicion { margin-top: 22px; font-size: .92rem; color: var(--suave); max-width: 52ch; }
+  .escena { position: relative; display: grid; place-items: center; min-height: 420px; }
+  .escena::before { content: ""; position: absolute; width: min(86vw, 440px); aspect-ratio: 1; border-radius: 50%; background: var(--c); }
+  .escena::after { content: ""; position: absolute; width: 90px; aspect-ratio: 1; border-radius: 50%; background: var(--tinta); right: 6%; top: 6%; }
+  .flota { position: absolute; z-index: 2; display: flex; gap: 10px; align-items: center; padding: 12px 16px; border-radius: 18px; background: var(--papel); box-shadow: 0 14px 36px #14141433; font-size: .86rem; font-weight: 800; line-height: 1.25; animation: sube 6s ease-in-out infinite alternate; }
+  .flota b { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: #fff; font-size: .8rem; }
+  .flota small { display: block; font-weight: 600; color: var(--suave); }
+  .flota.a { left: 0; top: 20%; }
+  .flota.b { right: 0; bottom: 14%; animation-delay: -3s; }
+  @keyframes sube { to { transform: translateY(-8px); } }
+
+  /* Tiempo (fondo oscuro) */
+  .oscuro { background: var(--tinta); color: var(--fondo); }
+  .oscuro .ojo { color: var(--cl); }
+  .oscuro .intro { color: #cfc9be; }
+  .vs { margin-top: 32px; display: grid; gap: 14px; align-items: stretch; }
+  .vs .lado { border-radius: var(--r); padding: 26px 24px; background: #232323; }
+  .vs .lado.con { background: var(--c); color: #fff; }
+  .vs .icos { display: flex; gap: 10px; margin-bottom: 14px; }
+  .vs .ico { width: 48px; height: 48px; }
+  .vs small { display: block; font-size: .78rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; opacity: .75; margin-bottom: 6px; }
+  .vs b { display: block; font-size: clamp(2.4rem, 8vw, 3.6rem); line-height: 1; letter-spacing: -.03em; font-weight: 900; margin-bottom: 8px; }
+  .vs span { opacity: .88; }
+  .vs .flecha { display: none; place-items: center; font-size: 2rem; color: var(--cl); font-weight: 900; }
+  .oscuro .nota { color: #a8a39a; }
+
+  /* Qué ofrecemos: carrusel de tarjetas con íconos */
+  .car-cab { display: flex; align-items: end; justify-content: space-between; gap: 20px; }
+  .car-ctl { display: none; gap: 10px; }
+  .car-ctl button { width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--tinta); background: none; color: var(--tinta); font: 900 1.3rem/1 "Nunito Sans", system-ui, sans-serif; cursor: pointer; transition: background .15s, color .15s, opacity .15s; }
+  .car-ctl button:hover:not(:disabled) { background: var(--tinta); color: #fff; }
+  .car-ctl button:disabled { opacity: .3; cursor: default; }
+  .carrusel { display: flex; gap: 16px; margin: 32px -20px 0; padding: 6px 20px 24px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 20px; scrollbar-width: none; }
+  .carrusel::-webkit-scrollbar { display: none; }
+  .of { flex: 0 0 min(80vw, 320px); scroll-snap-align: start; display: flex; flex-direction: column; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: 28px 24px; }
+  .of .ic { display: grid; place-items: center; width: 60px; height: 60px; margin-bottom: 20px; border-radius: 20px; background: var(--c); color: #fff; }
+  .of .ic svg { width: 30px; height: 30px; }
+  .of h3 { margin-bottom: 8px; font-size: 1.3rem; }
+  .of p { color: #3a3732; }
+  .of .antes { margin-top: auto; padding-top: 16px; font-size: .86rem; color: var(--suave); }
+  .of .antes::before { content: ""; display: block; margin-bottom: 12px; border-top: 1px dashed var(--linea); }
+  .of.dest { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+  .of.dest p { color: #d6d1c6; }
+  .of.dest .ic { background: #fff; color: var(--tinta); }
+  .puntos { display: flex; gap: 8px; justify-content: center; margin-top: -4px; }
+  .puntos i { width: 8px; height: 8px; border-radius: 50%; background: var(--linea); transition: width .3s, background .3s; }
+  .puntos i.on { width: 26px; border-radius: 99px; background: var(--c); }
+
+  /* El sistema: recorrido guiado sobre la demo real */
+  .tour { margin-top: 36px; display: grid; gap: 22px; }
+  .tour-tel { display: grid; place-items: center; padding: 28px 0; border-radius: var(--r); background: var(--c2); transition: background 1.6s; }
+  .tour-tel .tel { width: min(62vw, 250px); }
+  .pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; align-content: start; }
+  .pasos li { position: relative; overflow: hidden; display: none; padding: 14px 18px 16px 62px; border-radius: 18px; border: 1px solid var(--linea); background: var(--papel); color: var(--suave); }
+  .pasos li.on { display: block; color: var(--tinta); border-color: var(--c); }
+  .pasos .n { position: absolute; left: 18px; top: 13px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--linea); color: var(--suave); font-size: .86rem; font-weight: 900; }
+  .pasos li.on .n { background: var(--c); color: #fff; }
+  .pasos b { display: block; padding-top: 4px; font-size: 1.02rem; line-height: 1.25; }
+  .pasos p { display: none; margin-top: 6px; color: #3a3732; }
+  .pasos li.on p { display: block; }
+  .pasos li.on::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--c); transform-origin: 0 50%; animation: llena 7.4s linear forwards; }
+  @keyframes llena { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .tour-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+  .tour-cta .btn { flex: 1 1 240px; max-width: 300px; }
+
+  /* Preguntas */
+  .filtros { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 24px; padding: 6px; background: var(--papel); border: 1px solid var(--linea); border-radius: 999px; }
+  .filtros button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: var(--suave); font: 800 .9rem "Nunito Sans", system-ui, sans-serif; cursor: pointer; }
+  .filtros button[aria-pressed=true] { background: var(--tinta); color: #fff; }
+  .faq { margin-top: 24px; display: grid; gap: 10px; max-width: 820px; }
+  .lista { display: grid; gap: 10px; padding: 0; margin: 20px 0 0; list-style: none; }
+  .lista li { display: flex; gap: 12px; align-items: flex-start; }
+  .lista li::before { content: "✓"; flex: none; display: grid; place-items: center; width: 22px; height: 22px; margin-top: 3px; border-radius: 50%; background: var(--c); color: #fff; font-size: .72rem; font-weight: 900; }
+  .lista li.no { color: var(--suave); }
+  .lista li.no::before { content: "–"; background: var(--linea); color: var(--suave); }
+  details { background: var(--papel); border: 1px solid var(--linea); border-radius: 20px; padding: 0 22px; }
+  summary { list-style: none; cursor: pointer; padding: 18px 0; font-weight: 800; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--c); }
+  details[open] summary::after { content: "–"; }
+  details > p { padding: 0 0 20px; color: #3a3732; }
+
+  /* Planes */
+  .conmut { display: inline-flex; flex-wrap: wrap; gap: 4px; margin-top: 28px; padding: 6px; background: var(--papel); border: 1px solid var(--linea); border-radius: 999px; }
+  .conmut button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: none; color: var(--suave); font: 800 .92rem "Nunito Sans", system-ui, sans-serif; cursor: pointer; }
+  .conmut button small { font: inherit; font-size: .78rem; color: var(--c); margin-left: 6px; }
+  .conmut button[aria-pressed=true] { background: var(--tinta); color: #fff; }
+  .conmut button[aria-pressed=true] small { color: var(--c2); }
+  .planes { display: grid; gap: 26px; margin-top: 32px; }
+  .plan { position: relative; display: flex; flex-direction: column; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: 32px 26px; }
+  .plan.dest { background: var(--tinta); color: var(--fondo); border-color: var(--tinta); }
+  .plan .etiqueta { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); padding: 6px 14px; border-radius: 999px; background: var(--c); color: #fff; font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+  .plan h3 { font-size: 1.5rem; color: var(--c); }
+  .plan .sub { color: var(--suave); margin-top: 4px; }
+  .plan.dest h3, .plan.dest .incluye { color: var(--cl); }
+  .plan.dest .sub, .plan.dest .suave, .plan.dest .total { color: #b9b4aa; }
+  .plan .mensual { margin-top: 18px; }
+  .plan .mensual b { font-size: 2.7rem; font-weight: 900; letter-spacing: -.03em; line-height: 1; }
+  .plan .chip { display: inline-block; margin-top: 14px; padding: 7px 14px; border-radius: 999px; background: var(--fondo); font-size: .88rem; font-weight: 700; }
+  .plan.dest .chip { background: #2a2a2a; color: #fff; }
+  .plan .chip b { font-weight: 900; }
+  .plan .total { margin-top: 12px; font-size: .88rem; color: var(--suave); }
+  .plan.dest .total b { color: #fff; }
+  .plan .incluye { margin-top: 18px; padding-top: 20px; border-top: 1px solid var(--linea); font-size: .76rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+  .plan.dest .incluye { border-color: #333; }
+  .plan .lista { margin-top: 14px; flex: 1; }
+  .plan .btn { margin-top: 24px; }
+  .plan.dest .btn { background: var(--c); }
+  .plan.dest .btn:hover { background: #fff; color: var(--tinta); }
+  .todos { margin-top: 28px; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: 26px 24px; }
+  .todos > p { text-align: center; font-size: .78rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
+  .todos ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 22px; }
+  .todos li { display: flex; gap: 14px; }
+  .todos svg { flex: none; width: 28px; height: 28px; color: var(--c); }
+  .todos b { display: block; }
+  .todos span { color: var(--suave); font-size: .92rem; }
+
+  /* Licencia de por vida */
+  .lic { margin-top: 32px; display: grid; gap: 28px; background: var(--c2); border-radius: var(--r); padding: 32px 26px; }
+  .lic .unico { display: inline-block; padding: 9px 20px; border-radius: 999px; background: var(--tinta); color: #fff; font-size: 1.1rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+  .lic .precio b { display: block; margin-top: 26px; font-size: 2.8rem; line-height: 1; font-weight: 900; letter-spacing: -.03em; }
+  .lic .extra { margin-top: 12px; }
+  .lic .extra b { font-weight: 900; }
+  .lic .btn { margin-top: 22px; }
+  .lic h3 { font-size: 1.05rem; }
+  .lic .lista li::before { background: var(--tinta); }
+  .lic .lista li.no { color: #4a3a34; }
+  .lic .lista li.no::before { background: #ffffff80; color: #4a3a34; }
+
+  /* Otro servicio */
+  .otro { display: grid; gap: 24px; align-items: center; padding: 36px 28px; border-radius: var(--r); background: var(--papel); border: 1px solid var(--linea); }
+  .otro .btn { --hueco: var(--tinta); justify-self: start; }
+  .otro .btn:hover { --hueco: var(--c); }
+
+  /* Comparativa: los dos modelos, en tiempo real */
+  .insignias { position: absolute; top: -26px; left: 50%; z-index: 4; display: flex; gap: 6px; transform: translateX(-50%); }
+  .insignias .ico { width: 52px; height: 52px; border-radius: 14px; box-shadow: 0 8px 20px #0009, 0 0 0 3px var(--tinta); }
+  .comp { position: relative; margin-top: 72px; display: grid; gap: 28px; justify-items: center; }
+  .comp-col { position: relative; display: grid; justify-items: center; gap: 16px; width: 100%; }
+  .comp .tel { width: min(64vw, 250px); background: #2b2b2b; box-shadow: 0 30px 80px #000a, 0 0 0 1px #444; }
+  .medidor { display: flex; gap: 28px; justify-content: center; text-align: center; }
+  .medidor b { display: block; font-size: 2.4rem; line-height: 1; font-weight: 900; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+  .medidor span { display: block; margin: 4px auto 0; max-width: 14ch; font-size: .82rem; color: #a8a39a; line-height: 1.25; }
+  .comp-col.con .medidor b { color: var(--cl); }
+  .chatv { position: absolute; inset: 0; display: flex; flex-direction: column; background: #0e1519; }
+  .ch-cab { display: flex; align-items: center; gap: 3cqw; padding: 9cqw 4cqw 3cqw; background: #1a2329; color: #fff; font-size: 4cqw; line-height: 1.2; }
+  .ch-cab small { display: block; font-size: 3cqw; color: #8fa3ad; }
+  .ch-cab .av { display: grid; place-items: center; width: 9.5cqw; height: 9.5cqw; border-radius: 50%; background: var(--c); font-weight: 900; }
+  .ch-cuerpo { flex: 1; display: flex; flex-direction: column; gap: 2cqw; padding: 3cqw; overflow: hidden; }
+  .m { position: relative; margin: 0; max-width: 84%; padding: 2cqw 3cqw 1.6cqw; border-radius: 3cqw; font-size: 3.5cqw; line-height: 1.25; color: #fff; opacity: 0; transform: translateY(3cqw) scale(.96); transition: opacity .5s ease, transform .6s cubic-bezier(.22,.8,.2,1); }
+  .m-in { align-self: flex-start; background: #26323a; border-top-left-radius: 1cqw; }
+  .m-out { align-self: flex-end; background: #0f6b57; border-top-right-radius: 1cqw; }
+  .m.on, .m.tipea { opacity: 1; transform: none; }
+  .hoja { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fff; color: #1b2a22; opacity: 0; transform: translateY(4cqw); transition: opacity .5s ease, transform .6s cubic-bezier(.22,.8,.2,1); pointer-events: none; }
+  .hoja.ver { opacity: 1; transform: none; }
+  .hj-cab { display: flex; align-items: center; gap: 2.4cqw; padding: 9cqw 3.5cqw 2.6cqw; background: #1d6f42; color: #fff; font-size: 3.6cqw; }
+  .hj-cab .ico { width: 6cqw; height: 6cqw; }
+  .hj-tab { width: calc(100% - 7cqw); margin: 3.5cqw; border-collapse: collapse; table-layout: fixed; font-size: 3.4cqw; }
+  .hj-tab th, .hj-tab td { height: 9cqw; padding: 0 1.6cqw; border: 1px solid #d3d8d5; text-align: left; white-space: nowrap; overflow: hidden; transition: background .3s; }
+  .hj-tab thead th, .hj-tab tbody th { background: #eef3f0; font-weight: 800; }
+  .hj-tab tbody th { width: 15cqw; }
+  .hj-tab tr.rev th, .hj-tab tr.rev td { background: #fff1a8; }
+  .hj-tab td.libre { background: #c9efd3 !important; box-shadow: inset 0 0 0 .6cqw #1d6f42; font-weight: 800; }
+  .hj-pie { margin: 0 3.5cqw; font-size: 3.4cqw; color: #4a5a50; }
+  .chatv.der { z-index: 1; transition: opacity .6s ease; }
+  .chatv.fuera { opacity: 0; pointer-events: none; }
+  .m .enlace { display: block; margin-top: .8cqw; color: #7fc4ff; text-decoration: underline; word-break: break-all; }
+  .comp-col.ida .chatv, .comp-col.ida .hoja { filter: grayscale(1) brightness(.55); transition: filter .6s ease; }
+  .se-fue { position: absolute; left: 50%; top: 50%; z-index: 5; padding: 3.4cqw 5cqw; border-radius: 4cqw; background: #fff; color: #141414; font-size: 4.4cqw; font-weight: 900; text-align: center; box-shadow: 0 2cqw 6cqw #000a; opacity: 0; transform: translate(-50%, -50%) scale(.9); transition: opacity .5s ease, transform .5s ease; pointer-events: none; }
+  .comp-col.ida .se-fue { opacity: 1; transform: translate(-50%, -50%); }
+  .resultado { margin: 36px auto 0; max-width: 58ch; text-align: center; font-size: 1.1rem; font-weight: 800; color: #fff; opacity: 0; transition: opacity .6s ease; }
+  .resultado.ver { opacity: 1; }
+  .m .h { display: block; margin-top: .6cqw; text-align: right; font-style: normal; font-size: 2.5cqw; color: #ffffff99; }
+  .m .pt { display: none; gap: 1.2cqw; padding: 1.4cqw .6cqw; }
+  .m .pt i { width: 2cqw; height: 2cqw; border-radius: 50%; background: #9fb3bd; animation: punto 1s ease-in-out infinite; }
+  .m .pt i:nth-child(2) { animation-delay: .15s; } .m .pt i:nth-child(3) { animation-delay: .3s; }
+  @keyframes punto { 0%, 60%, 100% { transform: translateY(0); opacity: .5; } 30% { transform: translateY(-1.2cqw); opacity: 1; } }
+  .m.tipea .pt { display: flex; }
+  .m.tipea .tx, .m.tipea .h { display: none; }
+  html:not(.js) .m { opacity: 1; transform: none; }
+
+  /* Cierre */
+  .cierre { background: var(--c); color: #fff; text-align: center; transition: background 1.6s; }
+  .cierre h2 { font-size: clamp(2.6rem, 10vw, 5.2rem); line-height: .98; }
+  .cierre h2 em { font-style: normal; color: var(--tinta); }
+  .cierre .sub { margin: 18px auto 0; font-size: 1.12rem; max-width: 40ch; }
+  .cierre .acciones { margin-top: 28px; justify-content: center; }
+  .cierre .btn { --hueco: var(--tinta); background: var(--tinta); min-height: 60px; padding: 0 32px; }
+  .cierre .btn:hover { --hueco: #fff; background: #fff; color: var(--tinta); }
+  .cierre .sec { background: transparent; color: #fff; box-shadow: inset 0 0 0 2px #fffa; }
+  .cierre .sec:hover { background: #fff; color: var(--tinta); }
+
+  footer { padding: 36px 0 110px; color: var(--suave); font-size: .88rem; border-top: 1px solid var(--linea); }
+  footer .caja { display: grid; gap: 10px; }
+  [hidden] { display: none !important; }
+
+  /* Barra fija en el celular */
+  .barra { position: fixed; z-index: 20; left: 12px; right: 12px; bottom: max(12px, env(safe-area-inset-bottom)); transform: translateY(140%); transition: transform .3s; }
+  .barra.ver { transform: none; }
+  .barra .btn { width: 100%; box-shadow: 0 10px 30px #14141459; background: var(--c); }
+
+  .mv { display: none; }
+  @media (max-width: 899px) { #comparativa { display: none; } }
+  @media (max-width: 639px) {
+    .dk { display: none; } .mv { display: inline; }
+    body { font-size: 16px; line-height: 1.5; }
+    section { padding: 52px 0; }
+    .caja { padding: 0 18px; }
+    h2 { font-size: clamp(1.75rem, 7.4vw, 2.2rem); line-height: 1.08; }
+    .ojo { margin-bottom: 10px; font-size: .72rem; }
+    .intro { margin-top: 12px; font-size: 1rem; }
+    .hero { padding: 28px 0 40px; }
+    .hero .lead { margin: 16px 0 22px; font-size: 1.02rem; }
+    .hero .condicion { margin-top: 16px; font-size: .86rem; }
+    .vs .lado { padding: 22px 20px; }
+    .of { padding: 22px 20px; }
+    .of h3 { font-size: 1.15rem; }
+    .of .ic { width: 52px; height: 52px; margin-bottom: 14px; }
+    .of .antes { display: none; }
+    .plan { padding: 26px 20px; }
+    .lic, .otro { padding: 26px 20px; }
+    summary { padding: 15px 0; font-size: .96rem; }
+    details { padding: 0 18px; }
+    .cierre h2 { font-size: clamp(2.3rem, 11vw, 3rem); }
+    .cierre .sub { font-size: 1.02rem; }
+    .pasos li { padding: 12px 14px 14px 54px; }
+    .nota { font-size: .8rem; }
+    footer { font-size: .8rem; }
+  }
+  @media (max-width: 420px) { .btn { padding: 0 20px; font-size: .8rem; letter-spacing: .04em; } .cierre .btn { padding: 0 22px; } }
+  @media (min-width: 640px) { .car-ctl { display: flex; } }
+
+  @media (min-width: 900px) {
+    section { padding: 104px 0; }
+    header nav { display: flex; }
+    .hero { padding: 72px 0 88px; }
+    .hero .caja { grid-template-columns: 1.15fr .85fr; align-items: center; gap: 48px; }
+    .escena { min-height: 560px; }
+    .escena::before { width: 500px; }
+    .tel { width: 270px; }
+    .flota.a { left: -4%; }
+    .flota.b { right: -2%; }
+    .vs { grid-template-columns: 1fr 60px 1fr; }
+    .vs .flecha { display: grid; }
+    .tour { grid-template-columns: 400px 1fr; column-gap: 56px; align-items: center; }
+    .tour-tel { padding: 40px 0; }
+    .tour-tel .tel { width: 280px; }
+    .pasos li { display: block; }
+    .planes { grid-template-columns: repeat(3, 1fr); }
+    .plan.dest { transform: translateY(-10px); }
+    .todos ul { grid-template-columns: repeat(4, 1fr); }
+    .lic { grid-template-columns: 1fr 1.2fr; gap: 56px; padding: 44px; align-items: start; }
+    .comp { grid-template-columns: auto auto; justify-content: center; column-gap: 88px; align-items: start; }
+    .comp .tel { width: 270px; }
+    .otro { grid-template-columns: 1fr auto; gap: 40px; padding: 48px; }
+    .barra { display: none; }
+    footer { padding-bottom: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Íconos. Dibujos propios; los de WhatsApp y Excel solo sirven para identificar las herramientas de uso habitual. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-whatsapp" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#25D366"/><path d="M16 6.5a9.5 9.5 0 0 0-8.1 14.4L6.6 25.4l4.6-1.2A9.5 9.5 0 1 0 16 6.5z" fill="none" stroke="#fff" stroke-width="1.9" stroke-linejoin="round"/><path d="M12.6 11.7c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.4 0 .6.5 1 1.5 1.9 2.6 2.4.2.1.4.1.6-.1l.7-.8c.2-.2.4-.3.7-.2l1.7.8c.3.1.4.3.4.6-.1.9-.9 1.8-1.9 1.9-.9.1-2.1-.1-3.7-1-2-1.1-3.2-2.8-3.7-4-.4-1.100-.2-2.3.4-3.4z" fill="#fff"/></symbol>
+  <!-- Versión sólida: el globo lleno y el teléfono calado con el color del botón -->
+  <symbol id="i-wa-solido" viewBox="4 4 24 24"><path d="M16 5.2a10.300 10.300 0 0 0-8.800 15.600L5.800 26l5.300-1.400A10.300 10.300 0 1 0 16 5.200z" fill="currentColor"/><path d="M12.600 11.700c.3-.6.6-.6.9-.6h.6c.2 0 .4 0 .6.5l.8 1.900c.1.300 0 .500-.1.700l-.6.700c-.1.200-.2.400 0 .600.500 1 1.500 1.900 2.600 2.400.2.100.4.100.6-.1l.7-.8c.2-.2.4-.3.7-.2l1.700.8c.3.1.4.3.4.6-.1.9-.9 1.800-1.900 1.900-.9.1-2.100-.1-3.700-1-2-1.100-3.200-2.800-3.700-4-.4-1.100-.2-2.300.4-3.400z" fill="var(--hueco, #000)"/></symbol>
+  <symbol id="i-excel" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#1D6F42"/><path d="M8 7h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z" fill="none" stroke="#fff" stroke-width="1.5" opacity=".55"/><path d="M7 12.5h18M7 17.5h18M13 7v18" stroke="#fff" stroke-width="1.2" opacity=".45"/><path d="M15 12l6.5 8M21.500 12L15 20" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <!-- Rayo: automatización -->
+  <symbol id="i-rayo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M18.500 4 8 18h7.200L13 28l11-15h-7.300z" fill="var(--c, #e8502f)"/></symbol>
+  <!-- Íconos de las tarjetas -->
+  <symbol id="n-turno" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.500 10h17M9 15l2 2 4-4"/></symbol>
+  <symbol id="n-agenda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></symbol>
+  <symbol id="n-clientes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.500" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2.200"/><path d="M5.500 17c.5-2 2-3 3.500-3s3 1 3.500 3M14.500 10h4M14.500 13.500h3"/></symbol>
+  <symbol id="n-avisos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 20.500a2.200 2.200 0 0 0 4 0"/></symbol>
+  <symbol id="n-premios" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="9" width="17" height="4" rx="1"/><path d="M5 13v7h14v-7M12 9v11M12 9C10 9 8 8 8 6.500S9.500 4 12 9zM12 9c2 0 4-1 4-2.500S14.500 4 12 9z"/></symbol>
+  <symbol id="n-cobros" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="5.500" width="19" height="13" rx="3"/><path d="M2.500 10h19M6.500 15h4"/></symbol>
+  <symbol id="n-imagen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.500a8.500 8.500 0 1 0 0 17c1.500 0 2-1 1.500-2s0-2.500 1.500-2.500h2a3.500 3.500 0 0 0 3.500-3.500C20.500 7 16.700 3.500 12 3.500z"/><circle cx="8" cy="11" r="1"/><circle cx="11" cy="7.500" r="1"/><circle cx="15.500" cy="8" r="1"/></symbol>
+  <symbol id="n-cuentas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.500" r="3.200"/><path d="M3.500 19c.6-3 3-4.700 5.500-4.700s4.900 1.700 5.500 4.700M16 5.500a3 3 0 0 1 0 6M18 14.600c1.600.6 2.700 2 3 4.400"/></symbol>
+  <symbol id="n-app" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M12 18.500h.01M12 7v6M9.500 10.800 12 13.300l2.500-2.500"/></symbol>
+  <symbol id="n-candado" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.500" y="10.500" width="15" height="10" rx="2.500"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2.500"/></symbol>
+  <symbol id="i-host" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></symbol>
+  <symbol id="i-llave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17v3h3l5.500-5.500a4 4 0 0 0 5-5l-2.500 2.500-2.500-.5-.5-2.500z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+  <symbol id="i-datos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/></symbol>
+  <symbol id="i-mano" viewBox="0 0 24 24"><path d="M5 3l14 7.500-6.200 1.800L10.500 19z" fill="#fff" stroke="#141414" stroke-width="1.600" stroke-linejoin="round"/></symbol>
+</svg>
+
+<header>
+  <div class="caja">
+    <a class="marca" href="#" data-marca>ZMA BLK <span>· Turnos</span></a>
+    <nav aria-label="Secciones">
+      <a href="#ofrecemos">Qué ofrecemos</a>
+      <a href="#sistema">El sistema</a>
+      <a href="#planes">Planes</a>
+      <a href="#licencia">Licencia</a>
+      <a href="#preguntas">Preguntas</a>
+    </nav>
+    <a class="btn" href="#contacto" data-evento="cabecera">Consultar</a>
+  </div>
+</header>
+
+<main>
+  <!-- 1. Qué es, para qué sirve, qué hacer -->
+  <section class="hero">
+    <div class="caja">
+      <div>
+        <span class="ojo">Sistema de turnos para peluquerías y barberías</span>
+        <h1 id="titular">Su agenda no debería quitarle <span class="marca-t">tiempo</span> ni dinero.</h1>
+        <script>
+          // El titular cambia en cada carga (sin repetir el de la visita anterior)
+          (function () {
+            var t = [
+              'Su agenda no debería quitarle <span class="marca-t">tiempo</span> ni dinero.',
+              'Deje de ser el <span class="marca-t">bot recepcionista</span> de su negocio.',
+              '¿Su agenda le está robando el <span class="marca-t">día de trabajo</span>?',
+              'Agendar un turno no debería tomar más tiempo que <span class="marca-t">el turno mismo</span>.'
+            ], i = Math.floor(Math.random() * t.length), ult = -1;
+            try { ult = Number(localStorage.getItem("titular")); if (i === ult) i = (i + 1 + Math.floor(Math.random() * (t.length - 1))) % t.length; localStorage.setItem("titular", i); } catch (e) {}
+            document.getElementById("titular").innerHTML = t[i];
+          })();
+        </script>
+        <p class="lead"><span class="dk">Una página de turnos con el nombre, los colores y las fotos de su salón, y un sistema que administra su agenda y reúne al equipo y a sus clientes en un solo lugar.</span><span class="mv">Su página de turnos con su marca, y una agenda para todo el equipo y sus clientes.</span></p>
+        <div class="acciones">
+          <a class="btn c" href="#planes" data-evento="hero_planes">Ver planes</a>
+          <a class="btn sec" href="#sistema" data-evento="hero_sistema">Ver el sistema</a>
+        </div>
+        <p class="condicion"><span class="dk">Para equipos y profesionales autónomos. Alojamiento y dominio incluidos según el plan elegido.</span><span class="mv">Para equipos y autónomos. Alojamiento y dominio incluidos.</span></p>
+      </div>
+      <div class="escena" aria-hidden="true">
+        <div class="tel"><div class="pant" id="hero-pant" data-ruta="#/"><img class="poster" src="img/inicio.webp" width="390" height="800" alt="" fetchpriority="high"></div></div>
+        <div class="flota a"><b>✓</b><span>Turno confirmado<small>Sábado · 11:00</small></span></div>
+        <div class="flota b"><b>✓</b><span>Reserva hecha<small>Sin mensajes de por medio</small></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Tiempo: de WhatsApp y planillas a cortes -->
+  <section class="oscuro" id="tiempo">
+    <div class="caja">
+      <span class="ojo">Tiempo</span>
+      <h2><span class="dk">De WhatsApp y planillas de Excel, a una agenda única y automatizada.</span><span class="mv">De WhatsApp y Excel a una agenda automática.</span></h2>
+      <p class="intro"><span class="dk">Las horas que hoy se van en coordinar turnos, convertidas en cortes.</span><span class="mv">Las horas de coordinar, convertidas en cortes.</span></p>
+      <div class="vs">
+        <div class="lado">
+          <div class="icos"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><svg class="ico" aria-hidden="true"><use href="#i-excel"/></svg></div>
+          <small>Hoy, con WhatsApp y planilla</small>
+          <b>14,4 h al mes</b>
+          <span><span class="dk">dedicadas a coordinar turnos por mensajes</span><span class="mv">coordinando turnos por mensajes</span></span>
+        </div>
+        <div class="flecha" aria-hidden="true">→</div>
+        <div class="lado con">
+          <div class="icos"><svg class="ico" aria-hidden="true"><use href="#i-rayo"/></svg></div>
+          <small>Con Turnos</small>
+          <b>≈ 11 cortes</b>
+          <span><span class="dk">es lo que entra en las 8,7 h que dejarían de ir a coordinar si 6 de cada 10 clientes reservan solos.</span><span class="mv">caben en las 8,7 h que se liberan si 6 de cada 10 reservan solos.</span></span>
+        </div>
+      </div>
+      <p class="nota">Estimación de referencia: 40 turnos por semana, 5 minutos de gestión por turno y cortes de 45 minutos.</p>
+    </div>
+  </section>
+
+  <!-- 3. Qué ofrecemos: carrusel -->
+  <section id="ofrecemos">
+    <div class="caja">
+      <div class="car-cab">
+        <div>
+          <span class="ojo">Qué ofrecemos</span>
+          <h2>Todo lo que hoy hace a mano, resuelto.</h2>
+        </div>
+        <div class="car-ctl"><button type="button" id="car-prev" aria-label="Anterior">←</button><button type="button" id="car-sig" aria-label="Siguiente">→</button></div>
+      </div>
+      <div class="carrusel" id="carrusel" tabindex="0" role="region" aria-label="Qué ofrecemos">
+        <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-turno"/></svg></div><h3>Pedir un turno</h3><p><span class="dk">Sin idas y vueltas ni logística compleja: sus clientes eligen servicio, día y hora sin que usted ni su equipo se ocupen de esta gestión.</span><span class="mv">Sus clientes eligen servicio, día y hora sin escribirle.</span></p><p class="antes">Hoy: ida y vuelta de mensajes.</p></article>
+        <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-agenda"/></svg></div><h3>Disponibilidad</h3><p><span class="dk">El sistema controla su agenda y solo muestra los servicios y horarios que usted elija. Si su equipo es amplio, una agenda por profesional, en una sola pantalla y desde el celular.</span><span class="mv">Solo se ofrecen los horarios que usted elija, con una agenda por profesional.</span></p><p class="antes">Hoy: se revisa la agenda a mano.</p></article>
+        <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-clientes"/></svg></div><h3>Datos de clientes</h3><p><span class="dk">Ficha con historial, notas y cumpleaños, con posibilidad de exportar los datos a donde usted elija.</span><span class="mv">Ficha con historial, notas y cumpleaños. Exportable.</span></p><p class="antes">Hoy: contactos del teléfono y notas sueltas.</p></article>
+        <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-avisos"/></svg></div><h3>Avisos</h3><p><span class="dk">Confirmación, recordatorio del día anterior y aviso de cambios, por correo y notificaciones push.*</span><span class="mv">Confirmación, recordatorio y aviso de cambios, por correo y push.*</span></p><p class="antes">Hoy: recordar uno por uno.</p></article>
+        <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-premios"/></svg></div><h3>Promociones y premios</h3><p><span class="dk">Fidelización, promociones vigentes y premios por turnos, calculados por el sistema.</span><span class="mv">Promociones y premios por turnos, calculados solos.</span></p><p class="antes">Hoy: se llevan de memoria.</p></article>
+        <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-cobros"/></svg></div><h3>Seña y cobros</h3><p><span class="dk">Seña opcional con Mercado Pago, y un tablero con los cobros y el control de ingresos.*</span><span class="mv">Seña opcional con Mercado Pago y tablero de cobros.*</span></p><p class="antes">Hoy: transferencia y comprobante por chat.</p></article>
+        <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-imagen"/></svg></div><h3>Imagen del salón</h3><p><span class="dk">Una página propia con su nombre, sus colores y sus fotos, que podemos diseñar a su medida y con su estilo.</span><span class="mv">Una página propia con su nombre, colores y fotos.</span></p><p class="antes">Hoy: una conversación de chat.</p></article>
+        <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-cuentas"/></svg></div><h3>Cuentas y acceso</h3><p><span class="dk">Usuarios para el equipo, con permisos por rol e ingreso con Google. Sus clientes pueden tener su cuenta, también con Google, para ver sus turnos y premios.</span><span class="mv">Usuarios con permisos e ingreso con Google, también para clientes.</span></p><p class="antes">Hoy: todo pasa por un solo teléfono.</p></article>
+        <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-app"/></svg></div><h3>App en el celular</h3><p><span class="dk">Se instala desde el navegador, como una aplicación (PWA), con el nombre y el ícono del salón. Sin tiendas de aplicaciones.</span><span class="mv">Se instala desde el navegador, con el nombre y el ícono del salón.</span></p><p class="antes">Hoy: un enlace perdido en el chat.</p></article>
+        <article class="of dest"><div class="ic"><svg aria-hidden="true"><use href="#n-candado"/></svg></div><h3>No tocamos su correo ni su dinero</h3><p><span class="dk">El correo se conecta con la cuenta del salón y los cobros, con su propia cuenta de Mercado Pago.</span><span class="mv">El correo y los cobros van con sus propias cuentas.</span></p></article>
+      </div>
+      <div class="puntos" id="car-puntos" aria-hidden="true"></div>
+      <p class="nota">* Se activan y se prueban durante la puesta en marcha.</p>
+    </div>
+  </section>
+
+  <!-- 4. El sistema: recorrido guiado sobre la demo real -->
+  <section id="sistema" style="padding-top:0">
+    <div class="caja">
+      <span class="ojo">El sistema</span>
+      <h2>Qué hace el sistema.</h2>
+      <p class="intro">Así reserva su cliente, en la demo real.</p>
+
+      <div class="tour" id="tour">
+        <div class="tour-tel"><div class="tel" aria-hidden="true"><div class="pant" id="tour-pant" data-ruta="#/"><img class="poster" src="img/inicio.webp" width="390" height="800" alt="" loading="lazy"></div></div></div>
+        <ol class="pasos" id="pasos" aria-live="polite"></ol>
+      </div>
+      <div class="tour-cta">
+        <a class="btn c" href="demo/index.html#/admin" target="_blank" rel="noopener" data-evento="ver_salon">Ver el sistema como salón</a>
+        <a class="btn sec" href="demo/index.html" target="_blank" rel="noopener" data-evento="demo_abrir">Probar la reserva</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Planes -->
+  <section id="planes">
+    <div class="caja">
+      <span class="ojo">Valores publicados</span>
+      <h2>Planes</h2>
+      <p class="intro"><span class="dk">Alojamiento, dominio, mantenimiento y soporte, a precio fijo. Valores en pesos argentinos.</span><span class="mv">Precio fijo, todo incluido. En pesos.</span></p>
+
+      <div class="conmut" id="conmut-meses" role="group" aria-label="Permanencia">
+        <button type="button" data-meses="6" aria-pressed="true">6 meses</button>
+        <button type="button" data-meses="12" aria-pressed="false">12 meses<small>1 mes bonificado</small></button>
+      </div>
+
+      <div class="planes">
+        <article class="plan" data-mensual="50000">
+          <h3>Esencial</h3>
+          <p class="sub">Para empezar con lo justo.</p>
+          <p class="mensual"><b>$50.000</b> <span class="suave">por mes</span></p>
+          <p class="chip">Puesta en marcha <b>$300.000</b></p>
+          <p class="total"></p>
+          <p class="incluye">Incluye</p>
+          <ul class="lista">
+            <li>Página de turnos y agenda del equipo</li>
+            <li>Su nombre, su logo y colores base</li>
+            <li>Servicios, horarios y equipo cargados</li>
+          </ul>
+          <a class="btn sec" href="#" data-wa data-plan="Esencial" data-evento="plan_esencial">Contratar Esencial</a>
+        </article>
+
+        <article class="plan dest" data-mensual="70000">
+          <span class="etiqueta">Recomendado</span>
+          <h3>Estilo</h3>
+          <p class="sub">Para que se vea como su salón.</p>
+          <p class="mensual"><b>$70.000</b> <span class="suave">por mes</span></p>
+          <p class="chip">Puesta en marcha <b>$380.000</b></p>
+          <p class="total"></p>
+          <p class="incluye">Todo Esencial, y además</p>
+          <ul class="lista">
+            <li>Paleta de colores y tipografía de su marca</li>
+            <li>Fotos del salón y del equipo</li>
+            <li>Textos y promociones iniciales redactados</li>
+          </ul>
+          <a class="btn" href="#" data-wa data-plan="Estilo" data-evento="plan_estilo">Contratar Estilo</a>
+        </article>
+
+        <article class="plan" data-mensual="120000">
+          <h3>Full</h3>
+          <p class="sub">Para despreocuparse.</p>
+          <p class="mensual"><b>$120.000</b> <span class="suave">por mes</span></p>
+          <p class="chip">Puesta en marcha <b>$380.000</b></p>
+          <p class="total"></p>
+          <p class="incluye">Todo Estilo, y además</p>
+          <ul class="lista">
+            <li>Mantenimiento y control semanal del sistema</li>
+            <li>Base de datos custodiada, con copias verificadas fuera del servidor</li>
+            <li>Soporte técnico prioritario</li>
+          </ul>
+          <a class="btn sec" href="#" data-wa data-plan="Full" data-evento="plan_full">Contratar Full</a>
+        </article>
+      </div>
+
+      <div class="todos">
+        <p>Incluido en todos los planes</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-host"/></svg><div><b>Alojamiento y dominio</b><span>Con conexión segura (HTTPS), durante la permanencia.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-llave"/></svg><div><b>Mantenimiento</b><span>Actualizaciones del sistema.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-chat"/></svg><div><b>Soporte</b><span>Atención por WhatsApp o correo.</span></div></li>
+          <li><svg aria-hidden="true"><use href="#i-datos"/></svg><div><b>Sus datos son suyos</b><span>Se entregan en una planilla al finalizar.</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Licencia de por vida -->
+  <section id="licencia" style="padding-top:0">
+    <div class="caja">
+      <span class="ojo">Sin abono mensual</span>
+      <h2>Licencia de por vida</h2>
+      <p class="intro"><span class="dk">Si prefiere tener el sistema en sus manos, puede comprarlo. Es la demo tal como está, para que usted la edite a su gusto.</span><span class="mv">El sistema es suyo: un pago, sin abono.</span></p>
+      <div class="lic">
+        <div>
+          <p class="precio"><span class="unico">Pago único</span><b>$1.500.000</b></p>
+          <p class="extra">Configuración estética (colores, tipografía y fotos): <b>+ $150.000</b></p>
+          <a class="btn" href="#" data-wa data-plan="Licencia de por vida" data-evento="plan_licencia">Consultar la licencia</a>
+        </div>
+        <div>
+          <h3>Qué recibe</h3>
+          <ul class="lista">
+            <li>El sistema tal cual está en la demo, listo para editar</li>
+            <li>Dominio y alojamiento configurados, incluidos por un año</li>
+            <li><span class="dk">La entrega completa de las gestiones: accesos y cuentas a su nombre</span><span class="mv">Accesos y cuentas a su nombre</span></li>
+            <li>Un manual de uso simple</li>
+            <li>3 meses de actualizaciones de seguridad</li>
+            <li class="no"><span class="dk">Pasado el primer año, el alojamiento y el dominio quedan a su cargo, o pueden sumarse a un abono</span><span class="mv">Desde el 2.º año, alojamiento y dominio a su cargo</span></li>
+            <li class="no"><span class="dk">El soporte posterior no está incluido; puede contratarse aparte</span><span class="mv">Soporte posterior: se contrata aparte</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clientes: se completa cuando el primer salón autorice mostrarse. -->
+  <!--
+  <section id="clientes"><div class="caja"><span class="ojo">Clientes</span><h2>Salones que ya usan Turnos.</h2> ...logo y nombre del salón... </div></section>
+  -->
+
+  <!-- 7. Preguntas -->
+  <section id="preguntas" style="padding-top:0">
+    <div class="caja">
+      <span class="ojo">Preguntas</span>
+      <h2>Preguntas frecuentes.</h2>
+      <div class="filtros" id="filtros" role="group" aria-label="Tema">
+        <button type="button" data-g="uso" aria-pressed="true">Uso</button>
+        <button type="button" data-g="cuentas" aria-pressed="false">Cuentas y acceso</button>
+        <button type="button" data-g="costos" aria-pressed="false">Costos y contrato</button>
+      </div>
+      <div class="faq" id="faq">
+        <details data-g="uso" name="faq"><summary>¿Cómo reserva un cliente?</summary><p>Abre el enlace del salón, elige servicio, profesional (o el primer lugar libre), día y hora, y la reserva queda hecha. Recibe un enlace a su turno, desde donde puede agregarlo a su calendario o cancelarlo.</p></details>
+        <details data-g="uso" name="faq"><summary>¿Sigo usando WhatsApp?</summary><p>Sí, para conversar con sus clientes. Lo que cambia es que, para sacar un turno, usted comparte el enlace del salón y reservan solos.</p></details>
+        <details data-g="uso" name="faq"><summary>¿Se instala como una aplicación?</summary><p>Sí. Es una aplicación web instalable (PWA): desde el navegador del celular se agrega a la pantalla de inicio con el nombre y el ícono del salón, y se abre como cualquier otra aplicación. No hace falta descargarla de ninguna tienda.</p></details>
+        <details data-g="uso" name="faq"><summary>¿Sirve si somos varios en el salón?</summary><p>Sí. Cada profesional tiene su agenda, con sus propios horarios y días de atención. Los clientes eligen con quién reservar o dejan que se asigne el primer lugar libre.</p></details>
+        <details data-g="uso" name="faq"><summary>¿Necesito conocimientos técnicos?</summary><p>No. El sistema se entrega cargado y funcionando, y le enseñamos a usar el panel, que está pensado para el celular. Después puede cambiar servicios, horarios y fotos cuando quiera.</p></details>
+        <details data-g="cuentas" name="faq" hidden><summary>¿Mis clientes tienen que crear una cuenta?</summary><p>No para reservar. La cuenta es opcional: con ella, el cliente entra con su cuenta de Google y ve sus turnos, promociones y premios en un solo lugar.</p></details>
+        <details data-g="cuentas" name="faq" hidden><summary>¿Cómo ingresamos nosotros al sistema?</summary><p>Cada persona del equipo tiene su usuario, con permisos según su rol, y puede entrar con su contraseña o con Google. Como medida de seguridad adicional, se puede activar un código de verificación al ingresar.</p></details>
+        <details data-g="cuentas" name="faq" hidden><summary>¿Quién conecta el correo y Mercado Pago?</summary><p>Se conectan con las cuentas del salón durante la puesta en marcha, y las pruebas se hacen en ese momento. Nosotros no tocamos su correo ni su dinero: los cobros van directo a su cuenta de Mercado Pago.</p></details>
+        <details data-g="cuentas" name="faq" hidden><summary>¿Qué pasa con mis datos si dejo el servicio?</summary><p>Son del salón. Al finalizar se entrega la lista de clientes en una planilla de Excel.</p></details>
+        <details data-g="costos" name="faq" hidden><summary>¿Qué incluye el abono mensual?</summary><p>El alojamiento, el dominio, las actualizaciones del sistema y la atención por WhatsApp o correo. El plan Full suma el control semanal, la base de datos custodiada y el soporte prioritario.</p></details>
+        <details data-g="costos" name="faq" hidden><summary>¿Por qué hay una permanencia mínima?</summary><p>El abono cubre el alojamiento, el dominio y el mantenimiento desde el primer día, y la puesta en marcha lleva trabajo previo. La permanencia mínima, de 6 meses o de 12 meses con un mes bonificado, permite sostener ese servicio. Cumplida, el servicio continúa mes a mes.</p></details>
+        <details data-g="costos" name="faq" hidden><summary>¿Se devuelve la puesta en marcha?</summary><p>No. Se paga una sola vez y cubre la configuración inicial del sistema.</p></details>
+        <details data-g="costos" name="faq" hidden><summary>¿Qué significa «licencia de por vida»?</summary><p>Que el sistema es suyo: se paga una sola vez y no vence ni tiene abono mensual. Se entrega como la demo, con el dominio y el alojamiento configurados e incluidos por un año, las gestiones completas a su nombre y un manual de uso. Después del primer año, el alojamiento y el dominio quedan a su cargo.</p></details>
+        <details data-g="costos" name="faq" hidden><summary>¿Cómo se contrata?</summary><p>En tres pasos: una consulta de 15 minutos, sin compromiso, para ver cómo toma hoy los turnos; la configuración, que hacemos nosotros y usted revisa antes de abrir la agenda; y la puesta en marcha, donde conectamos el correo y los cobros y le enseñamos a usar el panel.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Otro servicio -->
+  <section id="otro" style="padding-top:0">
+    <div class="caja">
+      <div class="otro">
+        <div>
+          <span class="ojo">Otro servicio</span>
+          <h2>¿Tiene otro servicio? ¿Necesita algo similar?</h2>
+          <p class="intro">Consúltenos por una versión a su medida.</p>
+        </div>
+        <a class="btn" href="#" data-wa data-plan="Versión para otro servicio" data-evento="otro_servicio"><svg class="ico" aria-hidden="true"><use href="#i-wa-solido"/></svg>Consultar por WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Comparativa: los dos modelos, en tiempo real -->
+  <section class="oscuro" id="comparativa">
+    <div class="caja">
+      <span class="ojo">Comparativa</span>
+      <h2>Coordinar un turno, en tiempo real.</h2>
+      <p class="intro"><span class="dk">El mismo turno, coordinado por WhatsApp y planilla, o reservado con Turnos. Los dos relojes corren en tiempo real.</span><span class="mv">El mismo turno, dos caminos. Relojes en tiempo real.</span></p>
+
+      <div class="comp" id="comp">
+        <div class="comp-col">
+          <div class="insignias" role="img" aria-label="Hoy, por WhatsApp y planilla de Excel"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><svg class="ico" aria-hidden="true"><use href="#i-excel"/></svg></div>
+          <div class="tel" aria-hidden="true"><div class="pant">
+            <div class="chatv">
+              <div class="ch-cab"><span class="av">S</span><div><b>Su salón</b><small id="ch-estado">en línea</small></div></div>
+              <div class="ch-cuerpo" id="chat"></div>
+            </div>
+            <div class="se-fue" id="se-fue">El cliente se fue</div>
+            <div class="hoja" id="hoja">
+              <div class="hj-cab"><svg class="ico" aria-hidden="true"><use href="#i-excel"/></svg><b>agenda-sabado.xlsx</b></div>
+              <table class="hj-tab">
+                <thead><tr><th></th><th>Lucía</th><th>Sofía</th></tr></thead>
+                <tbody>
+                  <tr><th>9:00</th><td>Ana</td><td>Marcos</td></tr>
+                  <tr><th>10:00</th><td>Bruno</td><td></td></tr>
+                  <tr><th>11:00</th><td id="hj-celda"></td><td>Pablo</td></tr>
+                  <tr><th>12:00</th><td>Clara</td><td>Rita</td></tr>
+                  <tr><th>13:00</th><td></td><td>Ema</td></tr>
+                </tbody>
+              </table>
+              <p class="hj-pie" id="hj-pie">Revisando la disponibilidad…</p>
+            </div>
+          </div></div>
+          <div class="medidor" aria-live="off"><div><b id="l-msg">0</b><span>mensajes</span></div><div><b id="l-t">0:00</b><span>hasta confirmar el turno</span></div></div>
+        </div>
+
+
+        <div class="comp-col con">
+          <div class="insignias" role="img" aria-label="Con Turnos"><svg class="ico" aria-hidden="true"><use href="#i-rayo"/></svg></div>
+          <div class="tel" aria-hidden="true"><div class="pant" id="comp-pant" data-ruta="#/"><img class="poster" src="img/inicio.webp" width="390" height="800" alt="" loading="lazy">
+            <div class="chatv der">
+              <div class="ch-cab"><span class="av">S</span><div><b>Su salón</b><small id="ch-estado-app">en línea</small></div></div>
+              <div class="ch-cuerpo" id="chat-app"></div>
+            </div>
+          </div></div>
+          <div class="medidor" aria-live="off"><div><b id="r-msg">0</b><span>mensajes</span></div><div><b id="r-t">0:00</b><span>hasta confirmar el turno</span></div></div>
+        </div>
+      </div>
+      <p class="resultado" id="resultado" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 9. Llamado final -->
+  <section class="cierre" id="contacto">
+    <div class="caja">
+      <h2>Menos mensajes.<br><em>Más turnos.</em></h2>
+      <p class="sub"><span class="dk">Cuéntenos cómo toma hoy los turnos y le decimos qué plan se ajusta a su salón.</span><span class="mv">Cuéntenos cómo toma turnos hoy y le recomendamos un plan.</span></p>
+      <div class="acciones">
+        <a class="btn" href="#" data-wa data-evento="cierre_whatsapp"><svg class="ico" aria-hidden="true"><use href="#i-wa-solido"/></svg>Hablar con ventas</a>
+        <a class="btn sec" href="https://zimablack.github.io/portfolio/#contacto" data-evento="cierre_otros_medios" target="_blank" rel="noopener">Otros medios</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="caja">
+    <span>© ZMA BLK · Mendoza, Argentina · Turnos para peluquerías y barberías</span>
+    <span>WhatsApp, Excel, Google y Mercado Pago son marcas de sus respectivos titulares, mencionadas solo para identificar herramientas de uso habitual. ZMA BLK no está afiliada ni respaldada por ellas.</span>
+  </div>
+</footer>
+
+<div class="barra" id="barra"><a class="btn" href="#" data-wa data-evento="barra_whatsapp"><svg class="ico" aria-hidden="true"><use href="#i-wa-solido"/></svg>Hablar con ventas</a></div>
+
+
+<script>
+  // ---------- Lo que se ajusta ----------
+  const WHATSAPP = "5492614712481";            // el mismo del portfolio
+  const MENSAJE = "Hola, consulto por el sistema de turnos para peluquerías y barberías. Mi salón se llama: ";
+  const DEMO = "demo/index.html";              // la demo real, copiada dentro de esta carpeta
+  const reducido = false;                      // la animación es parte del contenido: se muestra siempre
+
+  const miles = (n) => n.toLocaleString("es-AR");
+  const espera = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  // ---------- Medición ----------
+  // Cada botón lleva data-evento. Si hay Google Analytics o un dataLayer, se envía; si no, no pasa nada.
+  function registrar(nombre) {
+    window.dataLayer && window.dataLayer.push({ event: "turnos_" + nombre });
+    window.gtag && window.gtag("event", "turnos_" + nombre);
+  }
+  document.addEventListener("click", (e) => { const el = e.target.closest("[data-evento]"); if (el) registrar(el.dataset.evento); });
+
+  // ---------- La demo en vivo: se viste con el color de la página ----------
+  // [principal, claro para fondos con texto oscuro, claro para fondo oscuro]
+  const PALETAS = [
+    ["#e8502f", "#ffb199", "#ff7a5c"],   // coral
+    ["#6d28d9", "#d4c2f7", "#a78bfa"],   // violeta
+    ["#0d9488", "#b4e8e2", "#2dd4bf"],   // verde agua
+    ["#db2777", "#f7c0d8", "#f472b6"],   // rosa
+    ["#2563eb", "#c3d6fb", "#60a5fa"],   // azul
+    ["#4d7c5f", "#cfe3d6", "#86c19b"],   // verde salvia
+  ];
+  let paleta = 0;
+  const marcos = new Set();                // todos los iframes con la demo
+
+  // Parte fija del tema dentro de la demo (se escribe una sola vez)
+  const TEMA_BASE = `
+      :root { scrollbar-width: none; }
+      ::-webkit-scrollbar { display: none; }
+      #franja { display: none !important; }
+      #pantalla { padding-top: 0 !important; }
+      #pantalla .sitio { height: 100dvh !important; }
+      #pantalla :is(.panel .lado, .panel .cabecera) { top: 0 !important; }
+      #pantalla .sitio .lienzo { top: 104px !important; }`;
+  // El color de la demo se anima desde acá, cuadro a cuadro: así cambia igual que el resto de la página.
+  const aRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+  const mezcla = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  let colorA = aRgb(PALETAS[0][0]), colorR = aRgb(PALETAS[0][2]), cuadro = 0;
+  const temaColor = () => { const c = `rgb(${colorA})`; return `
+      :root { --acento: ${c} !important; --acento-a: ${c} !important; --acento-b: rgb(${colorA.map((v) => Math.round(v * .8))}) !important;
+        --sobre-acento: #fff !important; --contra-acento: #000 !important; --realce: rgb(${colorR}) !important; }`; };
+  function vestirMarco(f) {
+    try {
+      const d = f.contentDocument;
+      if (!d || !d.getElementById("pantalla")) return false;
+      let base = d.getElementById("tema-landing"), col = d.getElementById("tema-color");
+      if (!base) { base = d.createElement("style"); base.id = "tema-landing"; base.textContent = TEMA_BASE; d.head.appendChild(base); }
+      if (!col) { col = d.createElement("style"); col.id = "tema-color"; d.head.appendChild(col); }
+      col.textContent = temaColor();
+      if (!d._parche) {   // solo en las capturas de la landing: el botón de la pantalla final de la reserva
+        d._parche = true;
+        const cambiar = () => d.querySelectorAll("a.boton").forEach((a) => { if (/ver c[óo]mo le llega/i.test(a.textContent)) a.textContent = "Acceder a mi cuenta"; });
+        cambiar(); new d.defaultView.MutationObserver(cambiar).observe(d.body, { childList: true, subtree: true });
+      }
+      return true;
+    } catch { return false; }
+  }
+  function cambiarPaleta() {
+    paleta = (paleta + 1) % PALETAS.length;
+    const r = document.documentElement.style, p = PALETAS[paleta];
+    r.setProperty("--c", p[0]); r.setProperty("--c2", p[1]); r.setProperty("--cl", p[2]);
+    const a0 = colorA, r0 = colorR, a1 = aRgb(p[0]), r1 = aRgb(p[2]), ini = performance.now();
+    cancelAnimationFrame(cuadro);
+    const paso = (ahora) => {
+      const t = Math.min(1, (ahora - ini) / 1600), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      colorA = mezcla(a0, a1, e); colorR = mezcla(r0, r1, e);
+      marcos.forEach((f) => vestirMarco(f));
+      if (t < 1) cuadro = requestAnimationFrame(paso);
+    };
+    cuadro = requestAnimationFrame(paso);
+  }
+  setInterval(cambiarPaleta, 5000);
+
+  // Ajusta el tamaño del iframe (390 × 800) al ancho del teléfono.
+  const observarTam = new ResizeObserver((es) => es.forEach((e) => ajustar(e.target)));
+  function ajustar(host) {
+    const f = host.querySelector("iframe"); if (!f) return;
+    host._k = host.clientWidth / 390;
+    f.style.transform = "scale(" + host._k + ")";
+  }
+  // Monta la demo dentro de un teléfono. Devuelve una promesa que se cumple cuando está lista.
+  function montarDemo(host) {
+    if (host._f) return host._lista;
+    const f = document.createElement("iframe");
+    f.title = "Demo del sistema"; f.tabIndex = -1; f.setAttribute("aria-hidden", "true");
+    host.appendChild(f);
+    host._f = f; marcos.add(f);
+    observarTam.observe(host); ajustar(host);
+    host._lista = new Promise((ok) => f.addEventListener("load", () => {
+      const bien = vestirMarco(f);
+      host.classList.toggle("viva", bien);
+      ok(bien);
+    }, { once: true }));
+    f.src = DEMO + (host.dataset.ruta || "#/");
+    return host._lista;
+  }
+  // Recarga la demo (vuelve al principio y se borran las reservas de prueba).
+  function reiniciarDemo(host) {
+    const f = host._f;
+    host._lista = new Promise((ok) => f.addEventListener("load", () => { host.classList.toggle("viva", vestirMarco(f)); ok(true); }, { once: true }));
+    f.contentWindow.location.hash = "#/";
+    f.contentWindow.location.reload();
+    return host._lista;
+  }
+  function guia(host) {
+    if (host._g) return host._g;
+    const g = document.createElement("div"); g.className = "guia"; g.setAttribute("aria-hidden", "true");
+    g.innerHTML = '<div class="anillo"></div><div class="mano"><svg><use href="#i-mano"/></svg></div>';
+    host.appendChild(g);
+    host._g = { anillo: g.querySelector(".anillo"), mano: g.querySelector(".mano") };
+    return host._g;
+  }
+  const rectEn = (host, el) => { const k = host._k || 1, r = el.getBoundingClientRect(); return { x: r.left * k, y: r.top * k, w: r.width * k, h: r.height * k }; };
+  function senalar(host, el, ancla) {
+    const g = guia(host), r = rectEn(host, el), p = 6;
+    g.anillo.style.cssText = `left:${Math.max(3, r.x - p)}px;top:${Math.max(3, r.y - p)}px;width:${Math.min(host.clientWidth - 6, r.w + p * 2)}px;height:${r.h + p * 2}px;opacity:1`;
+    g.mano.style.opacity = 1;
+    g.mano.style.transform = `translate(${r.x + r.w * (ancla ?? .6)}px,${r.y + r.h * .55}px)`;
+    return r;
+  }
+  function ocultarGuia(host) { const g = guia(host); g.anillo.style.opacity = 0; g.mano.style.opacity = 0; }
+  const tocar = (host) => { const m = guia(host).mano; m.classList.remove("toca"); void m.offsetWidth; m.classList.add("toca"); };
+  const hasta = (doc, sel) => doc.querySelector(sel);
+  function elegirHora(doc) { const h = hasta(doc, "input[data-hora]"); if (h) { h.checked = true; h.dispatchEvent(new Event("change", { bubbles: true })); } }
+
+  // ---------- Inicio: la demo corre en el teléfono ----------
+  // La portada carga la demo cuando termina de cargar la página, para no demorarla
+  addEventListener("load", () => setTimeout(() => montarDemo(document.getElementById("hero-pant")), 300));
+
+  // ---------- El sistema: recorrido del cliente ----------
+  const diaOtro = (d) => { const b = [...d.querySelectorAll(".dias [data-dia]")].filter((x) => !x.hasAttribute("aria-current")); return b[Math.min(2, b.length - 1)]; };
+  const horaOtra = (d) => { const o = d.querySelectorAll("#horarios .opcion"); return o[Math.min(2, o.length - 1)]; };
+  const GUION = [
+    { t: "Su salón, a su estilo", texto: "Con su nombre, sus colores y sus fotos.", mira: ".vidriera" },
+    { t: "Reservar en un toque", texto: "Promociones y servicios a la vista, y un botón para reservar.", mira: ".caminos .principal",
+      despues: (d) => hasta(d, ".caminos .principal").click() },
+    { t: "Elegir profesional", texto: "Elige con quién, o el primer lugar libre.", mira: ".equipo",
+      despues: (d) => hasta(d, '[data-persona]:not([data-persona=""])')?.click() },
+    { t: "Días con lugar", texto: "Solo muestra los días con lugar disponible.", mira: ".calendario", despues: (d) => diaOtro(d)?.click() },
+    { t: "Horarios libres", texto: "Los horarios libres de esa persona.", mira: "#horarios", despues: (d) => horaOtra(d)?.click() },
+    { t: "Confirmar", texto: "Confirma en pocos toques, sin crear una cuenta.", mira: ".barra .boton",
+      despues: async (d) => {
+        hasta(d, ".barra [data-paso]")?.click(); await espera(800);
+        hasta(d, ".barra [data-paso]")?.click(); await espera(1200);
+        hasta(d, "#confirmar")?.requestSubmit();
+      } },
+    { t: "Turno reservado", texto: "Ve su turno confirmado, con la opción de agregarlo a su calendario o cancelarlo.", mira: ".proximo" },
+  ];
+  const tourPant = document.getElementById("tour-pant"), pasosEl = document.getElementById("pasos");
+  pasosEl.innerHTML = GUION.map((s, i) => `<li><span class="n">${i + 1}</span><b>${s.t}</b><p>${s.texto}</p></li>`).join("");
+  let corridaTour = 0, sucio = false;
+  class Corte extends Error {}
+  const dormir = async (ms, id) => { await espera(ms); if (id !== corridaTour) throw new Corte(); };
+  const marcar = (i) => [...pasosEl.children].forEach((li, k) => li.classList.toggle("on", k === i));
+  // Centra el elemento dentro de la demo sin mover la página que la contiene.
+  function centrar(win, el) {
+    const d = win.document; let p = el.parentElement;
+    while (p && p !== d.body && p !== d.documentElement) {
+      const o = win.getComputedStyle(p).overflowY;
+      if ((o === "auto" || o === "scroll") && p.scrollHeight > p.clientHeight + 2) break;
+      p = p.parentElement;
+    }
+    const r = el.getBoundingClientRect();
+    if (!p || p === d.body || p === d.documentElement) win.scrollTo({ top: win.scrollY + r.top - (win.innerHeight - r.height) / 2, behavior: "smooth" });
+    else { const pr = p.getBoundingClientRect(); p.scrollTo({ top: p.scrollTop + r.top - pr.top - (p.clientHeight - r.height) / 2, behavior: "smooth" }); }
+  }
+  async function correrTour() {
+    const id = ++corridaTour;
+    try {
+      const bien = await montarDemo(tourPant);
+      if (!bien || id !== corridaTour) return;
+      if (sucio) { await reiniciarDemo(tourPant); sucio = false; if (id !== corridaTour) return; }
+      while (id === corridaTour) {
+        const win = tourPant._f.contentWindow, doc = tourPant._f.contentDocument;
+        for (let i = 0; i < GUION.length; i++) {
+          const s = GUION[i], el = hasta(doc, s.mira);
+          if (!el) continue;
+          centrar(win, el);
+          await dormir(1200, id);
+          senalar(tourPant, el);
+          marcar(i);
+          await dormir(6200, id);
+          if (s.despues) { sucio = true; tocar(tourPant); await dormir(500, id); await s.despues(doc); await dormir(1800, id); }
+        }
+        sucio = true;
+        return;                                  // queda fija la última pantalla: el turno reservado
+      }
+    } catch (e) { if (!(e instanceof Corte)) throw e; }
+  }
+  const tourEl = document.getElementById("tour");
+  new IntersectionObserver((es) => { if (es[0].isIntersecting) montarDemo(tourPant); }, { rootMargin: "1200px 0px" }).observe(tourEl);   // se prepara antes de llegar
+  new IntersectionObserver((es) => { if (es[0].isIntersecting) correrTour(); else corridaTour++; }, { threshold: .3 }).observe(tourEl);
+
+  // ---------- Comparativa: los dos modelos, en tiempo real ----------
+  // Los dos arrancan igual: el cliente escribe por WhatsApp. El tiempo máximo lo marca la reserva confirmada en la app.
+  // [segundo en que llega, quién (c: el cliente, s: el salón), texto, segundo en que empieza a "escribir"]
+  const CHAT_WA = [
+    [2.5, "c", "Hola, ¿tienen turno para el sábado?", .8],
+    [6, "s", "Hola, ¿a qué hora le queda bien?", 3.5],
+    [11, "c", "Por la mañana", 8],
+    [16, "s", "¿Y qué servicio?", 13],
+    [21, "c", "Un corte", 19],
+    [25, "s", "Déjeme ver la agenda…", 23],
+    [58, "s", "Tengo 11:00 con Lucía", 55],
+    [63, "c", "Dale, ese", 60],
+    [78, "s", "Listo, anotado", 75],
+  ];
+  const CHAT_APP = [
+    [2.5, "c", "Hola, ¿tienen turno para el sábado?", .8],
+    [7, "s", "Hola 👋 Reserve su turno acá, sin esperas:<span class=\"enlace\">su-salon.com/turnos</span>", 4],
+  ];
+  const T_ENLACE = 11.5;                        // el cliente toca el enlace y se abre la app
+  // La planilla: aparece mientras el salón revisa la agenda y cuando anota el turno
+  const HOJA = { ver: [[27, 53], [64, 74]], filas: [28, 32, 36, 40, 44], libre: 48, escribe: [65, "Cliente sáb"] };
+  const comp = document.getElementById("comp"), compPant = document.getElementById("comp-pant");
+  const colIzq = comp.querySelector(".comp-col"), chatApp = document.getElementById("chat-app"), chatvApp = chatApp.parentElement, resultado = document.getElementById("resultado");
+  const hoja = document.getElementById("hoja"), hjPie = document.getElementById("hj-pie"), hjCelda = document.getElementById("hj-celda");
+  const hjFilas = [...hoja.querySelectorAll("tbody tr")];
+  const lMsg = document.getElementById("l-msg"), lT = document.getElementById("l-t"), rMsg = document.getElementById("r-msg"), rT = document.getElementById("r-t");
+  const reloj = (s) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
+  const hora = (seg) => { const t = 10 * 60 + 12 + Math.floor(seg / 60); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); };
+  const construir = (cont, lista) => { cont.innerHTML = lista.map(([, q, txt]) => `<p class="m ${q === "c" ? "m-out" : "m-in"}"><span class="pt"><i></i><i></i><i></i></span><span class="tx">${txt}</span><i class="h"></i></p>`).join(""); return [...cont.children]; };
+  const lados = [
+    { lista: CHAT_WA, globos: construir(document.getElementById("chat"), CHAT_WA), estado: document.getElementById("ch-estado"), cuenta: lMsg },
+    { lista: CHAT_APP, globos: construir(chatApp, CHAT_APP), estado: document.getElementById("ch-estado-app"), cuenta: rMsg },
+  ];
+  let corridaComp = 0, relojComp, timersComp = [];
+  const dormirC = async (ms, id) => { await espera(ms); if (id !== corridaComp) throw new Corte(); };
+  const en = (seg, fn) => timersComp.push(setTimeout(fn, seg * 1000));
+  function limpiarComp() { clearInterval(relojComp); timersComp.forEach(clearTimeout); timersComp = []; }
+  function resetComp() {
+    limpiarComp();
+    lados.forEach((l) => { l.globos.forEach((g) => g.classList.remove("on", "tipea")); l.estado.textContent = "en línea"; l.cuenta.textContent = "0"; });
+    hoja.classList.remove("ver"); hjFilas.forEach((f) => f.classList.remove("rev")); hjCelda.textContent = ""; hjCelda.classList.remove("libre");
+    hjPie.textContent = "Revisando la disponibilidad…";
+    colIzq.classList.remove("ida"); chatvApp.classList.remove("fuera");
+    resultado.classList.remove("ver");
+    lT.textContent = "0:00"; rT.textContent = "0:00";
+  }
+  // Programa los mensajes de un lado, en tiempo real: aparece "escribiendo…" y después el mensaje, con su hora.
+  function programarChat(l, id, t0) {
+    l.lista.forEach(([t, q], i) => {
+      en(l.lista[i][3], () => { if (id !== corridaComp) return; l.globos[i].classList.add("tipea"); if (q === "s") l.estado.textContent = "escribiendo…"; });
+      en(t, () => {
+        if (id !== corridaComp) return;
+        l.globos[i].classList.remove("tipea"); l.globos[i].classList.add("on");
+        l.globos[i].querySelector(".h").textContent = hora((performance.now() - t0) / 1000);
+        l.estado.textContent = "en línea"; l.cuenta.textContent = i + 1;
+      });
+    });
+  }
+  function programarPlanilla() {
+    HOJA.ver.forEach(([a, b]) => { en(a, () => hoja.classList.add("ver")); en(b, () => hoja.classList.remove("ver")); });
+    HOJA.filas.forEach((t, k) => en(t, () => { hjFilas.forEach((f, j) => f.classList.toggle("rev", j === k)); hjPie.textContent = "Revisando la disponibilidad…"; }));
+    en(HOJA.libre, () => { hjFilas.forEach((f) => f.classList.remove("rev")); hjCelda.classList.add("libre"); hjPie.textContent = "11:00 libre con Lucía"; });
+    const [t1, txt] = HOJA.escribe;
+    [...txt].forEach((_, k) => en(t1 + k * .7, () => { hjCelda.textContent = txt.slice(0, k + 1); hjPie.textContent = "Anotando el turno…"; }));
+  }
+  // Lleva el elemento al centro de la demo (con scroll), lo señala y simula el toque
+  async function moverYTocar(doc, sel, id, antes = 1200) {
+    let el = typeof sel === "function" ? sel(doc) : hasta(doc, sel); if (!el) return null;
+    centrar(compPant._f.contentWindow, el); await dormirC(1000, id);
+    el = typeof sel === "function" ? sel(doc) : hasta(doc, sel);
+    senalar(compPant, el); await dormirC(antes, id); tocar(compPant); await dormirC(500, id);
+    return el;
+  }
+  // Señala un elemento del chat (que está en el teléfono, sin escalar)
+  function apuntarChat(host, el) {
+    const r = el.getBoundingClientRect(), h = host.getBoundingClientRect(), m = guia(host).mano;
+    m.style.opacity = 1; m.style.transform = `translate(${r.left - h.left + r.width * .6}px,${r.top - h.top + r.height * .75}px)`;
+  }
+  async function correrComp() {
+    const id = ++corridaComp;
+    try {
+      const bien = await montarDemo(compPant);
+      if (!bien || id !== corridaComp) return;
+      while (id === corridaComp) {
+        resetComp();
+        const doc = compPant._f.contentDocument, t0 = performance.now();
+        let fin = 0;
+        lados.forEach((l) => programarChat(l, id, t0));
+        programarPlanilla();
+        // Un solo reloj para los dos lados, en tiempo real
+        relojComp = setInterval(() => { if (!fin) lT.textContent = rT.textContent = reloj((performance.now() - t0) / 1000); }, 250);
+        // Con Turnos: el cliente recibe el enlace, lo toca y reserva en la app, a ritmo humano
+        await dormirC(T_ENLACE * 1000 - 700, id);
+        apuntarChat(compPant, lados[1].globos[1].querySelector(".enlace")); await dormirC(700, id); tocar(compPant); await dormirC(700, id);
+        ocultarGuia(compPant); chatvApp.classList.add("fuera");
+        await dormirC(2200, id);
+        (await moverYTocar(doc, ".caminos .principal", id))?.click(); await dormirC(2200, id);
+        (await moverYTocar(doc, '[data-persona]:not([data-persona=""])', id))?.click(); await dormirC(2200, id);
+        (await moverYTocar(doc, diaOtro, id))?.click(); await dormirC(2200, id);          // elige otro día
+        (await moverYTocar(doc, horaOtra, id))?.click(); await dormirC(2200, id);         // elige un horario
+        (await moverYTocar(doc, ".barra [data-paso]", id))?.click(); await dormirC(2200, id);
+        (await moverYTocar(doc, ".barra [data-paso]", id))?.click(); await dormirC(2200, id);
+        (await moverYTocar(doc, "#confirmar button", id))?.click();
+        // Turno confirmado: acá se detienen los dos relojes
+        fin = (performance.now() - t0) / 1000;
+        lT.textContent = rT.textContent = reloj(fin);
+        ocultarGuia(compPant);
+        timersComp.forEach(clearTimeout); timersComp = [];
+        lados[0].globos.forEach((g) => g.classList.remove("tipea")); lados[0].estado.textContent = "desconectado";
+        hoja.classList.remove("ver");
+        colIzq.classList.add("ida");              // el salón pierde el color: el cliente se fue
+        resultado.textContent = `Con Turnos, el turno quedó confirmado en ${reloj(fin)}, con ${lados[1].lista.length} mensajes. Por WhatsApp, a los ${reloj(fin)} el cliente ya se había ido, sin turno.`;
+        resultado.classList.add("ver");
+        await dormirC(16000, id);
+        resetComp();
+        await dormirC(700, id);
+        await reiniciarDemo(compPant);
+      }
+    } catch (e) { if (!(e instanceof Corte)) throw e; }
+  }
+  new IntersectionObserver((es) => { if (es[0].isIntersecting) montarDemo(compPant); }, { rootMargin: "1200px 0px" }).observe(comp);
+  new IntersectionObserver((es) => {
+    if (!es[0].isIntersecting) { corridaComp++; limpiarComp(); return; }
+    correrComp();
+  }, { threshold: .35 }).observe(comp);
+
+  // ---------- Permanencia: 6 meses, o 12 con un mes bonificado ----------
+  const botonesMeses = document.querySelectorAll("#conmut-meses button");
+  function permanencia(meses) {
+    botonesMeses.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.meses === String(meses))));
+    document.querySelectorAll(".plan[data-mensual]").forEach((p) => {
+      const mensual = Number(p.dataset.mensual);
+      p.querySelector(".total").innerHTML = meses === 12
+        ? "12 meses, con un mes bonificado: <b>11 abonos = $" + miles(mensual * 11) + "</b>"
+        : "6 meses: <b>6 abonos = $" + miles(mensual * 6) + "</b>";
+    });
+  }
+  botonesMeses.forEach((b) => b.addEventListener("click", () => { permanencia(Number(b.dataset.meses)); registrar("permanencia_" + b.dataset.meses); }));
+  permanencia(6);
+
+  // ---------- WhatsApp: indica el plan consultado y de dónde vino quien escribe ----------
+  const params = new URLSearchParams(location.search);
+  const origen = params.get("utm_source") || params.get("ref") || "";
+  document.querySelectorAll("[data-wa]").forEach((a) => {
+    const plan = a.dataset.plan ? "\n(Consulto por: " + a.dataset.plan + ")" : "";
+    const texto = MENSAJE + plan + (origen ? "\n(vengo de: " + origen + ")" : "");
+    a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
+    a.target = "_blank"; a.rel = "noopener";
+  });
+
+  // ---------- Carrusel de "Qué ofrecemos" ----------
+  const car = document.getElementById("carrusel"), tarjetas = [...car.children];
+  const puntos = document.getElementById("car-puntos");
+  puntos.innerHTML = tarjetas.map(() => "<i></i>").join("");
+  const prev = document.getElementById("car-prev"), sig = document.getElementById("car-sig");
+  const paso = () => tarjetas[0].getBoundingClientRect().width + 16;
+  function estadoCarrusel() {
+    const i = Math.round(car.scrollLeft / paso());
+    [...puntos.children].forEach((p, k) => p.classList.toggle("on", k === i));
+    prev.disabled = car.scrollLeft < 8;
+    sig.disabled = car.scrollLeft + car.clientWidth >= car.scrollWidth - 8;
+  }
+  prev.addEventListener("click", () => car.scrollBy({ left: -paso(), behavior: "smooth" }));
+  sig.addEventListener("click", () => car.scrollBy({ left: paso(), behavior: "smooth" }));
+  car.addEventListener("scroll", () => requestAnimationFrame(estadoCarrusel), { passive: true });
+  car.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { e.preventDefault(); sig.click(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); prev.click(); }
+  });
+  estadoCarrusel();
+
+  // ---------- Preguntas: se ven solo las del tema elegido ----------
+  const filtros = document.querySelectorAll("#filtros button");
+  function mostrarTema(g) {
+    filtros.forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.g === g)));
+    document.querySelectorAll("#faq details").forEach((d) => { d.hidden = d.dataset.g !== g; d.open = false; });
+  }
+  filtros.forEach((b) => b.addEventListener("click", () => mostrarTema(b.dataset.g)));
+  mostrarTema("uso");
+
+  // ---------- Barra fija en el celular: aparece al pasar la primera pantalla y se va junto al cierre ----------
+  const barra = document.getElementById("barra"), cierre = document.getElementById("contacto");
+  const hero = document.querySelector(".hero");
+  let enHero = true, enCierre = false;
+  const actualizar = () => barra.classList.toggle("ver", !enHero && !enCierre);
+  new IntersectionObserver((e) => { enHero = e[0].isIntersecting; actualizar(); }).observe(hero);
+  new IntersectionObserver((e) => { enCierre = e[0].isIntersecting; actualizar(); }).observe(cierre);
+</script>
+</body>
+</html>
