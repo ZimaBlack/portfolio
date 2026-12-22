@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prototipo de apertura con scroll</title>
+<meta name="claude:search" content="Prototipo de una apertura inmersiva para la preventa de un disco: una acuarela de un paisaje con un personaje caminando, separada en seis capas de profundidad. Al hacer scroll la cámara atraviesa flores, pasto y matas hasta entrar en el pecho del personaje y fundir a negro. Efecto parallax, foco cinematográfico y textura de acuarela animada en WebGL.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0a12;--ink:#f3eef6;--soft:#b9adc6}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+#track{height:720vh}
+#stage{position:sticky;top:0;height:100vh;height:100svh;display:grid;place-items:center;overflow:hidden}
+#frame{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;overflow:hidden;background:#000}
+@media(max-aspect-ratio:9/16){#frame{width:100%;height:100%;aspect-ratio:auto}}
+canvas{display:block;width:100%;height:100%}
+#paper,#vig,#black{position:absolute;inset:0;pointer-events:none}
+#paper{mix-blend-mode:multiply;opacity:.3;background-size:420px 420px}
+#vig{background:radial-gradient(120% 90% at 50% 58%,transparent 55%,rgba(20,8,30,.55))}
+#black{background:#000;opacity:0}
+.copy{position:absolute;left:0;right:0;padding:0 24px;text-align:center;pointer-events:none;transition:opacity .2s}
+#relief{position:absolute;inset:0;pointer-events:none;background:url(layers/paper.webp) 0 0/512px 512px;mix-blend-mode:overlay;opacity:.75}
+#outro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px;text-align:center;visibility:hidden}
+#endpaper,#bokeh,#endvig{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 3s ease;pointer-events:none}
+/* fondo oscuro con aguadas tenues, sin papel */
+#endpaper{background:radial-gradient(70% 55% at 50% 46%,transparent 35%,rgba(0,0,0,.75) 100%),radial-gradient(45% 30% at 50% 44%,rgba(70,50,88,.22),transparent 70%),#07060a}
+#outro.on{visibility:visible}#outro.on #bokeh,#outro.on #endpaper,#outro.on #endvig{opacity:1}
+#bokeh{filter:blur(5px)}
+/* sombra de viñeta por encima de las motas: los bordes las tapan */
+#endvig{background:radial-gradient(75% 60% at 50% 46%,transparent 40%,rgba(4,3,6,.7) 75%,#040306 100%)}
+#outro>:not(canvas):not(#endpaper):not(#endvig){position:relative;opacity:0;filter:blur(14px);transform:scale(1.04);transition:opacity 1.8s ease,filter 1.8s ease,transform 2.4s ease}
+#outro.on>:not(canvas):not(#endpaper):not(#endvig){opacity:1;filter:blur(0);transform:none}
+#outro.on #get{transition-delay:1.2s}
+#three{width:min(12%,52px)}
+#word{width:min(74%,360px);margin:20px 0}
+/* foco coordinado: un mismo ciclo; cuando uno se enfoca el otro se suaviza, con el mismo brillo */
+/* un solo foco para todo el bloque (salvo el botón): --rf va de 0 (nítido) a 1 (desenfocado) */
+#focus{display:flex;flex-direction:column;align-items:center;gap:22px}
+#outro.on>#focus{filter:blur(calc(var(--rf,0)*1.8px))!important;opacity:calc(1 - var(--rf,0)*.28)!important}
+#three{filter:drop-shadow(0 0 12px rgba(255,236,210,.5))}
+#grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:overlay;opacity:0}
+#outro p{margin:0;color:#ddd3e4;font-size:15px}
+#tag{font:500 14px/1.9 Jost,'Futura','Century Gothic',sans-serif!important;letter-spacing:.42em;margin-right:-.42em!important;color:#efe8f3!important}
+/* botón de vidrio: fondo translúcido con desenfoque, borde con luz arriba y un reflejo que cruza cada tanto */
+#get{position:relative;overflow:hidden;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.28);border-top-color:rgba(255,255,255,.55);background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 55%,rgba(255,255,255,.08));backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.35);color:#fff;font:400 22px/1 Jost,'Futura',sans-serif;cursor:pointer;transition:opacity 1.8s ease,filter 1.8s ease,transform 2.4s ease,background .3s,border-color .3s,box-shadow .3s}
+#get::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.55) 48%,rgba(255,255,255,.12) 54%,transparent 62%);transform:translateX(-120%);animation:shine 7s ease-in-out 4s infinite;pointer-events:none}
+@keyframes shine{0%,82%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+#get:hover{border-color:rgba(255,255,255,.7);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.25),0 0 22px rgba(255,236,210,.25)}#get:focus-visible{outline:1px solid #fff;outline-offset:4px}
+#got{font-size:13px!important;color:var(--soft)!important;min-height:1.2em;margin-top:-10px!important}
+#hint{bottom:96px;font-size:13px;color:rgba(255,255,255,.9);text-shadow:0 1px 8px rgba(30,15,45,.55)}
+#hint span{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:8px;opacity:0;transition:opacity 1.2s ease}
+#hint span.on{opacity:1}
+#hint svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#scroll{position:absolute;left:50%;bottom:28px;translate:-50% 0;width:22px;height:36px;border:1.6px solid rgba(255,255,255,.85);border-radius:12px;pointer-events:none;box-shadow:0 0 12px rgba(30,15,45,.35)}
+#scroll::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(-2px)}30%{opacity:1}70%{opacity:1;transform:translateY(9px)}100%{opacity:0;transform:translateY(11px)}}
+@media(prefers-reduced-motion:reduce){#scroll::after,#get::after{animation:none}#outro>*{transition:none}}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:14px;background:var(--bg)}
+#side{position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 40%,#2a1f36,var(--bg))}
+</style>
+</head>
+<body>
+<div id="side"></div>
+<div id="track">
+  <div id="stage">
+    <div id="frame">
+      <canvas id="c" aria-label="Devenir Interno: paisaje en acuarela con un personaje caminando hacia el sol"></canvas>
+      <div id="paper"></div>
+      <div id="vig"></div>
+      <div id="relief"></div>
+      <div class="copy" id="hint" aria-live="polite">
+        <span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>Volume up</span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/></svg>Headphones on</span>
+      </div>
+      <div id="scroll" aria-label="Desliza hacia abajo"></div>
+      <div id="black"></div>
+      <div id="outro">
+        <div id="endpaper" aria-hidden="true"></div>
+        <canvas id="bokeh" aria-hidden="true"></canvas>
+        <div id="endvig" aria-hidden="true"></div>
+        <div id="focus">
+          <img id="three" src="symbol.svg" alt="">
+          <img id="word" src="wordmark.svg" alt="Devenir Interno">
+          <p id="tag">PREVENTA<br>EXCLUSIVA</p>
+        </div>
+        <button id="get" type="button" aria-label="Obtener la preventa">Ω</button>
+        <p id="got" role="status"></p>
+      </div>
+      <canvas id="grain" aria-hidden="true"></canvas>
+      <div id="load">Cargando capas…</div>
+    </div>
+  </div>
+</div>
+<script>
+{
+// ---- capas: archivo, distancia (Z) y recorte en la imagen original (px de 960 × 1280)
+const IW = 960, IH = 1280;
+const LAYERS = [
+  {f:'layers/6-cielo.webp',     d:9.0, wet:.006, sky:1},
+  {f:'layers/5-arboles.webp',   d:4.6, wet:.0025},
+  {f:'symbol.svg',              d:3.8, wet:.003, sym:1, box:[.5,.29,.27]},   // centro x, centro y, alto (fracción de la imagen)
+  {f:'layers/4-matas.webp',     d:3.1, wet:.003},
+  {f:'layers/3-personaje.webp', d:2.6, wet:.0015, crop:[440,760,600,900], fig:1},
+  {f:'layers/2-pasto.webp',     d:1.6, wet:.003},
+  {f:'layers/1-flores.webp',    d:1.0, wet:.004},
+];
+const HEART = [483/IW, 805/IH];           // punto del pecho, en coordenadas de la imagen
+const D3 = 2.6;                           // profundidad del personaje
+// progreso del scroll → avance de cámara (0 = inicio, 1 = plano del personaje)
+const camAt = curve([[0,0],[.10,.05],[.35,.40],[.55,.63],[.80,.93],[.95,.99],[1,.995]]);
+// el foco queda siempre en el personaje: el desenfoque cambia solo por la geometría, en continuo con el avance
+// interpolación cúbica monótona (Fritsch–Carlson): la velocidad no se frena en cada clave
+function curve(k){ const n=k.length, x=k.map(e=>e[0]), y=k.map(e=>e[1]), d=[], m=new Array(n);
+  for(let i=0;i<n-1;i++) d.push((y[i+1]-y[i])/(x[i+1]-x[i]));
+  m[0]=d[0]; m[n-1]=d[n-2];
+  for(let i=1;i<n-1;i++) m[i] = d[i-1]*d[i] <= 0 ? 0 : 3*(x[i+1]-x[i-1]) / ((2*x[i+1]-x[i]-x[i-1])/d[i-1] + (x[i+1]+x[i]-2*x[i-1])/d[i]);
+  return p=>{ if(p<=x[0]) return y[0]; if(p>=x[n-1]) return y[n-1];
+    let i=0; while(p>x[i+1]) i++;
+    const h=x[i+1]-x[i], t=(p-x[i])/h, t2=t*t, t3=t2*t;
+    return (2*t3-3*t2+1)*y[i] + (t3-2*t2+t)*h*m[i] + (-2*t3+3*t2)*y[i+1] + (t3-t2)*h*m[i+1]; }; }
+const sstep=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// ---- textura de papel (SVG turbulence como fondo multiplicado)
+const paperSvg = `<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .55  0 0 0 0 .5  0 0 0 0 .47  0 0 0 -1.1 1.05'/></filter><filter id='w'><feTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='2' seed='9'/><feColorMatrix values='0 0 0 0 .62  0 0 0 0 .55  0 0 0 0 .6  0 0 0 -.9 .75'/></filter><rect width='100%' height='100%' fill='#fff'/><rect width='100%' height='100%' filter='url(#w)' opacity='.5'/><rect width='100%' height='100%' filter='url(#n)'/></svg>`;
+document.getElementById('paper').style.backgroundImage = `url("data:image/svg+xml,${encodeURIComponent(paperSvg)}")`;
+
+// ---- WebGL2
+const cv = document.getElementById('c');
+const gl = cv.getContext('webgl2', {premultipliedAlpha:true, antialias:false, alpha:false});
+const $ = id=>document.getElementById(id);
+if (!gl) { $('load').textContent = 'Este navegador no tiene WebGL2.'; }
+
+const VS = `#version 300 es
+in vec2 p; uniform mat4 mvp; out vec2 uv;
+void main(){ uv = vec2(p.x, 1.0-p.y); gl_Position = mvp*vec4(p-0.5, 0.0, 1.0); }`;
+const FS = `#version 300 es
+precision highp float;
+in vec2 uv; out vec4 o;
+uniform sampler2D t; uniform float time, blur, wet, fade, sky, fig, glow, gran, texH, sym, dim; uniform vec2 aspectUV;
+float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
+float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+  return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
+float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<5;i++){ s+=a*n(p); p*=2.03; a*=.5; } return s; }
+const vec2 K[8] = vec2[](vec2(1,0),vec2(.707,.707),vec2(0,1),vec2(-.707,.707),vec2(-1,0),vec2(-.707,-.707),vec2(0,-1),vec2(.707,-.707));
+// desenfoque continuo: nivel de mipmap proporcional al radio + 8 muestras en anillo, alfa sin premultiplicar
+vec4 soft(vec2 st, float r){
+  float lod = clamp(log2(max(r*texH, 1.0)) - .5, 0.0, 7.0);
+  vec4 c = textureLod(t, st, lod); vec3 acc = c.rgb*c.a; float aa = c.a;
+  for (int i=0;i<8;i++){ vec4 s = textureLod(t, st + K[i]*r*.6*aspectUV, lod); acc += s.rgb*s.a; aa += s.a; }
+  return vec4(aa > .001 ? acc/aa : c.rgb, aa/9.0);
+}
+void main(){
+  // el agua "respira": desplazamiento lento con ruido
+  vec2 q = uv*vec2(5.0,6.5);
+  vec2 w = vec2(fbm(q + vec2(time*.04, 0.0)), fbm(q + vec2(4.1, time*.035))) - .5;
+  vec2 st = uv + w*wet*(1.0+sky*1.5);
+  vec4 c = soft(st, blur);
+  vec3 col = c.rgb; float a = c.a;
+  if (sym > 0.0) {
+    // símbolo como nube: densidad que se mueve, zonas que se deshilachan y se desenfocan
+    vec2 drift = vec2(time*.025, -time*.018);
+    float cl = fbm(uv*vec2(2.2,2.6) + drift)*.6 + fbm(uv*vec2(7.0,8.0) - drift*1.7)*.4;
+    float dens = smoothstep(.40, .75, cl);
+    vec4 haze = soft(st + (vec2(fbm(uv*4.0+drift), fbm(uv*4.0-drift))-.5)*.09, .035);
+    col = mix(haze.rgb, col, dens);
+    a = mix(haze.a*.6, a*.95, dens) * sym;
+  } else if (sky < .5) {
+    // máscara de ruido en los bordes: el recorte se lava en una aguada irregular en vez de cortar seco
+    float eb = blur + .010;                                   // ancho del borde: siempre algo, más si la capa está fuera de foco
+    vec4 wide = soft(st, eb*2.5);
+    float e = fbm(uv*vec2(9.0,12.0) + vec2(time*.015, 0.0))*.65 + fbm(uv*vec2(60.0,80.0))*.35;
+    float edge = clamp(wide.a + (e-.5)*.9, 0.0, 1.0);
+    float a2 = smoothstep(.25, .75, edge) * smoothstep(.02, .35, a + wide.a*.5);
+    float rim = 1.0 - abs(wide.a*2.0 - 1.0);                  // 1 en la zona del borde
+    col = mix(col, wide.rgb, rim*.55);                        // el color sangra hacia afuera
+    col *= 1.0 - .08*rim*smoothstep(.4,.6,e)*(1.0-fig*.7);    // leve acumulación de pigmento
+    a = a2;
+  } else {
+    float g = exp(-pow(length((uv-vec2(.503,.47))*vec2(1.0,1.33))*5.0, 2.0));
+    col += vec3(1.0,.78,.45)*g*glow;
+  }
+  // granulado del pigmento sobre el papel
+  col *= 1.0 - gran*(fbm(uv*vec2(160.0,140.0))-.5)*.5;
+  col *= dim;                                                 // se oscurece con el avance
+  // el símbolo se mezcla en modo luz: suma color y apenas tapa el fondo
+  float cover = sym > 0.0 ? .6 : 1.0;
+  if (sym > 0.0) col *= .82;
+  o = vec4(col*a*fade, a*fade*cover);
+}`;
+function sh(type, src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; }
+let prog, U = {};
+if (gl) {
+  prog = gl.createProgram();
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  gl.linkProgram(prog); gl.useProgram(prog);
+  for (const u of ['mvp','t','time','blur','wet','fade','sky','fig','glow','gran','aspectUV','texH','sym','dim']) U[u] = gl.getUniformLocation(prog, u);
+  const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0,0,1,0,0,1,1,1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog,'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+}
+
+function loadTex(L){
+  return new Promise((ok, bad)=>{
+    const im = new Image();
+    im.onload = ()=>{
+      const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+      let src = im;
+      if (L.sym){ // rasteriza el símbolo con un halo suave alrededor
+        const c = document.createElement('canvas'), H = 1600, W = Math.round(H*im.width/im.height), pad = 200;
+        c.width = W+pad*2; c.height = H+pad*2; const x = c.getContext('2d');
+        // solo luz: un halo amplio muy tenue y un brillo corto; se funde con el cielo por suma de luz (ver shader)
+        x.shadowColor = 'rgba(255,240,226,.22)'; x.shadowBlur = 120; x.drawImage(im, pad, pad, W, H);
+        x.shadowColor = 'rgba(255,236,214,.35)'; x.shadowBlur = 28; x.drawImage(im, pad, pad, W, H);
+        src = c; L.padX = pad/(W+pad*2); L.padY = pad/(H+pad*2);
+      }
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      for (const p of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, p, gl.CLAMP_TO_EDGE);
+      L.tex = tx; L.w = src.width; L.h = src.height; ok();
+    };
+    im.onerror = ()=>bad(new Error('No se pudo cargar '+L.f));
+    im.src = L.f;
+  });
+}
+
+// ---- matrices (column-major)
+const FOV = 38*Math.PI/180, H1 = 2*Math.tan(FOV/2);
+function persp(aspect, near, far){ const f=1/Math.tan(FOV/2), nf=1/(near-far);
+  return [f/aspect,0,0,0, 0,f,0,0, 0,0,(far+near)*nf,-1, 0,0,2*far*near*nf,0]; }
+function mul(a,b){ const o=new Array(16); for(let c=0;c<4;c++)for(let r=0;r<4;r++){let s=0;for(let k=0;k<4;k++)s+=a[k*4+r]*b[c*4+k];o[c*4+r]=s;} return o; }
+// plano de la capa: escala + traslación, en el espacio de la cámara
+function model(sx, sy, tx, ty, tz){ return [sx,0,0,0, 0,sy,0,0, 0,0,1,0, tx,ty,tz,1]; }
+
+// ---- scroll suave (equivalente liviano a Lenis + ScrollTrigger)
+let target = 0, prog01 = 0, mouse=[0,0], mouseS=[0,0];
+const readScroll = ()=>{ const m = document.documentElement.scrollHeight - innerHeight; target = m>0 ? clamp(scrollY/m,0,1) : 0; };
+addEventListener('scroll', ()=>{ readScroll(); lastScroll = performance.now(); }, {passive:true});
+// aviso alternado: Volume up / Headphones on
+{ let k=0; setInterval(()=>{ const sp=document.querySelectorAll('#hint span'); sp[k].classList.remove('on'); k=(k+1)%sp.length; sp[k].classList.add('on'); }, 3200); }
+addEventListener('pointermove', e=>{ if(e.pointerType==='mouse'){ mouse=[e.clientX/innerWidth-.5, e.clientY/innerHeight-.5]; } }, {passive:true});
+
+function resize(){
+  const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio||1, 1.5);
+  cv.width = Math.round(r.width*dpr); cv.height = Math.round(r.height*dpr);
+  gl.viewport(0,0,cv.width,cv.height);
+}
+const ro = new ResizeObserver(()=>gl && resize()); ro.observe(cv);
+
+let last = performance.now(), T = 0, lastScroll = performance.now(), idleNext = 4, pull = 0, pullT = -1;
+function frame(now){
+  const dt = Math.min(.05, (now-last)/1000); last = now; if(!reduce) T += dt;
+  prog01 += (target - prog01) * (1 - Math.exp(-dt*4.5));   // inercia del scroll
+  mouseS[0] += (mouse[0]-mouseS[0])*(1-Math.exp(-dt*3)); mouseS[1] += (mouse[1]-mouseS[1])*(1-Math.exp(-dt*3));
+  const p = prog01;
+  const aspect = cv.width / cv.height;
+  // la imagen (3:4) cubre el alto; en pantallas más anchas que 3:4 cubre el ancho
+  const S = Math.max(1, aspect/0.75) * 1.03;
+  // cámara: avanza hacia el pecho y lo lleva al centro de la pantalla al final
+  const f = camAt(p);
+  const hx = (HEART[0]-.5)*H1*D3*.75*S, hy = (.5-HEART[1])*H1*D3*S;
+  const s = 1-(1-f)*(1-f);
+  const cam = [hx*f + mouseS[0]*.05*(1-f), hy*s - mouseS[1]*.04*(1-f), D3*f];
+  const P = persp(aspect, .002, 40);
+  // en reposo: cada tanto el foco viaja a las flores y vuelve
+  const idle = (now - lastScroll)/1000;
+  if (pullT < 0 && idle > idleNext && p < .25 && !reduce){ pullT = 0; }
+  if (pullT >= 0){ pullT += dt; const D=4.2; pull = Math.sin(Math.PI*Math.min(1,pullT/D))**2; if (pullT > D){ pullT = -1; pull = 0; idleNext = idle + 6 + Math.random()*5; } }
+  if (idle < .2){ idleNext = 4; }
+  const focusDepth = D3 + (1.0 - D3)*pull;
+  const focusDist = Math.max(.03, focusDepth - cam[2]);
+
+  gl.clearColor(0,0,0,1); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.uniform1f(U.time, T);
+  gl.uniform1i(U.t, 0);
+  for (const L of LAYERS){
+    if (!L.tex) continue;
+    const dist = L.d - cam[2];
+    if (dist < .004) continue;                       // ya pasó detrás de la cámara
+    const ph = H1*L.d*S, pw = ph*.75;                // tamaño de la imagen completa a esa distancia
+    let sx=pw, sy=ph, cx=0, cy=0;
+    if (L.box){ const [bx,by,bh]=L.box; sy=ph*bh/(1-2*L.padY); sx=sy*L.w/L.h; cx=(bx-.5)*pw; cy=(.5-by)*ph; }
+    if (L.crop){ const [x0,y0,x1,y1]=L.crop; sx=pw*(x1-x0)/IW; sy=ph*(y1-y0)/IH; cx=((x0+x1)/2/IW-.5)*pw; cy=(.5-(y0+y1)/2/IH)*ph; }
+    const M = model(sx, sy, cx-cam[0], cy-cam[1], -dist);
+    gl.uniformMatrix4fv(U.mvp, false, mul(P, M));
+    // círculo de confusión (lente delgada): |1/d − 1/foco|, en fracción de pantalla
+    const coc = .016*(1 + 1.4*pull)*Math.tanh(.45*Math.abs(Math.log(dist/focusDist)));  // suave y acotado
+    const uvPerScreen = (H1*dist)/(H1*L.d*S);         // cuánto de la textura ocupa una pantalla
+    let blurUV = (L.fig ? Math.min(coc, .006) : L.sym ? Math.min(coc, .0008) : coc)*uvPerScreen; if (L.crop) blurUV *= IH/(L.crop[3]-L.crop[1]);
+    gl.uniform1f(U.blur, blurUV);
+    gl.uniform2f(U.aspectUV, L.h/L.w, 1); gl.uniform1f(U.texH, L.h);
+    gl.uniform1f(U.wet, L.wet * (reduce?0:1));
+    gl.uniform1f(U.fade, sstep(.004, .08, dist));
+    gl.uniform1f(U.sky, L.sky?1:0);
+    gl.uniform1f(U.fig, L.fig?1:0);
+    gl.uniform1f(U.sym, L.sym ? Math.max(1e-4, (.5 + .2*Math.sin(T*.5) + .14*Math.sin(T*.23+1.3)) * (1 - sstep(.04,.24,p))) : 0);
+    gl.uniform1f(U.dim, 1 - .38*sstep(.0,.85,p));
+    gl.uniform1f(U.glow, L.sky ? .08 + .35*sstep(.1,.8,p) : 0);
+    gl.uniform1f(U.gran, .18 + (L.fig ? .9*sstep(2,30,L.d/dist) : 0));   // crece con el acercamiento real
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, L.tex);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  // capas HTML
+  $('black').style.opacity = sstep(.82, .97, p);
+  $('hint').style.opacity = 1 - sstep(0, .04, p);
+  $('scroll').style.opacity = 1 - sstep(.0, .05, p);
+  $('outro').classList.toggle('on', p > .955);
+  $('paper').style.opacity = .3*(1-sstep(.84,.97,p)); $('grain').style.opacity = .16*sstep(.86,.97,p);   // ruido solo en la parte oscura $('relief').style.opacity = .75*(1-sstep(.84,.95,p));
+  requestAnimationFrame(frame);
+}
+
+if (gl) {
+  resize(); readScroll();
+  Promise.all(LAYERS.map(loadTex)).then(()=>{ $('load').remove(); requestAnimationFrame(frame); })
+    .catch(e=>{ $('load').textContent = e.message; });
+}
+// grano estático: ruido que cambia ~16 veces por segundo, en un plano leve sobre todo
+{
+  const g = $('grain'), x = g.getContext('2d'), w = 180, h = 320; g.width = w; g.height = h;
+  const img = x.createImageData(w, h), d = img.data; let lastG = 0;
+  const tick = t=>{ if (t - lastG > 60){ lastG = t; for (let i=0;i<d.length;i+=4){ const v = Math.random()*255; d[i]=d[i+1]=d[i+2]=v; d[i+3]=255; } x.putImageData(img,0,0); }
+    if (!reduce) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+}
+// partículas de luz desenfocadas en el cierre (bokeh): grandes = lejos del foco = más suaves
+{
+  const bc = $('bokeh'), bx = bc.getContext('2d'), ou = $('outro'); let parts = [], run = false, lt = 0, t0 = 0;
+  const seed = ()=>{ const r = bc.getBoundingClientRect(), d = Math.min(devicePixelRatio||1, 1.5);
+    bc.width = r.width*d; bc.height = r.height*d;
+    parts = Array.from({length: 34}, ()=>{ const z = Math.random();
+      return {x: Math.random()*bc.width, y: Math.random()*bc.height, r: (3 + z*z*28)*d, s: (6 + z*16)*d, ph: Math.random()*6.3,
+        a: .10 + (1-z)*.35, h: Math.random() < .7 ? '255,226,190' : '214,196,255', soft: .15 + z*.75}; }); };
+  const draw = t=>{ if (!run) return; const dt = Math.min(.05, (t - lt)/1000 || 0); lt = t;
+    // ciclo de foco compartido: 3 s nítido tras la entrada, luego 10 s por ciclo
+    const k = Math.max(0, (t - t0)/1000 - 3), rf = .5 - .5*Math.cos(2*Math.PI*k/10);
+    ou.style.setProperty('--rf', rf.toFixed(3));
+    bx.clearRect(0,0,bc.width,bc.height); bx.globalCompositeOperation = 'lighter';
+    for (const q of parts){ q.y -= q.s*dt; q.x += Math.sin(t/1000*.4 + q.ph)*q.s*.25*dt; if (q.y < -q.r*2){ q.y = bc.height + q.r*2; q.x = Math.random()*bc.width; }
+      // viñeta: casi nada en el centro, más motas y más grandes hacia los bordes (más cerca de cámara)
+      const ex = (q.x/bc.width - .5)*2, ey = (q.y/bc.height - .5)*1.6, e = Math.min(1, Math.hypot(ex, ey));
+      const ve = Math.max(0, (e - .35)/.55), vv = ve*ve*(3 - 2*ve); if (vv < .01) continue;
+      const rr = q.r*(.6 + .9*vv);
+      const tw = (.75 + .25*Math.sin(t/1000*.9 + q.ph))*vv*(1 + .35*rf), g = bx.createRadialGradient(q.x,q.y,0,q.x,q.y,rr);
+      g.addColorStop(0, `rgba(${q.h},${q.a*tw})`); g.addColorStop(Math.max(.05, .55 - q.soft*.5)*(1 - .25*rf) + .05, `rgba(${q.h},${q.a*tw*.8})`); g.addColorStop(1, `rgba(${q.h},0)`);
+      bx.fillStyle = g; bx.beginPath(); bx.arc(q.x,q.y,rr,0,7); bx.fill(); }
+    requestAnimationFrame(draw); };
+  new MutationObserver(()=>{ const on = $('outro').classList.contains('on');
+    if (on && !run && !reduce){ run = true; if (!parts.length) seed(); lt = t0 = performance.now(); requestAnimationFrame(draw); }
+    if (!on) run = false; }).observe($('outro'), {attributes: true, attributeFilter: ['class']});
+}
+$('get').addEventListener('click', ()=>{ $('got').textContent = 'Aquí se abre la compra de la preventa.'; });
+window.__setProgress = v=>{ prog01 = target = v; };   // para pruebas
+window.__pullAt = v=>{ pullT = v; };
+}
+</script>
+</body>
+</html>
