@@ -32,7 +32,7 @@ canvas{display:block;width:100%;height:100%}
 #vig{background:radial-gradient(120% 90% at 50% 58%,transparent 55%,rgba(20,8,30,.55))}
 #black{background:#000;opacity:0}
 .copy{position:absolute;left:0;right:0;padding:0 24px;text-align:center;pointer-events:none;transition:opacity .2s}
-#relief{position:absolute;inset:0;pointer-events:none;background:url(layers/paper.webp) 0 0/512px 512px;mix-blend-mode:overlay;opacity:.75}
+#relief{position:absolute;inset:0;pointer-events:none;background:url(layers/paper.webp) 0 0/512px 512px;mix-blend-mode:overlay;opacity:.3}
 #outro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 24px calc(24px + var(--tapado));text-align:center;visibility:hidden}
 #endpaper,#bokeh,#endvig{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 3s ease;pointer-events:none}
 /* fondo oscuro con aguadas tenues, sin papel */
@@ -263,7 +263,7 @@ addEventListener('scroll', ()=>{ readScroll(); lastScroll = performance.now(); }
 addEventListener('pointermove', e=>{ if(e.pointerType==='mouse'){ mouse=[e.clientX/innerWidth-.5, e.clientY/innerHeight-.5]; } }, {passive:true});
 
 function resize(){
-  const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio||1, movil ? 1 : 1.5);
+  const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio||1, movil ? 1.25 : 1.5);
   cv.width = Math.round(r.width*dpr); cv.height = Math.round(r.height*dpr);
   gl.viewport(0,0,cv.width,cv.height);
 }
