@@ -16,6 +16,12 @@
 html{overscroll-behavior:none}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 #track{height:720vh;height:720lvh}
+/* celulares y tabletas: recorrido corto y sin las capas de mezcla que más cuestan */
+@media(pointer:coarse){
+  #track{height:300vh;height:300lvh}
+  #paper,#grain{display:none}
+  #outro.on>#focus{filter:none!important;opacity:1!important}
+}
 #stage{position:sticky;top:0;height:100vh;height:100lvh;display:grid;place-items:center;overflow:hidden}
 #frame{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;overflow:hidden;background:#000}
 /* en vertical (celulares y tabletas) la escena llena toda la pantalla */
@@ -114,7 +120,9 @@ const LAYERS = [
 const HEART = [483/IW, 805/IH];           // punto del pecho, en coordenadas de la imagen
 const D3 = 2.6;                           // profundidad del personaje
 // progreso del scroll → avance de cámara (0 = inicio, 1 = plano del personaje)
-const camAt = curve([[0,0],[.10,.05],[.35,.40],[.55,.63],[.80,.93],[.95,.99],[1,.995]]);
+const camAt = curve(matchMedia('(pointer: coarse)').matches
+  ? [[0,0],[.25,.30],[.55,.68],[.80,.93],[.95,.99],[1,.995]]
+  : [[0,0],[.10,.05],[.35,.40],[.55,.63],[.80,.93],[.95,.99],[1,.995]]);
 // el foco queda siempre en el personaje: el desenfoque cambia solo por la geometría, en continuo con el avance
 // interpolación cúbica monótona (Fritsch–Carlson): la velocidad no se frena en cada clave
 function curve(k){ const n=k.length, x=k.map(e=>e[0]), y=k.map(e=>e[1]), d=[], m=new Array(n);
@@ -150,14 +158,14 @@ uniform sampler2D t; uniform float time, blur, wet, fade, sky, fig, glow, gran, 
 float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7)))*43758.5453); }
 float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
   return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
-float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<5;i++){ s+=a*n(p); p*=2.03; a*=.5; } return s; }
+float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<OCT;i++){ s+=a*n(p); p*=2.03; a*=.5; } return s*.96875/(1.0-pow(.5,float(OCT))); }
 const vec2 K[8] = vec2[](vec2(1,0),vec2(.707,.707),vec2(0,1),vec2(-.707,.707),vec2(-1,0),vec2(-.707,-.707),vec2(0,-1),vec2(.707,-.707));
 // desenfoque continuo: nivel de mipmap proporcional al radio + 8 muestras en anillo, alfa sin premultiplicar
 vec4 soft(vec2 st, float r){
   float lod = clamp(log2(max(r*texH, 1.0)) - .5, 0.0, 7.0);
   vec4 c = textureLod(t, st, lod); vec3 acc = c.rgb*c.a; float aa = c.a;
-  for (int i=0;i<8;i++){ vec4 s = textureLod(t, st + K[i]*r*.6*aspectUV, lod); acc += s.rgb*s.a; aa += s.a; }
-  return vec4(aa > .001 ? acc/aa : c.rgb, aa/9.0);
+  for (int i=0;i<TAPS;i++){ vec4 s = textureLod(t, st + K[i*(8/TAPS)]*r*.6*aspectUV, lod); acc += s.rgb*s.a; aa += s.a; }
+  return vec4(aa > .001 ? acc/aa : c.rgb, aa/float(TAPS+1));
 }
 void main(){
   // el agua "respira": desplazamiento lento con ruido
@@ -201,7 +209,8 @@ function sh(type, src){ const s=gl.createShader(type); gl.shaderSource(s,src); g
 let prog, U = {};
 if (gl) {
   prog = gl.createProgram();
-  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+  gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS));
+  gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS.replace('precision highp float;', `precision highp float;\n#define OCT ${movil?3:5}\n#define TAPS ${movil?4:8}`)));
   gl.linkProgram(prog); gl.useProgram(prog);
   for (const u of ['mvp','t','time','blur','wet','fade','sky','fig','glow','gran','aspectUV','texH','sym','dim']) U[u] = gl.getUniformLocation(prog, u);
   const vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, vb);
@@ -254,7 +263,7 @@ addEventListener('scroll', ()=>{ readScroll(); lastScroll = performance.now(); }
 addEventListener('pointermove', e=>{ if(e.pointerType==='mouse'){ mouse=[e.clientX/innerWidth-.5, e.clientY/innerHeight-.5]; } }, {passive:true});
 
 function resize(){
-  const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio||1, movil ? 1.25 : 1.5);
+  const r = cv.getBoundingClientRect(), dpr = Math.min(devicePixelRatio||1, movil ? 1 : 1.5);
   cv.width = Math.round(r.width*dpr); cv.height = Math.round(r.height*dpr);
   gl.viewport(0,0,cv.width,cv.height);
 }
@@ -263,7 +272,7 @@ const ro = new ResizeObserver(()=>gl && resize()); ro.observe(cv);
 let last = performance.now(), T = 0, lastScroll = performance.now(), idleNext = 4, pull = 0, pullT = -1;
 function frame(now){
   const dt = Math.min(.05, (now-last)/1000); last = now; if(!reduce) T += dt;
-  prog01 += (target - prog01) * (1 - Math.exp(-dt*4.5));   // inercia del scroll
+  prog01 += (target - prog01) * (1 - Math.exp(-dt*(movil?12:4.5)));   // inercia del scroll
   mouseS[0] += (mouse[0]-mouseS[0])*(1-Math.exp(-dt*3)); mouseS[1] += (mouse[1]-mouseS[1])*(1-Math.exp(-dt*3));
   const p = prog01;
   const aspect = cv.width / cv.height;
