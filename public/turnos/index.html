@@ -689,6 +689,35 @@
   </section>
 
   <!-- 9. Llamado final -->
+  <section class="consulta" id="consulta">
+    <style>
+      .consulta{padding:56px 20px}.consulta form{max-width:560px;margin:0 auto;display:grid;gap:14px}
+      .consulta h2,.consulta p{max-width:560px;margin:0 auto 14px}
+      .consulta label{display:grid;gap:4px;font-weight:700;font-size:.9rem}
+      .consulta input,.consulta textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cfc9bf;border-radius:12px;background:#fff;color:#161616;width:100%;box-sizing:border-box}
+      .consulta button{justify-self:start;cursor:pointer;border:0}
+    </style>
+    <h2>Escríbanos por correo</h2>
+    <p>Se abre su correo con el mensaje ya armado: revíselo y envíelo. Si no se abre, escriba a <b>zma.blk.design@gmail.com</b>.</p>
+    <form id="form-consulta">
+      <label>Su nombre <input name="nombre" required autocomplete="name"></label>
+      <label>Nombre del local <input name="local" required autocomplete="organization"></label>
+      <label>Cómo le respondemos (teléfono o correo) <input name="contacto" required></label>
+      <label>Consulta <textarea name="consulta" rows="4" required></textarea></label>
+      <button class="btn" type="submit" data-evento="consulta_correo">Preparar correo</button>
+    </form>
+    <script>
+      function armarConsulta(d) {
+        const cuerpo = "Nombre: " + d.nombre + "\nLocal: " + d.local + "\nContacto: " + d.contacto + "\n\n" + d.consulta;
+        return "mailto:zma.blk.design@gmail.com?subject=" + encodeURIComponent("Consulta por turnos: " + d.local) + "&body=" + encodeURIComponent(cuerpo);
+      }
+      document.getElementById("form-consulta").addEventListener("submit", (e) => {
+        e.preventDefault();
+        location.href = armarConsulta(Object.fromEntries(new FormData(e.target)));
+      });
+    </script>
+  </section>
+
   <section class="cierre" id="contacto">
     <div class="caja">
       <h2>Menos mensajes.<br><em>Más turnos.</em></h2>
