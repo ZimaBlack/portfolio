@@ -43,23 +43,31 @@ canvas{display:block;width:100%;height:100%}
 #endvig{background:radial-gradient(75% 60% at 50% 46%,transparent 40%,rgba(4,3,6,.7) 75%,#040306 100%)}
 #outro>:not(canvas):not(#endpaper):not(#endvig){position:relative;opacity:0;filter:blur(14px);transform:scale(1.04);transition:opacity 1.8s ease,filter 1.8s ease,transform 2.4s ease}
 #outro.on>:not(canvas):not(#endpaper):not(#endvig){opacity:1;filter:blur(0);transform:none}
-#outro.on #get{transition-delay:1.2s}
-#three{width:min(12%,52px)}
-#word{width:min(74%,360px);margin:20px 0}
 /* foco coordinado: un mismo ciclo; cuando uno se enfoca el otro se suaviza, con el mismo brillo */
 /* un solo foco para todo el bloque (salvo el botón): --rf va de 0 (nítido) a 1 (desenfocado) */
-#focus{display:flex;flex-direction:column;align-items:center;gap:22px}
+#focus{display:flex;justify-content:center;width:100%}
 #outro.on>#focus{filter:blur(calc(var(--rf,0)*1.8px))!important;opacity:calc(1 - var(--rf,0)*.28)!important}
-#three{filter:drop-shadow(0 0 12px rgba(255,236,210,.5))}
 #grain{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:overlay;opacity:0}
-#outro p{margin:0;color:#ddd3e4;font-size:15px}
-#tag{font:500 14px/1.9 Jost,'Futura','Century Gothic',sans-serif!important;letter-spacing:.42em;margin-right:-.42em!important;color:#efe8f3!important}
-/* botón de vidrio: fondo translúcido con desenfoque, borde con luz arriba y un reflejo que cruza cada tanto */
-#get{position:relative;overflow:hidden;width:56px;height:56px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.28);border-top-color:rgba(255,255,255,.55);background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.04) 55%,rgba(255,255,255,.08));backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);box-shadow:inset 0 1px 1px rgba(255,255,255,.35),inset 0 -6px 12px rgba(0,0,0,.25),0 6px 18px rgba(0,0,0,.35);color:#fff;font:400 22px/1 Jost,'Futura',sans-serif;cursor:pointer;transition:opacity 1.8s ease,filter 1.8s ease,transform 2.4s ease,background .3s,border-color .3s,box-shadow .3s}
-#get::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.55) 48%,rgba(255,255,255,.12) 54%,transparent 62%);transform:translateX(-120%);animation:shine 7s ease-in-out 4s infinite;pointer-events:none}
+/* tarjeta del disco: vidrio con borde de luz y un reflejo que cruza cada tanto */
+#disco{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;width:min(100%,300px,calc(100svh - 250px));padding:14px;border-radius:18px;border:1px solid rgba(255,255,255,.16);border-top-color:rgba(255,255,255,.4);background:linear-gradient(160deg,rgba(255,255,255,.13),rgba(255,255,255,.04) 55%,rgba(255,255,255,.07));backdrop-filter:blur(12px) saturate(140%);-webkit-backdrop-filter:blur(12px) saturate(140%);box-shadow:inset 0 1px 1px rgba(255,255,255,.2),0 18px 50px rgba(0,0,0,.55);color:#fff;text-align:left;text-decoration:none;transition:border-color .3s,box-shadow .3s,transform .3s}
+#disco::after{content:"";position:absolute;inset:-20%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.22) 49%,rgba(255,255,255,.05) 54%,transparent 62%);transform:translateX(-120%);animation:shine 7s ease-in-out 4s infinite;pointer-events:none}
 @keyframes shine{0%,82%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
-#get:hover{border-color:rgba(255,255,255,.7);box-shadow:inset 0 1px 1px rgba(255,255,255,.45),inset 0 -6px 12px rgba(0,0,0,.25),0 0 22px rgba(255,236,210,.25)}#get:focus-visible{outline:1px solid #fff;outline-offset:4px}
-#got{font-size:13px!important;color:var(--soft)!important;min-height:1.2em;margin-top:-10px!important}
+#disco:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.55);box-shadow:inset 0 1px 1px rgba(255,255,255,.3),0 18px 50px rgba(0,0,0,.55),0 0 30px rgba(255,236,210,.22)}
+#disco a{color:inherit;text-decoration:none}#disco a:focus-visible{outline:1px solid #fff;outline-offset:4px;border-radius:8px}
+.album{display:flex;flex-direction:column;gap:14px}
+.tapa{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+.datos{display:flex;align-items:center;gap:12px}
+.info{flex:1;display:flex;flex-direction:column}
+.info strong{font:500 18px/1.35 Jost,'Futura','Century Gothic',sans-serif}
+.info span{font-size:14px;color:#ddd3e4}
+.info small{font-size:12px;color:var(--soft);margin-top:2px}
+.play{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#1ed760;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.play svg{width:22px;height:22px;fill:#000}
+.marca{display:flex;gap:8px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#ddd3e4}
+.marca a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);transition:background .3s}
+.marca a:hover{background:rgba(255,255,255,.16)}
+.marca svg{width:18px;height:18px}.marca circle{fill:#1ed760}.marca path{fill:none;stroke:#000;stroke-width:1.7;stroke-linecap:round}
+.marca .yt rect{fill:#f03}.marca .yt path{fill:#fff;stroke:none}
 #hint{bottom:calc(96px + var(--tapado));font-size:13px;color:rgba(255,255,255,.9);text-shadow:0 1px 8px rgba(30,15,45,.55)}
 #hint span{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:8px;opacity:0;transition:opacity 1.2s ease}
 #hint span.on{opacity:1}
@@ -67,7 +75,7 @@ canvas{display:block;width:100%;height:100%}
 #scroll{position:absolute;left:50%;bottom:calc(28px + var(--tapado));translate:-50% 0;width:22px;height:36px;border:1.6px solid rgba(255,255,255,.85);border-radius:12px;pointer-events:none;box-shadow:0 0 12px rgba(30,15,45,.35)}
 #scroll::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#fff;animation:wheel 1.8s ease-in-out infinite}
 @keyframes wheel{0%{opacity:0;transform:translateY(-2px)}30%{opacity:1}70%{opacity:1;transform:translateY(9px)}100%{opacity:0;transform:translateY(11px)}}
-@media(prefers-reduced-motion:reduce){#scroll::after,#get::after{animation:none}#outro>*{transition:none}}
+@media(prefers-reduced-motion:reduce){#scroll::after,#disco::after{animation:none}#outro>*{transition:none}}
 #load{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:14px;background:var(--bg)}
 #side{position:fixed;inset:0;z-index:-1;background:radial-gradient(70% 60% at 50% 40%,#2a1f36,var(--bg))}
 </style>
@@ -92,12 +100,24 @@ canvas{display:block;width:100%;height:100%}
         <canvas id="bokeh" aria-hidden="true"></canvas>
         <div id="endvig" aria-hidden="true"></div>
         <div id="focus">
-          <img id="three" src="symbol.svg" alt="">
-          <img id="word" src="wordmark.svg" alt="Devenir Interno">
-          <p id="tag">PREVENTA<br>EXCLUSIVA</p>
+          <div id="disco">
+            <a class="album" href="https://open.spotify.com/album/0iPXdiiLWV9Ai3ueIN4lOh" target="_blank" rel="noopener" aria-label="Escuchar Devenir Interno II, de Sebastián Barrio, en Spotify">
+            <img class="tapa" src="tapa-disco-2.jpg" width="640" height="640" alt="">
+            <span class="datos">
+              <span class="info">
+                <strong>Devenir Interno II</strong>
+                <span>Sebastián Barrio</span>
+                <small>Álbum · 2023 · 12 canciones</small>
+              </span>
+              <span class="play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            </span>
+            </a>
+            <div class="marca">
+              <a href="https://open.spotify.com/album/0iPXdiiLWV9Ai3ueIN4lOh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12"/><path d="M5.6 8.9c4.3-1.3 9.3-.9 12.9 1.2M6.2 12.3c3.600-1 7.700-.6 10.700 1.100M6.9 15.500c2.900-.8 6-.5 8.400.9"/></svg>Spotify</a>
+              <a href="https://www.youtube.com/playlist?list=OLAK5uy_kHv1dsr37zrrkRVeMuqK_IbMxavJf8rNE" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><rect x="0" y="3.5" width="24" height="17" rx="5"/><path d="M9.6 8.4v7.2l6.3-3.6z"/></svg>YouTube</a>
+            </div>
+          </div>
         </div>
-        <button id="get" type="button" aria-label="Obtener la preventa">Ω</button>
-        <p id="got" role="status"></p>
       </div>
       <canvas id="grain" aria-hidden="true"></canvas>
       <div id="load">Cargando capas…</div>
@@ -370,7 +390,6 @@ if (gl) {
     if (on && !run && !reduce){ run = true; if (!parts.length) seed(); lt = t0 = performance.now(); requestAnimationFrame(draw); }
     if (!on) run = false; }).observe($('outro'), {attributes: true, attributeFilter: ['class']});
 }
-$('get').addEventListener('click', ()=>{ $('got').textContent = 'Aquí se abre la compra de la preventa.'; });
 window.__setProgress = v=>{ prog01 = target = v; };   // para pruebas
 window.__pullAt = v=>{ pullT = v; };
 }
