@@ -22,7 +22,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,sys
   #paper,#grain{display:none}
   #outro.on>#focus{filter:none!important;opacity:1!important}
 }
-#stage{position:sticky;top:0;height:100vh;height:100lvh;display:grid;place-items:center;overflow:hidden}
+#stage{position:sticky;top:0;height:100vh;height:100lvh;display:flex;align-items:center;justify-content:center;overflow:hidden}
 #frame{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;overflow:hidden;background:#000}
 /* en vertical (celulares y tabletas) la escena llena toda la pantalla */
 @media(orientation:portrait){#frame{width:100%;height:100%;aspect-ratio:auto}}
@@ -31,6 +31,8 @@ canvas{display:block;width:100%;height:100%}
 #paper{mix-blend-mode:multiply;opacity:.3;background-size:420px 420px}
 #vig{background:radial-gradient(120% 90% at 50% 58%,transparent 55%,rgba(20,8,30,.55))}
 #black{background:#000;opacity:0}
+/* la oscuridad se cierra sobre la figura antes del negro */
+#tunel{position:absolute;inset:-35%;pointer-events:none;opacity:0;background:radial-gradient(closest-side,transparent 26%,rgba(5,3,9,.55) 66%,#040307 100%)}
 .copy{position:absolute;left:0;right:0;padding:0 24px;text-align:center;pointer-events:none;transition:opacity .2s}
 #relief{position:absolute;inset:0;pointer-events:none;background:url(layers/paper.webp) 0 0/512px 512px;mix-blend-mode:overlay;opacity:.3}
 #outro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:24px 24px calc(24px + var(--tapado));text-align:center;visibility:hidden}
@@ -89,6 +91,7 @@ canvas{display:block;width:100%;height:100%}
       <div id="paper"></div>
       <div id="vig"></div>
       <div id="relief"></div>
+      <div id="tunel" aria-hidden="true"></div>
       <div class="copy" id="hint" aria-live="polite">
         <span class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>Volume up</span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3.5" y="14" width="4" height="6" rx="1.5"/><rect x="16.5" y="14" width="4" height="6" rx="1.5"/></svg>Headphones on</span>
@@ -132,17 +135,16 @@ const LAYERS = [
   {f:'layers/6-cielo.webp',     d:9.0, wet:.006, sky:1},
   {f:'layers/5-arboles.webp',   d:4.6, wet:.0025},
   {f:'symbol.svg',              d:3.8, wet:.003, sym:1, box:[.5,.29,.27]},   // centro x, centro y, alto (fracción de la imagen)
-  {f:'layers/4-matas.webp',     d:3.1, wet:.003},
+  {f:'layers/4-matas-suelo.webp',     d:3.1, wet:.003},
   {f:'layers/3-personaje.webp', d:2.6, wet:.0015, crop:[440,760,600,900], fig:1},
-  {f:'layers/2-pasto.webp',     d:1.6, wet:.003},
+  {f:'layers/2-pasto-suelo.webp',     d:1.6, wet:.003},
   {f:'layers/1-flores.webp',    d:1.0, wet:.004},
 ];
 const HEART = [483/IW, 805/IH];           // punto del pecho, en coordenadas de la imagen
 const D3 = 2.6;                           // profundidad del personaje
-// progreso del scroll → avance de cámara (0 = inicio, 1 = plano del personaje)
-const camAt = curve(matchMedia('(pointer: coarse)').matches
-  ? [[0,0],[.25,.30],[.55,.68],[.80,.93],[.95,.99],[1,.995]]
-  : [[0,0],[.10,.05],[.35,.40],[.55,.63],[.80,.93],[.95,.99],[1,.995]]);
+// progreso del scroll → aumento (logaritmo natural): acelera desde temprano y sigue ganando velocidad hasta el negro
+const zoom = curve([[0,0],[.15,.18],[.30,.5],[.45,1.0],[.60,1.65],[.74,2.45],[.86,3.4],[1,5.2]]);
+const camAt = p => 1 - Math.exp(-zoom(p));       // avance de cámara (0 = inicio, 1 = plano del personaje)
 // el foco queda siempre en el personaje: el desenfoque cambia solo por la geometría, en continuo con el avance
 // interpolación cúbica monótona (Fritsch–Carlson): la velocidad no se frena en cada clave
 function curve(k){ const n=k.length, x=k.map(e=>e[0]), y=k.map(e=>e[1]), d=[], m=new Array(n);
@@ -219,6 +221,8 @@ void main(){
   }
   // granulado del pigmento sobre el papel
   col *= 1.0 - gran*(fbm(uv*vec2(160.0,140.0))-.5)*.5;
+  // filtro sobre la figura: hunde solo los tonos oscuros y respeta la pincelada
+  if (fig > .5) col *= 1.0 - .55*(1.0 - smoothstep(.14, .36, dot(col, vec3(.3,.59,.11))));
   col *= dim;                                                 // se oscurece con el avance
   // el símbolo se mezcla en modo luz: suma color y apenas tapa el fondo
   float cover = sym > 0.0 ? .6 : 1.0;
@@ -302,7 +306,9 @@ function frame(now){
   const f = camAt(p);
   const hx = (HEART[0]-.5)*H1*D3*.75*S, hy = (.5-HEART[1])*H1*D3*S;
   const s = 1-(1-f)*(1-f);
-  const cam = [hx*f + mouseS[0]*.05*(1-f), hy*s - mouseS[1]*.04*(1-f), D3*f];
+  // un vaivén apenas perceptible al avanzar; se aquieta al llegar a la figura
+  const vaiven = reduce ? 0 : Math.sin(p*Math.PI*4)*.016*(1-f)*sstep(0,.08,p);
+  const cam = [hx*f + vaiven + mouseS[0]*.05*(1-f), hy*s - mouseS[1]*.04*(1-f), D3*f];
   const P = persp(aspect, .002, 40);
   // en reposo: cada tanto el foco viaja a las flores y vuelve
   const idle = (now - lastScroll)/1000;
@@ -326,28 +332,32 @@ function frame(now){
     const M = model(sx, sy, cx-cam[0], cy-cam[1], -dist);
     gl.uniformMatrix4fv(U.mvp, false, mul(P, M));
     // círculo de confusión (lente delgada): |1/d − 1/foco|, en fracción de pantalla
-    const coc = .016*(1 + 1.4*pull)*Math.tanh(.45*Math.abs(Math.log(dist/focusDist)));  // suave y acotado
+    const coc = .012*(1 + 1.4*pull)*(1 - .6*sstep(.45,.8,p))*Math.tanh(.45*Math.abs(Math.log(dist/focusDist)));  // suave y acotado
     const uvPerScreen = (H1*dist)/(H1*L.d*S);         // cuánto de la textura ocupa una pantalla
     let blurUV = (L.fig ? Math.min(coc, .006) : L.sym ? Math.min(coc, .0008) : coc)*uvPerScreen; if (L.crop) blurUV *= IH/(L.crop[3]-L.crop[1]);
     gl.uniform1f(U.blur, blurUV);
     gl.uniform2f(U.aspectUV, L.h/L.w, 1); gl.uniform1f(U.texH, L.h);
     gl.uniform1f(U.wet, L.wet * (reduce?0:1));
-    gl.uniform1f(U.fade, sstep(.004, .08, dist));
+    // las capas cercanas se disuelven antes de agrandarse demasiado
+    gl.uniform1f(U.fade, L.d < 2 ? sstep(.12, .55, dist/L.d) : sstep(.004, .08, dist));
     gl.uniform1f(U.sky, L.sky?1:0);
     gl.uniform1f(U.fig, L.fig?1:0);
     gl.uniform1f(U.sym, L.sym ? Math.max(1e-4, (.5 + .2*Math.sin(T*.5) + .14*Math.sin(T*.23+1.3)) * (1 - sstep(.04,.24,p))) : 0);
-    gl.uniform1f(U.dim, 1 - .38*sstep(.0,.85,p));
+    // fondo y figura se apagan juntos: al final no queda ninguna mancha ni halo
+    gl.uniform1f(U.dim, (1 - .25*sstep(.05,.6,p) - .12*sstep(.55,.8,p)) * (1 - (L.fig ? sstep(.74,.85,p) : sstep(.70,.85,p))));
     gl.uniform1f(U.glow, L.sky ? .08 + .35*sstep(.1,.8,p) : 0);
     gl.uniform1f(U.gran, .18 + (L.fig ? .9*sstep(2,30,L.d/dist) : 0));   // crece con el acercamiento real
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, L.tex);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
   // capas HTML
-  $('black').style.opacity = sstep(.82, .97, p);
+  $('black').style.opacity = sstep(.80, .88, p);
+  $('tunel').style.opacity = sstep(.35, .8, p);
+  $('tunel').style.transform = `scale(${1.5 - .7*sstep(.3,.88,p)})`;
   $('hint').style.opacity = 1 - sstep(0, .04, p);
   $('scroll').style.opacity = 1 - sstep(.0, .05, p);
-  $('outro').classList.toggle('on', p > .955);
-  $('paper').style.opacity = .3*(1-sstep(.84,.97,p)); $('grain').style.opacity = .16*sstep(.86,.97,p);   // ruido solo en la parte oscura $('relief').style.opacity = .75*(1-sstep(.84,.95,p));
+  $('outro').classList.toggle('on', p > .93);
+  $('paper').style.opacity = .3*(1-sstep(.84,.97,p)); $('grain').style.opacity = .16*sstep(.86,.97,p);   // ruido solo en la parte oscura
   requestAnimationFrame(frame);
 }
 
