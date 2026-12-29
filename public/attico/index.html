@@ -729,7 +729,8 @@ $('bFx').addEventListener('click',()=>{const on=$('fx').hidden;$('fx').hidden=!o
 $('cartList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){cart.splice(+b.dataset.rm,1);syncUI()}});
 
 /* ---------- three ---------- */
-if(!window.THREE){$('loading').textContent='No se pudo cargar el visor 3D.';}
+const GLOK=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+if(!window.THREE||!GLOK){$('loading').textContent='Este navegador no puede mostrar el visor 3D.';}
 else{
 const T=THREE;
 const stage=$('stage');
