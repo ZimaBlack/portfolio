@@ -208,6 +208,9 @@
   .plan.dest .incluye { border-color: #333; }
   .plan .lista { margin-top: 14px; flex: 1; }
   .plan .btn { margin-top: 24px; }
+  .plan .pm-pago { display: inline-block; margin-top: 8px; font-size: .84rem; font-weight: 800; color: var(--c); }
+  .plan.dest .pm-pago { color: var(--cl); }
+  .plan .pm-pago[hidden] { display: none; }
   .plan.dest .btn { background: var(--c); }
   .plan.dest .btn:hover { background: #fff; color: var(--tinta); }
   .todos { margin-top: 28px; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: 26px 24px; }
@@ -540,6 +543,7 @@
           <p class="mensual"><b>$50.000</b> <span class="suave">por mes</span></p>
           <p class="chip">Puesta en marcha <s>$300.000</s> <b>$200.000</b></p>
           <p class="fund">Para los primeros 10 que contraten por 6 o 12 meses</p>
+          <a class="pm-pago" href="#" data-puesta="esencial" target="_blank" rel="noopener" data-evento="puesta_esencial" hidden>Pagar la puesta en marcha</a>
           <p class="total"></p>
           <p class="incluye">Incluye</p>
           <ul class="lista">
@@ -547,7 +551,7 @@
             <li>Su nombre, su logo y colores base</li>
             <li>Servicios, horarios y equipo cargados</li>
           </ul>
-          <a class="btn sec" href="#" data-wa data-plan="Esencial" data-evento="plan_esencial">Contratar Esencial</a>
+          <a class="btn sec" href="#" data-wa data-plan="Esencial" data-pago="esencial" data-evento="plan_esencial">Contratar Esencial</a>
         </article>
 
         <article class="plan dest" data-mensual="70000">
@@ -557,6 +561,7 @@
           <p class="mensual"><b>$70.000</b> <span class="suave">por mes</span></p>
           <p class="chip">Puesta en marcha <s>$380.000</s> <b>$280.000</b></p>
           <p class="fund">Para los primeros 10 que contraten por 6 o 12 meses</p>
+          <a class="pm-pago" href="#" data-puesta="estilo" target="_blank" rel="noopener" data-evento="puesta_estilo" hidden>Pagar la puesta en marcha</a>
           <p class="total"></p>
           <p class="incluye">Todo Esencial, y además</p>
           <ul class="lista">
@@ -564,7 +569,7 @@
             <li>Fotos del salón y del equipo</li>
             <li>Textos y promociones iniciales redactados</li>
           </ul>
-          <a class="btn" href="#" data-wa data-plan="Estilo" data-evento="plan_estilo">Contratar Estilo</a>
+          <a class="btn" href="#" data-wa data-plan="Estilo" data-pago="estilo" data-evento="plan_estilo">Contratar Estilo</a>
         </article>
 
         <article class="plan" data-mensual="120000">
@@ -573,6 +578,7 @@
           <p class="mensual"><b>$120.000</b> <span class="suave">por mes</span></p>
           <p class="chip">Puesta en marcha <s>$380.000</s> <b>$280.000</b></p>
           <p class="fund">Para los primeros 10 que contraten por 6 o 12 meses</p>
+          <a class="pm-pago" href="#" data-puesta="full" target="_blank" rel="noopener" data-evento="puesta_full" hidden>Pagar la puesta en marcha</a>
           <p class="total"></p>
           <p class="incluye">Todo Estilo, y además</p>
           <ul class="lista">
@@ -582,7 +588,7 @@
             <li>Base de datos custodiada, con copias verificadas fuera del servidor</li>
             <li>Soporte técnico prioritario</li>
           </ul>
-          <a class="btn sec" href="#" data-wa data-plan="Full" data-evento="plan_full">Contratar Full</a>
+          <a class="btn sec" href="#" data-wa data-plan="Full" data-pago="full" data-evento="plan_full">Contratar Full</a>
         </article>
       </div>
 
@@ -1137,6 +1143,31 @@
     a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
     a.target = "_blank"; a.rel = "noopener";
   });
+
+  // ---------- Mercado Pago: suscripción por plan y permanencia, y pago único de la puesta en marcha ----------
+  // Pegar acá los links que da Mercado Pago al crear cada plan o link de pago. Son públicos, no son claves.
+  // Si un link está vacío, el botón sigue abriendo WhatsApp como hasta ahora.
+  const PAGOS = {
+    esencial: { 6: "", 12: "", puesta: "" },
+    estilo:   { 6: "", 12: "", puesta: "" },
+    full:     { 6: "", 12: "", puesta: "" }
+  };
+  const esLinkDeMP = (u) => /^https:\/\/(www\.mercadopago\.com\.ar|mpago\.la|link\.mercadopago\.com\.ar)\//.test(u || "");
+  let mesesElegidos = 6;
+  function enlacesDePago() {
+    document.querySelectorAll("[data-pago]").forEach((a) => {
+      if (!a.dataset.whatsapp) a.dataset.whatsapp = a.href;
+      const url = (PAGOS[a.dataset.pago] || {})[mesesElegidos];
+      a.href = esLinkDeMP(url) ? url : a.dataset.whatsapp;
+    });
+    document.querySelectorAll("[data-puesta]").forEach((a) => {
+      const url = (PAGOS[a.dataset.puesta] || {}).puesta;
+      a.hidden = !esLinkDeMP(url);
+      if (!a.hidden) a.href = url;
+    });
+  }
+  botonesMeses.forEach((b) => b.addEventListener("click", () => { mesesElegidos = Number(b.dataset.meses); enlacesDePago(); }));
+  enlacesDePago();
 
   // ---------- Carrusel de "Qué ofrecemos" ----------
   const car = document.getElementById("carrusel"), tarjetas = [...car.children];
