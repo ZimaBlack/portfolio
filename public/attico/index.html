@@ -280,7 +280,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
 @media(max-width:680px){
  .hero{grid-template-columns:minmax(0,1fr)}
  .hero>.scol,.hero>.panel{grid-column:auto;grid-row:auto}
- .scol{position:relative;height:auto}
+ .scol{position:relative;top:0;height:auto}
  .stage{flex:none;height:clamp(380px,62vh,600px)}
  .panel{border-left:0}
 }
@@ -751,6 +751,7 @@ const GLOK=!window.ATTICO_FOTOS&&(()=>{try{const c=document.createElement('canva
 if(window.ATTICO_FOTOS||!window.THREE||!GLOK){
  // sin 3D: fotos reales en el visor y en el inicio
  document.documentElement.classList.add('fotos');
+ PRODUCT.lede=PRODUCT.lede.replace(', abrilo y miralo de cerca','');
  const fan=['attico-clasico-a5-negro','attico-clasico-a5-rojo'].map(byId);
  $('hhStage').innerHTML=`<div class="hh-fan">${fan.map(it=>`<a href="#${esc(it.id)}" aria-label="${esc(it.name)}"><img src="${esc(img(it.id))}" alt="${esc(it.name)}"></a>`).join('')}</div>`;
 }
