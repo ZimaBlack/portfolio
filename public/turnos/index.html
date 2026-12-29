@@ -211,6 +211,8 @@
   .plan .pm-pago { display: inline-block; margin-top: 8px; font-size: .84rem; font-weight: 800; color: var(--c); }
   .plan.dest .pm-pago { color: var(--cl); }
   .plan .pm-pago[hidden] { display: none; }
+  .plan .premium { align-self: flex-start; margin-top: 10px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--c); color: var(--c); font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .plan.dest .premium { border-color: var(--cl); color: var(--cl); }
   .plan.dest .btn { background: var(--c); }
   .plan.dest .btn:hover { background: #fff; color: var(--tinta); }
   .todos { margin-top: 28px; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: 26px 24px; }
@@ -529,7 +531,7 @@
       <span class="ojo">Valores publicados</span>
       <h2>Planes</h2>
       <p class="intro"><span class="dk">Alojamiento, dominio, mantenimiento y soporte, a precio fijo. Valores en pesos argentinos.</span><span class="mv">Precio fijo, todo incluido. En pesos.</span></p>
-      <p class="lanzamiento">Lanzamiento: los primeros 10 en contratar por 6 o 12 meses pagan $100.000 menos de puesta en marcha, en cualquier plan. La puesta en marcha se paga en un pago o en cuotas.</p>
+      <p class="lanzamiento">Lanzamiento: los primeros 10 en contratar por 6 o 12 meses pagan $250.000 de puesta en marcha, en cualquier plan. La puesta en marcha se paga en un pago o en cuotas.</p>
 
       <div class="conmut" id="conmut-meses" role="group" aria-label="Permanencia">
         <button type="button" data-meses="6" aria-pressed="true">6 meses</button>
@@ -541,7 +543,7 @@
           <h3>Esencial</h3>
           <p class="sub">Para empezar con lo justo.</p>
           <p class="mensual"><b>$50.000</b> <span class="suave">por mes</span></p>
-          <p class="chip">Puesta en marcha <s>$300.000</s> <b>$200.000</b></p>
+          <p class="chip">Puesta en marcha <s>$300.000</s> <b>$250.000</b></p>
           <p class="fund">Para los primeros 10 que contraten por 6 o 12 meses</p>
           <a class="pm-pago" href="#" data-puesta="esencial" target="_blank" rel="noopener" data-evento="puesta_esencial" hidden>Pagar la puesta en marcha</a>
           <p class="total"></p>
@@ -558,8 +560,9 @@
           <span class="etiqueta">Recomendado</span>
           <h3>Estilo</h3>
           <p class="sub">Para que se vea como su salón.</p>
+          <p class="premium">Funciones premium</p>
           <p class="mensual"><b>$70.000</b> <span class="suave">por mes</span></p>
-          <p class="chip">Puesta en marcha <s>$380.000</s> <b>$280.000</b></p>
+          <p class="chip">Puesta en marcha <s>$380.000</s> <b>$250.000</b></p>
           <p class="fund">Para los primeros 10 que contraten por 6 o 12 meses</p>
           <a class="pm-pago" href="#" data-puesta="estilo" target="_blank" rel="noopener" data-evento="puesta_estilo" hidden>Pagar la puesta en marcha</a>
           <p class="total"></p>
@@ -575,8 +578,9 @@
         <article class="plan" data-mensual="120000">
           <h3>Full</h3>
           <p class="sub">Para despreocuparse.</p>
+          <p class="premium">Funciones premium</p>
           <p class="mensual"><b>$120.000</b> <span class="suave">por mes</span></p>
-          <p class="chip">Puesta en marcha <s>$380.000</s> <b>$280.000</b></p>
+          <p class="chip">Puesta en marcha <s>$380.000</s> <b>$250.000</b></p>
           <p class="fund">Para los primeros 10 que contraten por 6 o 12 meses</p>
           <a class="pm-pago" href="#" data-puesta="full" target="_blank" rel="noopener" data-evento="puesta_full" hidden>Pagar la puesta en marcha</a>
           <p class="total"></p>
@@ -1148,9 +1152,9 @@
   // Pegar acá los links que da Mercado Pago al crear cada plan o link de pago. Son públicos, no son claves.
   // Si un link está vacío, el botón sigue abriendo WhatsApp como hasta ahora.
   const PAGOS = {
-    esencial: { 6: "", 12: "", puesta: "" },
-    estilo:   { 6: "", 12: "", puesta: "" },
-    full:     { 6: "", 12: "", puesta: "" }
+    esencial: { 6: "https://mpago.la/13htX8v", 12: "https://mpago.la/2rK2kFx", puesta: "https://mpago.la/2kpsPoD" },
+    estilo:   { 6: "https://mpago.la/2xsrtiS", 12: "https://mpago.la/1zdcYsT", puesta: "https://mpago.la/2kpsPoD" },
+    full:     { 6: "https://mpago.la/2CZMj4N", 12: "https://mpago.la/1XtJ8QJ", puesta: "https://mpago.la/2kpsPoD" }
   };
   const esLinkDeMP = (u) => /^https:\/\/(www\.mercadopago\.com\.ar|mpago\.la|link\.mercadopago\.com\.ar)\//.test(u || "");
   let mesesElegidos = 6;
