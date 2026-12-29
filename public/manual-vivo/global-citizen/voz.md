@@ -5,7 +5,7 @@ Fuente: comunicación actual de la marca en gcitizen.com.ar y en forestamaipu.co
 ## Rasgos
 1. **Cercana:** habla de vos e invita. «Tomemos un café».
 2. **Directa:** llamados cortos que piden una acción. «Respaldá tu inversión.» «Valorizá tu capital.»
-3. **Concreta:** cuenta qué hace la empresa, en plural. «Identificamos negocios inmobiliarios de alto impacto y los desarrollamos.»
+3. **Concreta:** cuenta qué hace la empresa, en plural. «Gestionamos todos los aspectos de nuestros desarrollos, desde la concepción hasta la entrega final.»
 4. **Con relato:** en el podcast Detrás del ladrillo se permite contar historias. «Las historias reales. Las que construyen futuro con los pies en la tierra… y a veces también con vértigo.»
 
 ## Cómo lo dice hoy
@@ -19,16 +19,13 @@ Fuente: comunicación actual de la marca en gcitizen.com.ar y en forestamaipu.co
 | Visita | «Coordiná tu visita por WhatsApp y te mostramos el espacio que buscás.» | forestamaipu.com |
 
 ## Reglas
-- Hablale de vos: Descubrí, Respaldá, Escribinos, Seguinos.
+- Hablale de vos en todo, formularios incluidos: «Escribinos», no «Escribe».
 - La empresa habla en plural.
 - Llamados cortos que piden una acción.
 - Sin emojis.
-- Títulos en mayúsculas en el sitio institucional; en Foresta, mayúscula solo al inicio.
-
-## Para corregir
-- «Escribe un mensaje» usa tú; en su voz es «Escribinos».
-- Mayúscula en cada palabra: «De la Visión a la Realidad: Gestión Total» queda mejor como «De la visión a la realidad: gestión total».
-- Adjetivos que no suman («alto impacto», «experiencias únicas»): mejor un dato, como los m² o la ubicación.
+- Mayúscula solo al inicio: «De la visión a la realidad: gestión total». Títulos cortos pueden ir todo en mayúsculas.
+- Datos antes que adjetivos: metros, ubicación o fecha de entrega en lugar de «alto impacto» o «experiencias únicas».
+- Una idea por frase.
 
 ## Mensajes del sistema (propuesta)
 | Momento | Mensaje |
