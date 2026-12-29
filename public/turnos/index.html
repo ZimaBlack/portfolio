@@ -743,24 +743,52 @@
       .consulta input,.consulta textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid #cfc9bf;border-radius:12px;background:#fff;color:#161616;width:100%;box-sizing:border-box}
       .consulta button{justify-self:start;cursor:pointer;border:0}
     </style>
-    <h2>Escríbanos por correo</h2>
-    <p>Se abre su correo con el mensaje ya armado: revíselo y envíelo. Si no se abre, escriba a <b>zma.blk.design@gmail.com</b>.</p>
-    <form id="form-consulta">
-      <label>Su nombre <input name="nombre" required autocomplete="name"></label>
-      <label>Nombre del local <input name="local" required autocomplete="organization"></label>
-      <label>Cómo le respondemos (teléfono o correo) <input name="contacto" required></label>
-      <label>Consulta <textarea name="consulta" rows="4" required></textarea></label>
-      <button class="btn" type="submit" data-evento="consulta_correo">Preparar correo</button>
+    <h2>Escríbanos</h2>
+    <p>Déjenos su consulta y le respondemos dentro de las 24 horas hábiles. Le llega una confirmación a su correo.</p>
+    <form id="form-consulta" novalidate>
+      <label>Su nombre <input name="nombre" required maxlength="80" autocomplete="name"></label>
+      <label>Nombre del local <input name="local" required maxlength="120" autocomplete="organization"></label>
+      <label>Su correo <input name="correo" type="email" required maxlength="120" autocomplete="email"></label>
+      <label>WhatsApp (opcional) <input name="telefono" type="tel" maxlength="30" autocomplete="tel" inputmode="tel"></label>
+      <label>Consulta <textarea name="consulta" rows="4" required maxlength="2000"></textarea></label>
+      <p class="aviso-consulta" id="aviso-consulta" role="status" hidden></p>
+      <button class="btn" type="submit" id="enviar-consulta" data-evento="consulta_enviada">Enviar consulta</button>
     </form>
+    <style>.aviso-consulta{margin:0;padding:12px 14px;border-radius:12px;background:#fff;border:1px solid #cfc9bf;font-weight:700}.aviso-consulta.error{border-color:#c0392b;color:#a5281b}</style>
     <script>
-      function armarConsulta(d) {
-        const cuerpo = "Nombre: " + d.nombre + "\nLocal: " + d.local + "\nContacto: " + d.contacto + "\n\n" + d.consulta;
-        return "mailto:zma.blk.design@gmail.com?subject=" + encodeURIComponent("Consulta por turnos: " + d.local) + "&body=" + encodeURIComponent(cuerpo);
-      }
-      document.getElementById("form-consulta").addEventListener("submit", (e) => {
-        e.preventDefault();
-        location.href = armarConsulta(Object.fromEntries(new FormData(e.target)));
-      });
+      (function () {
+        // Datos públicos del proyecto de Supabase (los mismos de /meetings). No son claves secretas.
+        const SUPABASE = "https://ntqghdshcrqjlqrqssus.supabase.co", CLAVE = "sb_publishable_QNk3B_wuW5hLScTAZHAvZg_AZlZOChw";
+        const CORREO = "zma.blk.design@gmail.com";
+        const form = document.getElementById("form-consulta"), aviso = document.getElementById("aviso-consulta"), boton = document.getElementById("enviar-consulta");
+        const decir = (texto, error) => { aviso.textContent = texto; aviso.hidden = !texto; aviso.classList.toggle("error", !!error); };
+        const ERRORES = {
+          demasiadas_consultas: "Ya recibimos sus consultas de hoy. Le respondemos pronto.",
+          muchas_solicitudes: "Estamos recibiendo muchas consultas. Pruebe en un rato o escríbanos a " + CORREO + ".",
+          datos_invalidos: "Revise los datos, por favor.",
+        };
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const d = Object.fromEntries(new FormData(form));
+          for (const k of Object.keys(d)) d[k] = String(d[k]).trim();
+          if (!d.nombre || !d.local || !d.consulta) { decir("Complete su nombre, el local y la consulta.", true); return; }
+          if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo)) { decir("Revise su correo, por favor.", true); form.correo.focus(); return; }
+          const q = new URLSearchParams(location.search);
+          boton.disabled = true; decir("Enviando…");
+          try {
+            const r = await fetch(SUPABASE + "/rest/v1/rpc/turnos_consultar", {
+              method: "POST", headers: { apikey: CLAVE, "Content-Type": "application/json" },
+              body: JSON.stringify({ p_nombre: d.nombre, p_local: d.local, p_correo: d.correo, p_consulta: d.consulta,
+                p_telefono: d.telefono || null, p_origen: q.get("utm_source") || q.get("ref") || null }),
+            });
+            if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.message || "error"); }
+            form.reset();
+            decir("¡Listo! Recibimos su consulta. Le enviamos una confirmación a " + d.correo + " (si no la ve, revise el spam).");
+          } catch (err) {
+            decir(ERRORES[err.message] || ("No se pudo enviar. Escríbanos a " + CORREO + " o por WhatsApp."), true);
+          } finally { boton.disabled = false; }
+        });
+      })();
     </script>
   </section>
 

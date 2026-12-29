@@ -31,6 +31,15 @@
   .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--tinta); color: #fff; font-weight: 800; text-decoration: none; }
   .btn.c { background: var(--c); }
   .volver { display: inline-block; margin-top: 28px; color: var(--suave); font-weight: 700; }
+  form { display: grid; gap: 12px; }
+  label { display: grid; gap: 4px; font-weight: 700; font-size: .9rem; }
+  input, select { font: inherit; font-size: 16px; padding: 11px 14px; border: 1px solid #cfc9bf; border-radius: 12px; background: #fff; color: var(--tinta); width: 100%; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 480px) { .dos { grid-template-columns: 1fr; } }
+  form .btn { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 800; }
+  .aviso { margin: 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--linea); background: #fff; font-weight: 700; }
+  .aviso.error { border-color: #c0392b; color: #a5281b; }
+  li.hecho form > :not(.aviso) { display: none; }
 </style>
 </head>
 <body>
@@ -55,21 +64,87 @@
   <div class="caja">
     <div class="ok" aria-hidden="true">✓</div>
     <h1>¡Listo! Su suscripción quedó registrada.</h1>
-    <p class="intro">Para dejar su página de turnos funcionando faltan dos pasos.</p>
+    <p class="intro">Para dejar su página de turnos funcionando faltan tres pasos. Empiece por sus datos: le mandamos todo por correo.</p>
     <ol>
+      <li id="paso-datos">
+        <b>1. Complete sus datos</b>
+        <p>Con esto le enviamos la bienvenida, el plazo para pagar la puesta en marcha y la lista del material para armar su página.</p>
+        <form id="form-alta" novalidate>
+          <label>Su nombre <input name="nombre" required maxlength="80" autocomplete="name"></label>
+          <label>Nombre del salón <input name="salon" required maxlength="120" autocomplete="organization"></label>
+          <label>Su correo <input name="correo" type="email" required maxlength="120" autocomplete="email"></label>
+          <label>WhatsApp (opcional) <input name="telefono" type="tel" maxlength="30" autocomplete="tel" inputmode="tel"></label>
+          <div class="dos">
+            <label>Plan que eligió
+              <select name="plan" required><option value="">Elegir</option><option value="esencial">Esencial</option><option value="estilo">Estilo</option><option value="full">Full</option></select></label>
+            <label>Por cuántos meses
+              <select name="meses" required><option value="">Elegir</option><option value="6">6 meses</option><option value="12">12 meses</option></select></label>
+          </div>
+          <label>Cómo va a pagar la puesta en marcha
+            <select name="medio" required>
+              <option value="">Elegir</option>
+              <option value="tarjeta">Tarjeta, débito o dinero en Mercado Pago (plazo: 3 días)</option>
+              <option value="cuotas">En cuotas con tarjeta (plazo: 3 días)</option>
+              <option value="efectivo">En efectivo, Pago Fácil o Rapipago (plazo: 5 días)</option>
+              <option value="transferencia">Transferencia (plazo: 3 días)</option>
+            </select></label>
+          <p class="aviso" id="aviso-alta" role="status" hidden></p>
+          <button class="btn c" type="submit" id="enviar-alta">Enviar mis datos</button>
+        </form>
+      </li>
       <li>
-        <b>1. Pague la puesta en marcha</b>
-        <p>Para los primeros 10 clientes es de $250.000, en cualquier plan. Se paga en un pago o en cuotas.</p>
+        <b>2. Pague la puesta en marcha</b>
+        <p>Para los primeros 10 clientes es de $250.000, en cualquier plan. Se paga en un pago o en cuotas, dentro del plazo del medio que elija.</p>
         <a class="btn c" href="https://mpago.la/2kpsPoD" target="_blank" rel="noopener">Pagar la puesta en marcha</a>
       </li>
       <li>
-        <b>2. Escríbanos por WhatsApp</b>
-        <p>Díganos el plan que eligió y el nombre de su salón. Ahí coordinamos la configuración: logo, colores, fotos, servicios, horarios y equipo.</p>
+        <b>3. Envíenos el material</b>
+        <p>Logo, colores, fotos, servicios, horarios y equipo. La lista exacta según su plan le llega por correo, y puede mandarla por ahí o por WhatsApp.</p>
         <a class="btn" href="https://wa.me/5492614712481?text=Hola%2C%20me%20suscrib%C3%AD%20al%20sistema%20de%20turnos.%20Plan%20%28Esencial%2C%20Estilo%20o%20Full%29%20y%20meses%20%286%20o%2012%29%3A%20%0AMi%20sal%C3%B3n%20se%20llama%3A%20" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </li>
     </ol>
     <a class="volver" href="../">Volver a la página de turnos</a>
   </div>
 </main>
+<script>
+  (function () {
+    // Datos públicos del proyecto de Supabase (los mismos de /meetings). No son claves secretas.
+    const SUPABASE = "https://ntqghdshcrqjlqrqssus.supabase.co", CLAVE = "sb_publishable_QNk3B_wuW5hLScTAZHAvZg_AZlZOChw";
+    const form = document.getElementById("form-alta"), aviso = document.getElementById("aviso-alta"), boton = document.getElementById("enviar-alta");
+    const decir = (texto, error) => { aviso.textContent = texto; aviso.hidden = !texto; aviso.classList.toggle("error", !!error); };
+    // Si el link de Mercado Pago trae ?plan=estilo&meses=12, quedan elegidos
+    const q = new URLSearchParams(location.search);
+    if (/^(esencial|estilo|full)$/.test(q.get("plan") || "")) form.plan.value = q.get("plan");
+    if (/^(6|12)$/.test(q.get("meses") || "")) form.meses.value = q.get("meses");
+    const ERRORES = {
+      ya_registrada: "Ya recibimos sus datos hoy. Revise su correo (y el spam).",
+      muchas_solicitudes: "Estamos recibiendo muchas altas. Pruebe en un rato o escríbanos por WhatsApp.",
+      datos_invalidos: "Revise los datos, por favor.",
+    };
+    const fecha = new Intl.DateTimeFormat("es-AR", { timeZone: "America/Argentina/Mendoza", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      for (const k of Object.keys(d)) d[k] = String(d[k]).trim();
+      if (!d.nombre || !d.salon) { decir("Complete su nombre y el del salón.", true); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo)) { decir("Revise su correo, por favor.", true); form.correo.focus(); return; }
+      if (!d.plan || !d.meses || !d.medio) { decir("Elija el plan, los meses y cómo va a pagar la puesta en marcha.", true); return; }
+      boton.disabled = true; decir("Enviando…");
+      try {
+        const r = await fetch(SUPABASE + "/rest/v1/rpc/turnos_alta", {
+          method: "POST", headers: { apikey: CLAVE, "Content-Type": "application/json" },
+          body: JSON.stringify({ p_nombre: d.nombre, p_salon: d.salon, p_correo: d.correo, p_plan: d.plan,
+            p_meses: Number(d.meses), p_medio: d.medio, p_telefono: d.telefono || null }),
+        });
+        const j = await r.json().catch(() => null);
+        if (!r.ok) throw new Error((j && j.message) || "error");
+        document.getElementById("paso-datos").classList.add("hecho");
+        decir("¡Gracias! Le enviamos los próximos pasos a " + d.correo + " (si no los ve, revise el spam). El plazo para pagar la puesta en marcha es hasta el " + fecha.format(new Date(j)) + " h.");
+      } catch (err) {
+        decir(ERRORES[err.message] || "No se pudo enviar. Escríbanos por WhatsApp y lo cargamos nosotros.", true);
+      } finally { boton.disabled = false; }
+    });
+  })();
+</script>
 </body>
 </html>
