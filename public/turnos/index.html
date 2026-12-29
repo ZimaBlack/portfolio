@@ -9,6 +9,7 @@
 <meta property="og:description" content="Menos mensajes. Más turnos. Planes desde $50.000 por mes.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f5f0e8">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/nunito-sans.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
 <style>
@@ -56,8 +57,21 @@
   /* Cabecera */
   header { position: sticky; top: 0; z-index: 10; background: #f5f0e8ee; backdrop-filter: blur(10px); border-bottom: 1px solid var(--linea); }
   header .caja { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
-  .marca { font-weight: 900; font-size: 1.1rem; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
-  .marca span { color: var(--suave); font-weight: 600; }
+  .marca { display: inline-flex; align-items: center; gap: 12px; font-weight: 900; font-size: 1.1rem; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; color: var(--tinta); }
+  .marca span { color: var(--suave); font-weight: 700; padding-left: 12px; border-left: 1px solid var(--linea); line-height: 1.2; }
+  /* Logo ZMA BLK, el mismo SVG del portfolio: las letras siguen el color del texto */
+  .logo { display: block; width: auto; aspect-ratio: 465 / 338; overflow: visible; }
+  .logo-cab { height: 30px; }
+  .logo-pie { height: 40px; color: var(--tinta); }
+  .marca-pie { justify-self: start; margin-bottom: 6px; }
+  .logo .l { fill: currentColor; fill-rule: nonzero; transform-box: fill-box; transform-origin: 50% 100%; }
+  .logo .bar { fill: currentColor; opacity: .22; transform-box: fill-box; transform-origin: 0 50%; }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    a:hover > .logo .l, a:focus-visible > .logo .l { animation: logo-salto .7s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 45ms); }
+    a:hover > .logo .bar, a:focus-visible > .logo .bar { animation: logo-barra .8s cubic-bezier(.2,.8,.2,1) both; }
+  }
+  @keyframes logo-salto { 0% { transform: translateY(0); } 35% { transform: translateY(-16%) scaleY(1.06); } 100% { transform: translateY(0); } }
+  @keyframes logo-barra { 0% { transform: scaleX(1); opacity: .22; } 40% { transform: scaleX(2.4); opacity: 1; } 100% { transform: scaleX(1); opacity: .22; } }
   header nav { display: none; gap: 26px; font-size: .92rem; font-weight: 800; }
   header nav a { text-decoration: none; color: var(--suave); }
   header nav a:hover { color: var(--tinta); }
@@ -194,6 +208,11 @@
   .plan.dest .incluye { border-color: #333; }
   .plan .lista { margin-top: 14px; flex: 1; }
   .plan .btn { margin-top: 24px; }
+  .plan .pm-pago { display: inline-block; margin-top: 8px; font-size: .84rem; font-weight: 800; color: var(--c); }
+  .plan.dest .pm-pago { color: var(--cl); }
+  .plan .pm-pago[hidden] { display: none; }
+  .plan .premium { align-self: flex-start; margin-top: 10px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--c); color: var(--c); font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .plan.dest .premium { border-color: var(--cl); color: var(--cl); }
   .plan.dest .btn { background: var(--c); }
   .plan.dest .btn:hover { background: #fff; color: var(--tinta); }
   .todos { margin-top: 28px; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: 26px 24px; }
@@ -377,7 +396,19 @@
 
 <header>
   <div class="caja">
-    <a class="marca" href="#" data-marca>ZMA BLK <span>· Turnos</span></a>
+    <a class="marca" href="#" data-marca aria-label="ZMA BLK · Turnos">
+    <svg class="logo logo-cab" viewBox="180 222 465 338" aria-hidden="true" focusable="false">
+      <g transform="matrix(1.195951,0,0,1.195951,-80.778466,40.428012)">
+    <g transform="matrix(3.279186,0,0,3.279186,-436.684048,-361.096768)"><path class="l" style="--i:0" d="M204.068,168.182L217.968,168.182L201.668,195.632L229.718,195.632L229.718,188.382L214.968,188.382L231.518,160.632L204.068,160.632L204.068,168.182Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-432.550983,-361.096768)"><path class="l" style="--i:1" d="M244.918,177.782L254.468,192.382L264.068,177.782L266.168,195.632L275.068,195.632L269.418,158.882L254.468,180.232L239.568,158.882L233.918,195.632L242.818,195.632L244.918,177.782Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-427.665721,-361.096768)"><path class="l" style="--i:2" fill-rule="nonzero" d="M285.968,188.882L304.468,188.882L303.918,182.432L286.568,182.432L285.968,188.882ZM295.118,173.482L300.068,184.832L299.768,186.982L303.968,195.632L313.568,195.632L295.118,158.432L276.718,195.632L286.268,195.632L290.618,186.632L290.218,184.782L295.118,173.482Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-447.341403,-450.976893)"><path class="l" style="--i:3" d="M211.218,250.482L217.768,250.482C220.202,250.482 222.343,250.141 224.193,249.457C226.043,248.774 227.51,247.782 228.593,246.482C229.677,245.182 230.218,243.616 230.218,241.782C230.218,239.782 229.677,238.124 228.593,236.807C227.51,235.491 226.043,234.507 224.193,233.857C222.343,233.207 220.202,232.882 217.768,232.882L204.918,232.882L204.918,267.882L218.618,267.882C221.385,267.882 223.785,267.541 225.818,266.857C227.852,266.174 229.427,265.116 230.543,263.682C231.66,262.249 232.218,260.366 232.218,258.032C232.218,256.266 231.827,254.757 231.043,253.507C230.26,252.257 229.218,251.224 227.918,250.407C226.618,249.591 225.168,248.999 223.568,248.632C221.968,248.266 220.318,248.082 218.618,248.082L211.218,248.082L211.218,252.682L217.668,252.682C218.502,252.682 219.26,252.757 219.943,252.907C220.627,253.057 221.235,253.299 221.768,253.632C222.302,253.966 222.718,254.399 223.018,254.932C223.318,255.466 223.468,256.099 223.468,256.832C223.468,257.966 223.21,258.857 222.693,259.507C222.177,260.157 221.485,260.624 220.618,260.907C219.752,261.191 218.768,261.332 217.668,261.332L213.368,261.332L213.368,239.432L216.868,239.432C218.302,239.432 219.427,239.732 220.243,240.332C221.06,240.932 221.468,241.832 221.468,243.032C221.468,243.832 221.285,244.507 220.918,245.057C220.552,245.607 220.027,246.032 219.343,246.332C218.66,246.632 217.835,246.782 216.868,246.782L211.218,246.782L211.218,250.482Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-446.323564,-450.976893)"><path class="l" style="--i:4" d="M238.118,232.882L238.118,267.882L260.944,267.882L260.944,260.022L246.568,260.022L246.568,232.882L238.118,232.882Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-387.653711,-450.976893)"><path class="l" style="--i:5" d="M264.518,232.882L264.518,267.882L273.268,267.882L273.268,232.882L264.518,232.882ZM285.168,232.882L270.818,249.532L285.568,267.882L295.818,267.882L280.868,249.282L295.068,232.882L285.168,232.882Z"/></g>
+    <g transform="matrix(0.606555,0,0,1,220.952616,21.037369)"><rect class="bar" x="334.629" y="380.843" width="74.922" height="25.822"/></g>
+  </g>
+    </svg>
+    <span>Turnos</span></a>
     <nav aria-label="Secciones">
       <a href="#ofrecemos">Qué ofrecemos</a>
       <a href="#sistema">El sistema</a>
@@ -462,7 +493,7 @@
       <div class="carrusel" id="carrusel" tabindex="0" role="region" aria-label="Qué ofrecemos">
         <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-turno"/></svg></div><h3>Pedir un turno</h3><p><span class="dk">Sin idas y vueltas ni logística compleja: sus clientes eligen servicio, día y hora sin que usted ni su equipo se ocupen de esta gestión.</span><span class="mv">Sus clientes eligen servicio, día y hora sin escribirle.</span></p><p class="antes">Hoy: ida y vuelta de mensajes.</p></article>
         <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-agenda"/></svg></div><h3>Disponibilidad</h3><p><span class="dk">El sistema controla su agenda y solo muestra los servicios y horarios que usted elija. Si su equipo es amplio, una agenda por profesional, en una sola pantalla y desde el celular.</span><span class="mv">Solo se ofrecen los horarios que usted elija, con una agenda por profesional.</span></p><p class="antes">Hoy: se revisa la agenda a mano.</p></article>
-        <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-clientes"/></svg></div><h3>Datos de clientes</h3><p><span class="dk">Ficha con historial, notas y cumpleaños, con posibilidad de exportar los datos a donde usted elija.</span><span class="mv">Ficha con historial, notas y cumpleaños. Exportable.</span></p><p class="antes">Hoy: contactos del teléfono y notas sueltas.</p></article>
+        <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-clientes"/></svg></div><h3>Datos de clientes</h3><p><span class="dk">Ficha con historial, notas y cumpleaños, con posibilidad de exportar los datos a donde usted elija. Incluida en el plan Full.</span><span class="mv">Ficha con historial, notas y cumpleaños. Exportable. Plan Full.</span></p><p class="antes">Hoy: contactos del teléfono y notas sueltas.</p></article>
         <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-avisos"/></svg></div><h3>Avisos</h3><p><span class="dk">Confirmación, recordatorio del día anterior y aviso de cambios, por correo y notificaciones push.*</span><span class="mv">Confirmación, recordatorio y aviso de cambios, por correo y push.*</span></p><p class="antes">Hoy: recordar uno por uno.</p></article>
         <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-premios"/></svg></div><h3>Promociones y premios</h3><p><span class="dk">Fidelización, promociones vigentes y premios por turnos, calculados por el sistema.</span><span class="mv">Promociones y premios por turnos, calculados solos.</span></p><p class="antes">Hoy: se llevan de memoria.</p></article>
         <article class="of"><div class="ic"><svg aria-hidden="true"><use href="#n-cobros"/></svg></div><h3>Seña y cobros</h3><p><span class="dk">Seña opcional con Mercado Pago, y un tablero con los cobros y el control de ingresos.*</span><span class="mv">Seña opcional con Mercado Pago y tablero de cobros.*</span></p><p class="antes">Hoy: transferencia y comprobante por chat.</p></article>
@@ -500,7 +531,7 @@
       <span class="ojo">Valores publicados</span>
       <h2>Planes</h2>
       <p class="intro"><span class="dk">Alojamiento, dominio, mantenimiento y soporte, a precio fijo. Valores en pesos argentinos.</span><span class="mv">Precio fijo, todo incluido. En pesos.</span></p>
-      <p class="lanzamiento">Lanzamiento: los primeros 10 clientes pagan $100.000 menos de puesta en marcha, en cualquier plan.</p>
+      <p class="lanzamiento">Lanzamiento: los primeros 10 en contratar por 6 o 12 meses pagan $250.000 de puesta en marcha, en cualquier plan. La puesta en marcha se paga en un pago o en cuotas.</p>
 
       <div class="conmut" id="conmut-meses" role="group" aria-label="Permanencia">
         <button type="button" data-meses="6" aria-pressed="true">6 meses</button>
@@ -512,8 +543,9 @@
           <h3>Esencial</h3>
           <p class="sub">Para empezar con lo justo.</p>
           <p class="mensual"><b>$50.000</b> <span class="suave">por mes</span></p>
-          <p class="chip">Puesta en marcha <s>$300.000</s> <b>$200.000</b></p>
-          <p class="fund">Precio para los primeros 10 clientes</p>
+          <p class="chip">Puesta en marcha <s>$300.000</s> <b>$250.000</b></p>
+          <p class="fund">Para los primeros 10 que contraten por 6 o 12 meses</p>
+          <a class="pm-pago" href="#" data-puesta="esencial" target="_blank" rel="noopener" data-evento="puesta_esencial" hidden>Pagar la puesta en marcha</a>
           <p class="total"></p>
           <p class="incluye">Incluye</p>
           <ul class="lista">
@@ -521,16 +553,18 @@
             <li>Su nombre, su logo y colores base</li>
             <li>Servicios, horarios y equipo cargados</li>
           </ul>
-          <a class="btn sec" href="#" data-wa data-plan="Esencial" data-evento="plan_esencial">Contratar Esencial</a>
+          <a class="btn sec" href="#" data-wa data-plan="Esencial" data-pago="esencial" data-evento="plan_esencial">Contratar Esencial</a>
         </article>
 
         <article class="plan dest" data-mensual="70000">
           <span class="etiqueta">Recomendado</span>
           <h3>Estilo</h3>
           <p class="sub">Para que se vea como su salón.</p>
+          <p class="premium">Funciones premium</p>
           <p class="mensual"><b>$70.000</b> <span class="suave">por mes</span></p>
-          <p class="chip">Puesta en marcha <s>$380.000</s> <b>$280.000</b></p>
-          <p class="fund">Precio para los primeros 10 clientes</p>
+          <p class="chip">Puesta en marcha <s>$380.000</s> <b>$250.000</b></p>
+          <p class="fund">Para los primeros 10 que contraten por 6 o 12 meses</p>
+          <a class="pm-pago" href="#" data-puesta="estilo" target="_blank" rel="noopener" data-evento="puesta_estilo" hidden>Pagar la puesta en marcha</a>
           <p class="total"></p>
           <p class="incluye">Todo Esencial, y además</p>
           <ul class="lista">
@@ -538,23 +572,27 @@
             <li>Fotos del salón y del equipo</li>
             <li>Textos y promociones iniciales redactados</li>
           </ul>
-          <a class="btn" href="#" data-wa data-plan="Estilo" data-evento="plan_estilo">Contratar Estilo</a>
+          <a class="btn" href="#" data-wa data-plan="Estilo" data-pago="estilo" data-evento="plan_estilo">Contratar Estilo</a>
         </article>
 
         <article class="plan" data-mensual="120000">
           <h3>Full</h3>
           <p class="sub">Para despreocuparse.</p>
+          <p class="premium">Funciones premium</p>
           <p class="mensual"><b>$120.000</b> <span class="suave">por mes</span></p>
-          <p class="chip">Puesta en marcha <s>$380.000</s> <b>$280.000</b></p>
-          <p class="fund">Precio para los primeros 10 clientes</p>
+          <p class="chip">Puesta en marcha <s>$380.000</s> <b>$250.000</b></p>
+          <p class="fund">Para los primeros 10 que contraten por 6 o 12 meses</p>
+          <a class="pm-pago" href="#" data-puesta="full" target="_blank" rel="noopener" data-evento="puesta_full" hidden>Pagar la puesta en marcha</a>
           <p class="total"></p>
           <p class="incluye">Todo Estilo, y además</p>
           <ul class="lista">
             <li>Mantenimiento y control semanal del sistema</li>
+            <li>Base de clientes, con historial, notas y cumpleaños</li>
+            <li>Venta de productos junto con la reserva</li>
             <li>Base de datos custodiada, con copias verificadas fuera del servidor</li>
             <li>Soporte técnico prioritario</li>
           </ul>
-          <a class="btn sec" href="#" data-wa data-plan="Full" data-evento="plan_full">Contratar Full</a>
+          <a class="btn sec" href="#" data-wa data-plan="Full" data-pago="full" data-evento="plan_full">Contratar Full</a>
         </article>
       </div>
 
@@ -623,7 +661,7 @@
         <details data-g="cuentas" name="faq" hidden><summary>¿Cómo ingresamos nosotros al sistema?</summary><p>Cada persona del equipo tiene su usuario, con permisos según su rol, y puede entrar con su contraseña o con Google. Como medida de seguridad adicional, se puede activar un código de verificación al ingresar.</p></details>
         <details data-g="cuentas" name="faq" hidden><summary>¿Quién conecta el correo y Mercado Pago?</summary><p>Se conectan con las cuentas del salón durante la puesta en marcha, y las pruebas se hacen en ese momento. Nosotros no tocamos su correo ni su dinero: los cobros van directo a su cuenta de Mercado Pago.</p></details>
         <details data-g="cuentas" name="faq" hidden><summary>¿Qué pasa con mis datos si dejo el servicio?</summary><p>Son del salón. Al finalizar se entrega la lista de clientes en una planilla de Excel.</p></details>
-        <details data-g="costos" name="faq" hidden><summary>¿Qué incluye el abono mensual?</summary><p>El alojamiento, el dominio, las actualizaciones del sistema y la atención por WhatsApp o correo. El plan Full suma el control semanal, la base de datos custodiada y el soporte prioritario.</p></details>
+        <details data-g="costos" name="faq" hidden><summary>¿Qué incluye el abono mensual?</summary><p>El alojamiento, el dominio, las actualizaciones del sistema y la atención por WhatsApp o correo. El plan Full suma la base de clientes, la venta de productos, el control semanal, la base de datos custodiada y el soporte prioritario.</p></details>
         <details data-g="costos" name="faq" hidden><summary>¿Por qué hay una permanencia mínima?</summary><p>El abono cubre el alojamiento, el dominio y el mantenimiento desde el primer día, y la puesta en marcha lleva trabajo previo. La permanencia mínima, de 6 meses o de 12 meses con un mes bonificado, permite sostener ese servicio. Cumplida, el servicio continúa mes a mes.</p></details>
         <details data-g="costos" name="faq" hidden><summary>¿Se devuelve la puesta en marcha?</summary><p>No. Se paga una sola vez y cubre la configuración inicial del sistema.</p></details>
         <details data-g="costos" name="faq" hidden><summary>¿Qué significa «licencia de por vida»?</summary><p>Que el sistema es suyo: se paga una sola vez y no vence ni tiene abono mensual. Se entrega como la demo, con el dominio y el alojamiento configurados e incluidos por un año, las gestiones completas a su nombre y un manual de uso. Después del primer año, el alojamiento y el dominio quedan a su cargo.</p></details>
@@ -740,6 +778,19 @@
 
 <footer>
   <div class="caja">
+    <a class="marca-pie" href="../" aria-label="ZMA BLK, ir al portfolio">
+    <svg class="logo logo-pie" viewBox="180 222 465 338" aria-hidden="true" focusable="false">
+      <g transform="matrix(1.195951,0,0,1.195951,-80.778466,40.428012)">
+    <g transform="matrix(3.279186,0,0,3.279186,-436.684048,-361.096768)"><path class="l" style="--i:0" d="M204.068,168.182L217.968,168.182L201.668,195.632L229.718,195.632L229.718,188.382L214.968,188.382L231.518,160.632L204.068,160.632L204.068,168.182Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-432.550983,-361.096768)"><path class="l" style="--i:1" d="M244.918,177.782L254.468,192.382L264.068,177.782L266.168,195.632L275.068,195.632L269.418,158.882L254.468,180.232L239.568,158.882L233.918,195.632L242.818,195.632L244.918,177.782Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-427.665721,-361.096768)"><path class="l" style="--i:2" fill-rule="nonzero" d="M285.968,188.882L304.468,188.882L303.918,182.432L286.568,182.432L285.968,188.882ZM295.118,173.482L300.068,184.832L299.768,186.982L303.968,195.632L313.568,195.632L295.118,158.432L276.718,195.632L286.268,195.632L290.618,186.632L290.218,184.782L295.118,173.482Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-447.341403,-450.976893)"><path class="l" style="--i:3" d="M211.218,250.482L217.768,250.482C220.202,250.482 222.343,250.141 224.193,249.457C226.043,248.774 227.51,247.782 228.593,246.482C229.677,245.182 230.218,243.616 230.218,241.782C230.218,239.782 229.677,238.124 228.593,236.807C227.51,235.491 226.043,234.507 224.193,233.857C222.343,233.207 220.202,232.882 217.768,232.882L204.918,232.882L204.918,267.882L218.618,267.882C221.385,267.882 223.785,267.541 225.818,266.857C227.852,266.174 229.427,265.116 230.543,263.682C231.66,262.249 232.218,260.366 232.218,258.032C232.218,256.266 231.827,254.757 231.043,253.507C230.26,252.257 229.218,251.224 227.918,250.407C226.618,249.591 225.168,248.999 223.568,248.632C221.968,248.266 220.318,248.082 218.618,248.082L211.218,248.082L211.218,252.682L217.668,252.682C218.502,252.682 219.26,252.757 219.943,252.907C220.627,253.057 221.235,253.299 221.768,253.632C222.302,253.966 222.718,254.399 223.018,254.932C223.318,255.466 223.468,256.099 223.468,256.832C223.468,257.966 223.21,258.857 222.693,259.507C222.177,260.157 221.485,260.624 220.618,260.907C219.752,261.191 218.768,261.332 217.668,261.332L213.368,261.332L213.368,239.432L216.868,239.432C218.302,239.432 219.427,239.732 220.243,240.332C221.06,240.932 221.468,241.832 221.468,243.032C221.468,243.832 221.285,244.507 220.918,245.057C220.552,245.607 220.027,246.032 219.343,246.332C218.66,246.632 217.835,246.782 216.868,246.782L211.218,246.782L211.218,250.482Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-446.323564,-450.976893)"><path class="l" style="--i:4" d="M238.118,232.882L238.118,267.882L260.944,267.882L260.944,260.022L246.568,260.022L246.568,232.882L238.118,232.882Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-387.653711,-450.976893)"><path class="l" style="--i:5" d="M264.518,232.882L264.518,267.882L273.268,267.882L273.268,232.882L264.518,232.882ZM285.168,232.882L270.818,249.532L285.568,267.882L295.818,267.882L280.868,249.282L295.068,232.882L285.168,232.882Z"/></g>
+    <g transform="matrix(0.606555,0,0,1,220.952616,21.037369)"><rect class="bar" x="334.629" y="380.843" width="74.922" height="25.822"/></g>
+  </g>
+    </svg>
+    </a>
     <span>© ZMA BLK · Mendoza, Argentina · Turnos para peluquerías y barberías</span>
     <span>WhatsApp, Excel, Google y Mercado Pago son marcas de sus respectivos titulares, mencionadas solo para identificar herramientas de uso habitual. ZMA BLK no está afiliada ni respaldada por ellas.</span>
   </div>
@@ -1096,6 +1147,31 @@
     a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
     a.target = "_blank"; a.rel = "noopener";
   });
+
+  // ---------- Mercado Pago: suscripción por plan y permanencia, y pago único de la puesta en marcha ----------
+  // Pegar acá los links que da Mercado Pago al crear cada plan o link de pago. Son públicos, no son claves.
+  // Si un link está vacío, el botón sigue abriendo WhatsApp como hasta ahora.
+  const PAGOS = {
+    esencial: { 6: "https://mpago.la/13htX8v", 12: "https://mpago.la/2rK2kFx", puesta: "https://mpago.la/2kpsPoD" },
+    estilo:   { 6: "https://mpago.la/2xsrtiS", 12: "https://mpago.la/1zdcYsT", puesta: "https://mpago.la/2kpsPoD" },
+    full:     { 6: "https://mpago.la/2CZMj4N", 12: "https://mpago.la/1XtJ8QJ", puesta: "https://mpago.la/2kpsPoD" }
+  };
+  const esLinkDeMP = (u) => /^https:\/\/(www\.mercadopago\.com\.ar|mpago\.la|link\.mercadopago\.com\.ar)\//.test(u || "");
+  let mesesElegidos = 6;
+  function enlacesDePago() {
+    document.querySelectorAll("[data-pago]").forEach((a) => {
+      if (!a.dataset.whatsapp) a.dataset.whatsapp = a.href;
+      const url = (PAGOS[a.dataset.pago] || {})[mesesElegidos];
+      a.href = esLinkDeMP(url) ? url : a.dataset.whatsapp;
+    });
+    document.querySelectorAll("[data-puesta]").forEach((a) => {
+      const url = (PAGOS[a.dataset.puesta] || {}).puesta;
+      a.hidden = !esLinkDeMP(url);
+      if (!a.hidden) a.href = url;
+    });
+  }
+  botonesMeses.forEach((b) => b.addEventListener("click", () => { mesesElegidos = Number(b.dataset.meses); enlacesDePago(); }));
+  enlacesDePago();
 
   // ---------- Carrusel de "Qué ofrecemos" ----------
   const car = document.getElementById("carrusel"), tarjetas = [...car.children];
