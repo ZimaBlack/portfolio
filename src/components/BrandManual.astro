@@ -67,6 +67,7 @@ const t = es ? {
   end: 'Principios',
   endA: 'Minimalismo, funcionalidad e innovación.',
   endB: 'Mensajes simples, jerarquía armónica y uso intencional del espacio negativo.',
+  live: 'Abrir el manual vivo: tokens, movimiento y voz',
 } : {
   deconH: 'Synthesis: two currents, one brand',
   deconL: 'Modern Swiss style and graphic constructivism: structure, clarity and function.',
@@ -114,6 +115,7 @@ const t = es ? {
   end: 'Principles',
   endA: 'Minimalism, functionality and innovation.',
   endB: 'Simple messages, harmonious hierarchy and intentional use of negative space.',
+  live: 'Open the live manual: tokens, motion and voice (in Spanish)',
 };
 
 const pal: [string, string, string][] = [['Ocean Green', '#5DB88A', '#0e1f1a'], ['Minty Fresh', '#74C096', '#0e1f1a'], ['Teal Breeze', '#92CDB6', '#0e1f1a'], ['Whispering White', '#DFEFE5', '#0e1f1a'], ['Pure Snow', '#FAFAFA', '#0e1f1a']];
@@ -256,7 +258,7 @@ const rows: { b: boolean; chips: Chip[] }[] = [
 
   <div class="wrap gcm__end">
     <h2 class="h2">{t.end}</h2>
-    <div><p>{t.endA}</p><p>{t.endB}</p></div>
+    <div><p>{t.endA}</p><p>{t.endB}</p><a class="gcm__live" href={withBase('/manual-vivo/global-citizen/')}>{t.live} →</a></div>
   </div>
   <GcClose />
 </section>
@@ -346,6 +348,8 @@ const rows: { b: boolean; chips: Chip[] }[] = [
   .gcm__end { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 5vw, 6rem); color: var(--muted); }
   .gcm__end > div { display: grid; gap: 1.25rem; max-width: 46rem; }
   .gcm__end p { margin: 0; }
+  .gcm__live { justify-self: start; display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.2rem; border: 1px solid #5db98a; border-radius: 999px; color: var(--fg); text-decoration: none; letter-spacing: .04em; transition: background-color .4s; }
+  .gcm__live:hover, .gcm__live:focus-visible { background: rgb(93 185 138 / .12); }
   @media (max-width: 860px) {
     .gcm__block, .gcm__dark-in, .gcm__end { grid-template-columns: 1fr; }
     .gcm__pair { grid-template-columns: 1fr; }

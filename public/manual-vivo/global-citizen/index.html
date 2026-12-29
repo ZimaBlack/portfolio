@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es" data-gc-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual vivo: Global Citizen</title>
+<meta name="claude:search" content="Manual de marca vivo de la identidad Global Citizen, una marca de bienes raíces e inversión de inspiración suiza, armado con los archivos finales del caso. Muestra el logotipo animado, los módulos de medio anillo, la paleta con chequeo de contraste, los modos blueprint y claro, la tipografía, los tokens de movimiento, voz y tono y aplicaciones. Es un brand guidelines interactivo o design system legible por personas y por IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;700&family=Nunito+Sans:opsz,wght@6..12,300;6..12,400;6..12,700&display=swap" rel="stylesheet">
+<style>
+/* Valores de modo tomados de global.css del portfolio (se pisan con marca.tokens.json al cargar) */
+:root{--gc-ease:cubic-bezier(.3,.7,.2,1);--gc-green:#5db98a;--sans:"Nunito Sans",Helvetica,Arial,sans-serif;--site:Jost,"Helvetica Neue",Arial,sans-serif}
+:root[data-gc-theme=dark]{--bg:#030705;--fg:#ecebe6;--muted:#a7b1ab;--line:rgb(236 235 230 / .14);--gc-mod:#dfefe5;--gc-card:#020504;--gc-ink:#5db98a;--gc-grid:rgb(93 185 138 / .07);color-scheme:dark}
+:root[data-gc-theme=light]{--bg:#fafafa;--fg:#1c1c1c;--muted:#4f5953;--line:rgb(28 28 28 / .14);--gc-mod:#bcdccb;--gc-card:#f1f7f3;--gc-ink:#2c8a5b;--gc-grid:rgb(93 185 138 / .13);color-scheme:light}
+@keyframes gc-radial{from{opacity:0;transform:rotate(calc(var(--fr,-180deg) * .16)) scale(.9)}to{opacity:1;transform:none}}
+@keyframes gc-fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);overflow-x:clip;transition:background-color .6s ease,color .6s ease}
+h1,h2,h3{margin:0;line-height:1.1;font-weight:700}
+h1{font-size:clamp(32px,4.6vw,48px)}
+h2{font-family:var(--site);font-weight:500;font-size:clamp(20px,2.4vw,26px);letter-spacing:.18em;text-transform:uppercase;margin-bottom:14px}
+h3{font-size:19px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--gc-ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.muted{color:var(--muted)}.small{font-size:13px}
+.strong{font-size:clamp(17px,1.9vw,21px);font-weight:700;margin-bottom:12px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:1px solid var(--gc-green);outline-offset:3px}
+.btn{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:999px;color:var(--fg);font-size:14px;letter-spacing:.04em;cursor:pointer;transition:border-color .4s}
+.btn:hover,.btn:focus-visible{border-color:var(--gc-green)}
+.btn[aria-pressed=true]{border-color:var(--gc-green);color:var(--gc-ink)}
+.tag{display:inline-block;font-size:12px;padding:1px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.tag.sup{border-style:dashed;color:var(--gc-ink)}
+
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:14px;min-height:62px;flex-wrap:wrap}
+header.top .brand{display:flex;align-items:center;gap:10px;font-family:var(--site);letter-spacing:.14em;font-size:13px;text-transform:uppercase}
+header.top .brand img{width:26px;height:26px}
+nav.secs{display:flex;gap:2px;overflow-x:auto;flex:1;justify-content:center}
+nav.secs a{flex:none;text-decoration:none;color:var(--fg);padding:10px 11px;font-family:var(--site);font-size:14px;opacity:.85}
+nav.secs a:hover{color:var(--gc-ink);opacity:1}
+@media(max-width:900px){header.top{position:static}nav.secs{order:3;flex-basis:100%;justify-content:flex-start}}
+
+/* botón de modo: igual que GcModeWidget del portfolio */
+.gcw__btn{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:.6rem;height:44px;padding:0 .9rem 0 .55rem;cursor:pointer;border-radius:999px;border:1px solid var(--line);color:var(--fg);font-family:var(--site);font-size:.78rem;letter-spacing:.06em;transition:border-color .4s}
+.gcw__btn:hover,.gcw__btn:focus-visible{border-color:var(--gc-green)}
+.gcw__btn svg{width:1.9rem;height:1.9rem;flex:none;overflow:visible}
+.gcw__ring{transition:transform .9s cubic-bezier(.22,1,.36,1)}
+:root[data-gc-theme=light] .gcw__ring{transform:rotate(180deg)}
+.gcw__half{fill:var(--gc-green)}.gcw__line{fill:none;stroke:currentColor;stroke-opacity:.5;stroke-width:1.2}
+
+/* hero con el logotipo vivo del portfolio */
+.hero{padding:clamp(24px,4vw,48px) 0 clamp(32px,5vw,64px);border-bottom:1px solid var(--line)}
+.hero .gcl{max-width:1240px;margin:0 auto}
+.hero-txt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:end;margin-top:clamp(12px,2vw,24px)}
+.hero-txt .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:760px){.hero-txt{grid-template-columns:minmax(0,1fr)}}
+
+  .gcl { display: block; width: 100%; height: auto; color: var(--fg); }
+  .gcl__ln { fill: none; stroke: var(--line); stroke-width: 1.5; stroke-opacity: 1; stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .gcl.is-in .gcl__ln { animation: gcl-draw 1.1s var(--d) ease-out forwards; }
+  @keyframes gcl-draw { to { stroke-dashoffset: 0; } }
+  /* Módulos: cada medio anillo llega girando desde su lado y encaja */
+  .gcl__pc { opacity: 0; transform-origin: 116.9px 116.9px; }
+  .gcl__pc--a { --fr: -200deg; --n: 0; }
+  .gcl__pc--b { --fr: 200deg; --n: 1; }
+  .gcl__pc--c { --fr: -270deg; --n: 2; }
+  .gcl__pc--d { --fr: 270deg; --n: 3; }
+  .gcl.is-in .gcl__pc { animation: gc-radial 1.5s calc(var(--b) + var(--n) * .4s) var(--gc-ease) forwards; }
+  .gcl__l { opacity: 0; }
+  .gcl.is-in .gcl__l { animation: gc-fade 1.1s calc(var(--b) + 1.9s + var(--i) * .06s) ease forwards; }
+  .gcl__g--vert .gcl__l { --b: 1s; } .gcl__g--hor .gcl__l { --b: 1.6s; }
+  .gcl__tag { opacity: 0; }
+  .gcl.is-in .gcl__tag { animation: gcl-tag 1s 3.2s ease forwards; }
+  @keyframes gcl-tag { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .gcl__ln { stroke-dashoffset: 0; } .gcl__pc, .gcl__l, .gcl__tag { opacity: 1; animation: none !important; } }
+
+
+section.band{padding:clamp(48px,8vw,104px) 0;border-bottom:1px solid var(--line)}
+.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:clamp(24px,5vw,72px);align-items:start}
+@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
+.src{font-size:12px;color:var(--muted);margin-top:10px}
+
+/* módulos: igual que GcConcept */
+.gcc{display:grid;gap:clamp(1.2rem,3vw,2.6rem);--gc-soft:var(--gc-mod)}
+.gcc__row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(.1rem,.8vw,.6rem)}
+.gcc__cell{display:grid;place-items:center}
+.gcc__cell svg{width:100%;height:auto;overflow:visible}
+.gcc__cell path{fill:var(--gc-soft);fill-opacity:.5}
+.gcc__cell--logo path{fill:var(--gc-green);fill-opacity:1}
+.gcc__turn{transform:rotate(var(--rot,0deg))}
+.gcc__in{opacity:0}
+.gcc.is-in .gcc__in{animation:gc-radial 1.6s calc(var(--i) * .09s + var(--r,0) * .25s) var(--gc-ease) forwards;--fr:-90deg}
+@media(max-width:640px){.gcc__row{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* paleta */
+.sw{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.sw li{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.sw .c{height:96px;padding:10px 12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:14px}
+.sw .c b{font-weight:700}
+.sw .i{padding:8px 12px;font-size:13px;display:flex;justify-content:space-between;gap:8px}
+.ok{color:var(--gc-ink);font-weight:700}.no{color:#e0786a;font-weight:700}
+:root[data-gc-theme=light] .no{color:#b3261e}
+.nota{border-left:2px solid var(--gc-green);padding:6px 14px;margin:20px 0 0;max-width:860px}
+.modos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:28px}
+.modo{border-radius:6px;padding:16px;border:1px solid var(--line)}
+.modo ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px;font-size:13px}
+.modo li{display:flex;align-items:center;gap:8px}
+.modo i{width:18px;height:18px;border-radius:50%;border:1px solid rgb(128 128 128 / .4);flex:none}
+
+/* tipografía */
+.spec{display:grid;gap:.9rem;font-family:var(--sans)}
+.spec .nb{font-weight:700;font-size:15px;letter-spacing:.2em;text-transform:uppercase}
+.spec .big{font-weight:700;font-size:clamp(28px,4.4vw,54px);line-height:1;color:var(--gc-ink);letter-spacing:-.01em}
+.spec .nr{font-weight:400;font-size:clamp(15px,1.8vw,19px)}
+.spec .nl{font-weight:300;font-size:clamp(15px,1.8vw,19px)}
+
+/* tarjeta de retícula: igual que GcGrid */
+.gcard{position:relative;border:1px solid rgb(93 185 138 / .28);border-radius:6px;padding:clamp(14px,2.4vw,26px);color:var(--gc-ink);
+  background:var(--gc-card) linear-gradient(var(--gc-grid) 1px,transparent 1px) 0 0/100% 22px,linear-gradient(90deg,var(--gc-grid) 1px,transparent 1px) 0 0/22px 100%}
+:root[data-gc-theme=light] .gcard{background-color:transparent;border-color:rgb(93 185 138 / .32)}
+
+/* movimiento */
+.mot{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:18px}
+.mcard{display:flex;flex-direction:column;gap:10px}
+.stage{height:170px;display:grid;place-items:center;overflow:hidden}
+.stage svg{width:132px;height:132px;overflow:visible}
+.durs{display:grid;gap:8px;max-width:860px;margin:18px 0 30px}
+.durs div{display:grid;grid-template-columns:130px minmax(0,1fr) 72px;gap:10px;align-items:center;font-size:14px}
+.durs i{display:block;height:10px;border-radius:999px;background:var(--gc-green);transform-origin:left;transform:scaleX(0)}
+.durs.is-in i{transform:scaleX(1);transition:transform 1.1s var(--gc-ease)}
+.curvas{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.curvas svg{width:100%;height:auto;display:block}
+.iso4 .p{opacity:0;transform-origin:116.9px 116.9px}
+.iso4.is-in .p{animation:gc-radial 1.5s calc(var(--n) * .4s) var(--gc-ease) forwards}
+.trz path{fill:none;stroke:var(--gc-ink);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:1}
+.trz.is-in path{animation:gcl-draw 1.1s calc(var(--n) * .25s) ease-out forwards}
+.tint path{fill:#dfefe5;opacity:0;transform-origin:116.9px 116.9px;--fr:-90deg}
+.tint.is-in path{animation:gc-radial 1.5s var(--gc-ease) forwards,gc-tint .9s 1.6s ease forwards}
+@keyframes gc-tint{to{fill:#5db98a}}
+
+/* voz */
+.rasgos{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));margin:8px 0 26px}
+.rasgos div{border-top:1px solid var(--gc-green);padding-top:10px}
+.rasgos b{display:block;font-size:17px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:12px;font-family:var(--site);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+td.gen{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line)}
+.scroll{overflow-x:auto}
+
+/* aplicaciones */
+.apps{display:grid;gap:clamp(12px,2vw,20px)}
+.apps figure{margin:0}
+.apps img{display:block;width:100%;height:auto;border-radius:4px;background:var(--gc-card)}
+.apps figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.apps .duo{display:grid;gap:clamp(12px,2vw,20px);grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);align-items:start}
+@media(max-width:700px){.apps .duo{grid-template-columns:minmax(0,1fr)}}
+
+.pasos{margin:0;padding-left:20px;display:grid;gap:10px;max-width:60ch}.pasos li::marker{color:var(--gc-ink);font-weight:700}
+.lista{display:grid;gap:12px;max-width:900px;padding:0;margin:0;list-style:none}
+.lista li{padding-left:22px;position:relative}
+.lista li::before{content:"";position:absolute;left:0;top:.55em;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--gc-green)}
+.lista.sup li::before{border-style:dashed}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+pre{background:#020504;color:#dfefe5;padding:16px;border-radius:6px;max-height:440px;overflow:auto;font-size:13px;line-height:1.5;border:1px solid rgb(93 185 138 / .2)}
+.fbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+footer{padding:32px 0 56px;font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){
+  .gcc__in,.iso4 .p,.tint path{opacity:1;animation:none!important}
+  .trz path{stroke-dashoffset:0;animation:none!important}
+  .durs i{transform:none;transition:none}
+  .gcw__ring{transition:none}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <span class="brand"><img src="../../works/global-citizen/mark.svg" alt=""> Global Citizen · manual vivo</span>
+    <nav class="secs" aria-label="Secciones">
+      <a href="#concepto">Concepto</a><a href="#paleta">Paleta</a><a href="#tipografia">Tipografía</a><a href="#movimiento">Movimiento</a><a href="#voz">Voz</a><a href="#aplicaciones">Aplicaciones</a><a href="#archivos">Archivos</a>
+    </nav>
+    <button type="button" class="gcw__btn" id="modoBtn">
+      <svg viewBox="-20 -20 40 40" aria-hidden="true"><g class="gcw__ring"><path class="gcw__half" d="M0 -16A16 16 0 0 1 0 16L0 8A8 8 0 0 0 0 -8Z"/><path class="gcw__line" d="M0 -16A16 16 0 0 0 0 16L0 8A8 8 0 0 1 0 -8Z"/></g></svg>
+      <span id="modoLbl">Modo oscuro (blueprint)</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <svg class="gcl" data-gc viewBox="0 0 1800 1110" role="img" aria-label="Logotipo de Global Citizen: isotipo, versión vertical y horizontal" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="gcl-l"><rect x="-60" y="-60" width="177.2" height="360" /></clipPath>
+    <clipPath id="gcl-r"><rect x="116.6" y="-60" width="180" height="360" /></clipPath>
+  </defs>
+  
+  <path class="gcl__ln" pathLength="1" style="--d:0s" d="M828 185V555" />
+  <path class="gcl__ln" pathLength="1" style="--d:.25s" d="M445 555H1596" />
+
+  <!-- Isotipo -->
+  <g transform="translate(550 281) scale(.697)" fill="#5DB98A" class="gcl__g gcl__g--iso" style="--b:.5s">
+    <g class="gcl__iso ">
+          <path class="gcl__pc gcl__pc--a" d="M116.914 79.1455V47.0698C85.0753 47.0698 58.2192 68.3743 49.7735 97.5089C47.971 103.677 47.0215 110.225 47.0215 116.963C47.0215 136.274 54.8523 153.736 67.5213 166.358C80.1406 179.027 97.6035 186.856 116.914 186.856C155.539 186.856 186.809 155.539 186.809 116.963H154.733C154.733 137.841 137.794 154.78 116.914 154.78C106.478 154.78 97.0348 150.557 90.2011 143.677C83.3694 136.844 79.1442 127.401 79.1442 116.963C79.1442 109.845 81.0928 103.203 84.5067 97.5089C91.1037 86.5003 103.154 79.1455 116.914 79.1455Z" clip-path="url(#gcl-l)"/>
+          <path class="gcl__pc gcl__pc--b" d="M116.914 79.1455V47.0698C85.0753 47.0698 58.2192 68.3743 49.7735 97.5089C47.971 103.677 47.0215 110.225 47.0215 116.963C47.0215 136.274 54.8523 153.736 67.5213 166.358C80.1406 179.027 97.6035 186.856 116.914 186.856C155.539 186.856 186.809 155.539 186.809 116.963H154.733C154.733 137.841 137.794 154.78 116.914 154.78C106.478 154.78 97.0348 150.557 90.2011 143.677C83.3694 136.844 79.1442 127.401 79.1442 116.963C79.1442 109.845 81.0928 103.203 84.5067 97.5089C91.1037 86.5003 103.154 79.1455 116.914 79.1455Z" clip-path="url(#gcl-r)"/>
+          <path class="gcl__pc gcl__pc--c" d="M232.265 97.5086C228.186 73.025 216.463 51.1029 199.621 34.2583L176.891 56.9871L166.359 67.5203L136.37 97.5086H199.43C200.949 103.725 201.708 110.273 201.708 116.963C201.708 163.795 163.748 201.755 116.914 201.755C93.5215 201.755 72.3599 192.265 56.9885 176.939V176.891C41.6615 161.517 32.1723 140.355 32.1723 116.963C32.1723 110.273 32.9314 103.725 34.4496 97.5086C43.2266 60.0234 76.8205 32.1702 116.914 32.1702V-0.00012207C58.9788 -0.00012207 10.8672 42.1824 1.61471 97.5086C0.568631 103.819 0 110.32 0 116.963C0 149.275 13.0968 178.505 34.2591 199.619C55.3738 220.782 84.6037 233.878 116.914 233.878C181.496 233.878 233.88 181.542 233.88 116.963C233.88 110.32 233.309 103.819 232.265 97.5086Z" clip-path="url(#gcl-l)"/>
+          <path class="gcl__pc gcl__pc--d" d="M232.265 97.5086C228.186 73.025 216.463 51.1029 199.621 34.2583L176.891 56.9871L166.359 67.5203L136.37 97.5086H199.43C200.949 103.725 201.708 110.273 201.708 116.963C201.708 163.795 163.748 201.755 116.914 201.755C93.5215 201.755 72.3599 192.265 56.9885 176.939V176.891C41.6615 161.517 32.1723 140.355 32.1723 116.963C32.1723 110.273 32.9314 103.725 34.4496 97.5086C43.2266 60.0234 76.8205 32.1702 116.914 32.1702V-0.00012207C58.9788 -0.00012207 10.8672 42.1824 1.61471 97.5086C0.568631 103.819 0 110.32 0 116.963C0 149.275 13.0968 178.505 34.2591 199.619C55.3738 220.782 84.6037 233.878 116.914 233.878C181.496 233.878 233.88 181.542 233.88 116.963C233.88 110.32 233.309 103.819 232.265 97.5086Z" clip-path="url(#gcl-r)"/>
+        </g>
+  </g>
+
+  <!-- Versión vertical -->
+  <g class="gcl__g gcl__g--vert" style="--b:1s" fill="currentColor" transform="translate(945 273.4) scale(0.9)">
+    <g transform="translate(0 4) scale(.7735)">
+      <g class="gcl__iso ">
+          <path class="gcl__pc gcl__pc--a" d="M116.914 79.1455V47.0698C85.0753 47.0698 58.2192 68.3743 49.7735 97.5089C47.971 103.677 47.0215 110.225 47.0215 116.963C47.0215 136.274 54.8523 153.736 67.5213 166.358C80.1406 179.027 97.6035 186.856 116.914 186.856C155.539 186.856 186.809 155.539 186.809 116.963H154.733C154.733 137.841 137.794 154.78 116.914 154.78C106.478 154.78 97.0348 150.557 90.2011 143.677C83.3694 136.844 79.1442 127.401 79.1442 116.963C79.1442 109.845 81.0928 103.203 84.5067 97.5089C91.1037 86.5003 103.154 79.1455 116.914 79.1455Z" clip-path="url(#gcl-l)"/>
+          <path class="gcl__pc gcl__pc--b" d="M116.914 79.1455V47.0698C85.0753 47.0698 58.2192 68.3743 49.7735 97.5089C47.971 103.677 47.0215 110.225 47.0215 116.963C47.0215 136.274 54.8523 153.736 67.5213 166.358C80.1406 179.027 97.6035 186.856 116.914 186.856C155.539 186.856 186.809 155.539 186.809 116.963H154.733C154.733 137.841 137.794 154.78 116.914 154.78C106.478 154.78 97.0348 150.557 90.2011 143.677C83.3694 136.844 79.1442 127.401 79.1442 116.963C79.1442 109.845 81.0928 103.203 84.5067 97.5089C91.1037 86.5003 103.154 79.1455 116.914 79.1455Z" clip-path="url(#gcl-r)"/>
+          <path class="gcl__pc gcl__pc--c" d="M232.265 97.5086C228.186 73.025 216.463 51.1029 199.621 34.2583L176.891 56.9871L166.359 67.5203L136.37 97.5086H199.43C200.949 103.725 201.708 110.273 201.708 116.963C201.708 163.795 163.748 201.755 116.914 201.755C93.5215 201.755 72.3599 192.265 56.9885 176.939V176.891C41.6615 161.517 32.1723 140.355 32.1723 116.963C32.1723 110.273 32.9314 103.725 34.4496 97.5086C43.2266 60.0234 76.8205 32.1702 116.914 32.1702V-0.00012207C58.9788 -0.00012207 10.8672 42.1824 1.61471 97.5086C0.568631 103.819 0 110.32 0 116.963C0 149.275 13.0968 178.505 34.2591 199.619C55.3738 220.782 84.6037 233.878 116.914 233.878C181.496 233.878 233.88 181.542 233.88 116.963C233.88 110.32 233.309 103.819 232.265 97.5086Z" clip-path="url(#gcl-l)"/>
+          <path class="gcl__pc gcl__pc--d" d="M232.265 97.5086C228.186 73.025 216.463 51.1029 199.621 34.2583L176.891 56.9871L166.359 67.5203L136.37 97.5086H199.43C200.949 103.725 201.708 110.273 201.708 116.963C201.708 163.795 163.748 201.755 116.914 201.755C93.5215 201.755 72.3599 192.265 56.9885 176.939V176.891C41.6615 161.517 32.1723 140.355 32.1723 116.963C32.1723 110.273 32.9314 103.725 34.4496 97.5086C43.2266 60.0234 76.8205 32.1702 116.914 32.1702V-0.00012207C58.9788 -0.00012207 10.8672 42.1824 1.61471 97.5086C0.568631 103.819 0 110.32 0 116.963C0 149.275 13.0968 178.505 34.2591 199.619C55.3738 220.782 84.6037 233.878 116.914 233.878C181.496 233.878 233.88 181.542 233.88 116.963C233.88 110.32 233.309 103.819 232.265 97.5086Z" clip-path="url(#gcl-r)"/>
+        </g>
+    </g>
+    <g class="gcl__tx">
+        <path class="gcl__l" style="--i:0" d="M257.917 19.6518C265.501 19.6518 272.16 23.6115 275.944 29.5737L290.022 15.5027C282.514 6.05679 270.926 0.000488281 257.917 0.000488281C235.271 0.000488281 216.91 18.3432 216.91 40.965C216.91 63.5893 235.271 81.9326 257.917 81.9326C271.873 81.9326 283.067 74.2397 288.305 68.4478V40.9396H268.414V59.5219C265.318 61.2785 261.736 62.2808 257.917 62.2808C246.13 62.2808 236.58 52.734 236.58 40.965C236.58 29.1985 246.13 19.6518 257.917 19.6518Z"/>
+        <path class="gcl__l" style="--i:1" d="M322.753 1.10379H302.861V80.8286L353.604 80.7784V62.432H322.753V1.10379Z"/>
+        <path class="gcl__l" style="--i:2" d="M400.064 62.2808C388.28 62.2808 378.73 52.7372 378.73 40.9645C378.73 29.1955 388.28 19.6518 400.064 19.6518C411.845 19.6518 421.398 29.1955 421.398 40.9645C421.398 52.7372 411.848 62.2808 400.064 62.2808ZM400.064 0C377.418 0 359.057 18.3402 359.057 40.9645C359.057 63.5924 377.418 81.9321 400.064 81.9321C422.71 81.9321 441.071 63.5924 441.071 40.9645C441.071 18.3402 422.71 0 400.064 0Z"/>
+        <path class="gcl__l" style="--i:3" d="M484.226 62.4322H473.104V47.3584H484.203C484.216 47.3713 484.226 47.3807 484.226 47.3807C484.226 47.3807 494.873 46.277 494.873 54.998C494.873 63.1731 487.527 62.4322 484.226 62.4322ZM473.104 19.4529H484.226C484.226 19.4529 492.09 19.2609 492.33 26.9569C492.33 35.6173 484.226 34.5773 484.226 34.5773H473.104V19.4529ZM505.165 37.5881C509.381 34.4604 512.663 29.7281 512.663 22.5429C512.663 2.42176 490.487 1.10391 484.226 1.10391H453.213V80.8287H484.226C493.936 80.8287 515.203 77.3419 515.203 57.6461C515.203 46.974 510.75 40.7754 505.165 37.5881Z"/>
+        <path class="gcl__l" style="--i:4" d="M553.418 52.1194L562.683 32.4428L571.946 52.1194H553.418ZM557.545 1.10367L520.01 80.829H539.901L546.071 67.7256H579.296L585.463 80.829H605.354L567.818 1.10367H557.545Z"/>
+        <path class="gcl__l" style="--i:5" d="M634.059 1.10379H614.168V80.8286L664.911 80.7784V62.432H634.059V1.10379Z"/>
+        <path class="gcl__l" style="--i:6" d="M257.917 169.232C246.133 169.232 236.58 159.692 236.58 147.919C236.58 136.15 246.133 126.606 257.917 126.606C265.501 126.606 272.16 130.566 275.941 136.525L290.025 122.454C282.514 113.015 270.926 106.955 257.917 106.955C235.271 106.955 216.91 125.295 216.91 147.919C216.91 170.547 235.271 188.887 257.917 188.887C270.929 188.887 282.514 182.827 290.029 173.388L275.941 159.317C272.16 165.276 265.501 169.232 257.917 169.232Z"/>
+        <path class="gcl__l" style="--i:7" d="M321.042 108.058H301.15V187.784H321.042V108.058Z"/>
+        <path class="gcl__l" style="--i:8" d="M331.018 126.408H353.547V187.784H373.436V126.408H395.969V108.058H331.018V126.408Z"/>
+        <path class="gcl__l" style="--i:9" d="M425.798 108.058H405.906V187.784H425.798V108.058Z"/>
+        <path class="gcl__l" style="--i:10" d="M506.84 118.094V108.059H441.302V126.407H475.357L437.025 178.048V187.736H509.727V169.387H469.285L506.84 118.094Z"/>
+        <path class="gcl__l" style="--i:11" d="M521.266 187.784L572.009 187.733V169.387H541.157V156.252H565.388V139.59H541.157V126.408H572.009V108.058H521.266V187.784Z"/>
+        <path class="gcl__l" style="--i:12" d="M639.52 108.058V151.589L601.295 108.058H585.668V187.784H605.556V142.689L644.989 187.784H659.408V108.058H639.52Z"/>
+    </g>
+  </g>
+
+  <!-- Versión horizontal -->
+  <g class="gcl__g gcl__g--hor" style="--b:1.6s" fill="currentColor">
+    <g transform="translate(544 656.9) scale(.557)">
+      <g class="gcl__iso ">
+          <path class="gcl__pc gcl__pc--a" d="M116.914 79.1455V47.0698C85.0753 47.0698 58.2192 68.3743 49.7735 97.5089C47.971 103.677 47.0215 110.225 47.0215 116.963C47.0215 136.274 54.8523 153.736 67.5213 166.358C80.1406 179.027 97.6035 186.856 116.914 186.856C155.539 186.856 186.809 155.539 186.809 116.963H154.733C154.733 137.841 137.794 154.78 116.914 154.78C106.478 154.78 97.0348 150.557 90.2011 143.677C83.3694 136.844 79.1442 127.401 79.1442 116.963C79.1442 109.845 81.0928 103.203 84.5067 97.5089C91.1037 86.5003 103.154 79.1455 116.914 79.1455Z" clip-path="url(#gcl-l)"/>
+          <path class="gcl__pc gcl__pc--b" d="M116.914 79.1455V47.0698C85.0753 47.0698 58.2192 68.3743 49.7735 97.5089C47.971 103.677 47.0215 110.225 47.0215 116.963C47.0215 136.274 54.8523 153.736 67.5213 166.358C80.1406 179.027 97.6035 186.856 116.914 186.856C155.539 186.856 186.809 155.539 186.809 116.963H154.733C154.733 137.841 137.794 154.78 116.914 154.78C106.478 154.78 97.0348 150.557 90.2011 143.677C83.3694 136.844 79.1442 127.401 79.1442 116.963C79.1442 109.845 81.0928 103.203 84.5067 97.5089C91.1037 86.5003 103.154 79.1455 116.914 79.1455Z" clip-path="url(#gcl-r)"/>
+          <path class="gcl__pc gcl__pc--c" d="M232.265 97.5086C228.186 73.025 216.463 51.1029 199.621 34.2583L176.891 56.9871L166.359 67.5203L136.37 97.5086H199.43C200.949 103.725 201.708 110.273 201.708 116.963C201.708 163.795 163.748 201.755 116.914 201.755C93.5215 201.755 72.3599 192.265 56.9885 176.939V176.891C41.6615 161.517 32.1723 140.355 32.1723 116.963C32.1723 110.273 32.9314 103.725 34.4496 97.5086C43.2266 60.0234 76.8205 32.1702 116.914 32.1702V-0.00012207C58.9788 -0.00012207 10.8672 42.1824 1.61471 97.5086C0.568631 103.819 0 110.32 0 116.963C0 149.275 13.0968 178.505 34.2591 199.619C55.3738 220.782 84.6037 233.878 116.914 233.878C181.496 233.878 233.88 181.542 233.88 116.963C233.88 110.32 233.309 103.819 232.265 97.5086Z" clip-path="url(#gcl-l)"/>
+          <path class="gcl__pc gcl__pc--d" d="M232.265 97.5086C228.186 73.025 216.463 51.1029 199.621 34.2583L176.891 56.9871L166.359 67.5203L136.37 97.5086H199.43C200.949 103.725 201.708 110.273 201.708 116.963C201.708 163.795 163.748 201.755 116.914 201.755C93.5215 201.755 72.3599 192.265 56.9885 176.939V176.891C41.6615 161.517 32.1723 140.355 32.1723 116.963C32.1723 110.273 32.9314 103.725 34.4496 97.5086C43.2266 60.0234 76.8205 32.1702 116.914 32.1702V-0.00012207C58.9788 -0.00012207 10.8672 42.1824 1.61471 97.5086C0.568631 103.819 0 110.32 0 116.963C0 149.275 13.0968 178.505 34.2591 199.619C55.3738 220.782 84.6037 233.878 116.914 233.878C181.496 233.878 233.88 181.542 233.88 116.963C233.88 110.32 233.309 103.819 232.265 97.5086Z" clip-path="url(#gcl-r)"/>
+        </g>
+    </g>
+    <g class="gcl__tx">
+      <g transform="translate(507.7 685) scale(0.9)">
+        <path class="gcl__l" style="--i:6" d="M257.917 19.6518C265.501 19.6518 272.16 23.6115 275.944 29.5737L290.022 15.5027C282.514 6.05679 270.926 0.000488281 257.917 0.000488281C235.271 0.000488281 216.91 18.3432 216.91 40.965C216.91 63.5893 235.271 81.9326 257.917 81.9326C271.873 81.9326 283.067 74.2397 288.305 68.4478V40.9396H268.414V59.5219C265.318 61.2785 261.736 62.2808 257.917 62.2808C246.13 62.2808 236.58 52.734 236.58 40.965C236.58 29.1985 246.13 19.6518 257.917 19.6518Z"/>
+        <path class="gcl__l" style="--i:7" d="M322.753 1.10379H302.861V80.8286L353.604 80.7784V62.432H322.753V1.10379Z"/>
+        <path class="gcl__l" style="--i:8" d="M400.064 62.2808C388.28 62.2808 378.73 52.7372 378.73 40.9645C378.73 29.1955 388.28 19.6518 400.064 19.6518C411.845 19.6518 421.398 29.1955 421.398 40.9645C421.398 52.7372 411.848 62.2808 400.064 62.2808ZM400.064 0C377.418 0 359.057 18.3402 359.057 40.9645C359.057 63.5924 377.418 81.9321 400.064 81.9321C422.71 81.9321 441.071 63.5924 441.071 40.9645C441.071 18.3402 422.71 0 400.064 0Z"/>
+        <path class="gcl__l" style="--i:9" d="M484.226 62.4322H473.104V47.3584H484.203C484.216 47.3713 484.226 47.3807 484.226 47.3807C484.226 47.3807 494.873 46.277 494.873 54.998C494.873 63.1731 487.527 62.4322 484.226 62.4322ZM473.104 19.4529H484.226C484.226 19.4529 492.09 19.2609 492.33 26.9569C492.33 35.6173 484.226 34.5773 484.226 34.5773H473.104V19.4529ZM505.165 37.5881C509.381 34.4604 512.663 29.7281 512.663 22.5429C512.663 2.42176 490.487 1.10391 484.226 1.10391H453.213V80.8287H484.226C493.936 80.8287 515.203 77.3419 515.203 57.6461C515.203 46.974 510.75 40.7754 505.165 37.5881Z"/>
+        <path class="gcl__l" style="--i:10" d="M553.418 52.1194L562.683 32.4428L571.946 52.1194H553.418ZM557.545 1.10367L520.01 80.829H539.901L546.071 67.7256H579.296L585.463 80.829H605.354L567.818 1.10367H557.545Z"/>
+        <path class="gcl__l" style="--i:11" d="M634.059 1.10379H614.168V80.8286L664.911 80.7784V62.432H634.059V1.10379Z"/>
+      </g>
+      <g transform="translate(934.7 588.8) scale(0.9)">
+        <path class="gcl__l" style="--i:12" d="M257.917 169.232C246.133 169.232 236.58 159.692 236.58 147.919C236.58 136.15 246.133 126.606 257.917 126.606C265.501 126.606 272.16 130.566 275.941 136.525L290.025 122.454C282.514 113.015 270.926 106.955 257.917 106.955C235.271 106.955 216.91 125.295 216.91 147.919C216.91 170.547 235.271 188.887 257.917 188.887C270.929 188.887 282.514 182.827 290.029 173.388L275.941 159.317C272.16 165.276 265.501 169.232 257.917 169.232Z"/>
+        <path class="gcl__l" style="--i:13" d="M321.042 108.058H301.15V187.784H321.042V108.058Z"/>
+        <path class="gcl__l" style="--i:14" d="M331.018 126.408H353.547V187.784H373.436V126.408H395.969V108.058H331.018V126.408Z"/>
+        <path class="gcl__l" style="--i:15" d="M425.798 108.058H405.906V187.784H425.798V108.058Z"/>
+        <path class="gcl__l" style="--i:16" d="M506.84 118.094V108.059H441.302V126.407H475.357L437.025 178.048V187.736H509.727V169.387H469.285L506.84 118.094Z"/>
+        <path class="gcl__l" style="--i:17" d="M521.266 187.784L572.009 187.733V169.387H541.157V156.252H565.388V139.59H541.157V126.408H572.009V108.058H521.266V187.784Z"/>
+        <path class="gcl__l" style="--i:18" d="M639.52 108.058V151.589L601.295 108.058H585.668V187.784H605.556V142.689L644.989 187.784H659.408V108.058H639.52Z"/>
+      </g>
+    </g>
+    <g class="gcl__tag" fill="currentColor" font-family="Jost, 'Helvetica Neue', Arial, sans-serif" font-size="27">
+      <text x="855" y="808" textLength="257" lengthAdjust="spacingAndGlyphs" font-weight="300">IDEAS GLOBALES</text>
+      <rect x="1122" y="794" width="8" height="8" />
+      <text x="1140" y="808" textLength="390" lengthAdjust="spacingAndGlyphs" font-weight="700">DESARROLLOS LOCALES</text>
+    </g>
+  </g>
+</svg>
+    <div class="hero-txt">
+      <div>
+        <h1>Global Citizen, lista para usar</h1>
+        <p class="muted" style="margin-top:12px">Todo lo que ves sale de los archivos finales del caso: logotipo, módulos, paleta, modos y movimiento. Cambiás un valor y cambia la página.</p>
+      </div>
+      <div class="acts">
+        <button class="btn" id="replayLogo">Ver el ensamble</button>
+        <span class="tag" id="tokState">Leyendo marca.tokens.json…</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="concepto">
+  <div class="wrap split">
+    <div>
+      <h2>El concepto principal</h2>
+      <p class="strong">Armonía y constancia: un módulo que se repite, se refleja y se acopla.</p>
+      <p>La marca aplica estos valores con módulos geométricos individuales de repetición y asimetría, que generan estructuras armónicas. Una buena idea que funciona se optimiza y se replica según su medio: un sistema bien ajustado y medido.</p>
+      <button class="btn" id="replayMods">Reproducir módulos</button>
+      <p class="src">Mismos recortes, giros y tiempos que en el portfolio.</p>
+    </div>
+    <div class="gcc" id="gcc" aria-label="Módulos"></div>
+  </div>
+</section>
+
+<section class="band" id="paleta">
+  <div class="wrap">
+    <h2>Paleta institucional</h2>
+    <p>La gama de verdes evoca la naturaleza y la armonía, en relación con el entorno; los tonos puros en blanco y negro transmiten equilibrio. Una paleta simple y funcional, con una estética atemporal.</p>
+    <ul class="sw" id="swI"></ul>
+    <h3 style="margin:22px 0 12px">Paleta extendida</h3>
+    <ul class="sw" id="swX"></ul>
+    <p class="small muted">El número es el contraste del color como texto sobre el fondo del modo activo. Para texto chico, el mínimo es 4,5.</p>
+    
+    <div class="modos" id="modos"></div>
+  </div>
+</section>
+
+<section class="band" id="tipografia">
+  <div class="wrap split">
+    <div>
+      <h2>Tipografía</h2>
+      <p>El logotipo parte de Candle, de trazos de geometría pura y cuerpo pesado. Nunito Sans acompaña como fuente de uso: clara y sencilla, de diseño limpio y sin adornos, esencial para una comunicación efectiva.</p>
+      <p class="src">El lema del logotipo va en Jost Light y Bold.</p>
+    </div>
+    <div class="spec">
+      <p class="nb">Nunito Sans Bold</p>
+      <p class="big">ABCDEFGHIJKLM<br>NOPQRSTUVWXYZ</p>
+      <p class="nr">Nunito Sans Regular · abcdefghijklmnopqrstuvwxyz 1234567890</p>
+      <p class="nl">Nunito Sans Light · abcdefghijklmnopqrstuvwxyz 1234567890</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="movimiento">
+  <div class="wrap">
+    <h2>Movimiento</h2>
+    <p class="strong">Todo llega girando y encaja en su lugar.</p>
+    <p>Una sola curva para toda la marca. Los módulos llegan girando, el isotipo se arma en cuatro piezas, las guías se dibujan y el modo cambia con un giro.</p>
+    <div class="durs" id="durs"></div>
+    <div class="curvas" id="curvas"></div>
+    <div class="mot">
+      <div class="mcard gcard"><div class="stage"><svg class="iso4" id="mIso" viewBox="0 0 234 234" aria-label="Acople del isotipo"><defs><clipPath id="m-l"><rect x="-60" y="-60" width="177.2" height="360"/></clipPath><clipPath id="m-r"><rect x="116.6" y="-60" width="180" height="360"/></clipPath></defs><g fill="#5db98a"><path class="p" style="--fr:-200deg;--n:0" clip-path="url(#m-l)" d="M116.914 79.1455V47.0698C85.0753 47.0698 58.2192 68.3743 49.7735 97.5089C47.971 103.677 47.0215 110.225 47.0215 116.963C47.0215 136.274 54.8523 153.736 67.5213 166.358C80.1406 179.027 97.6035 186.856 116.914 186.856C155.539 186.856 186.809 155.539 186.809 116.963H154.733C154.733 137.841 137.794 154.78 116.914 154.78C106.478 154.78 97.0348 150.557 90.2011 143.677C83.3694 136.844 79.1442 127.401 79.1442 116.963C79.1442 109.845 81.0928 103.203 84.5067 97.5089C91.1037 86.5003 103.154 79.1455 116.914 79.1455Z"/><path class="p" style="--fr:200deg;--n:1" clip-path="url(#m-r)" d="M116.914 79.1455V47.0698C85.0753 47.0698 58.2192 68.3743 49.7735 97.5089C47.971 103.677 47.0215 110.225 47.0215 116.963C47.0215 136.274 54.8523 153.736 67.5213 166.358C80.1406 179.027 97.6035 186.856 116.914 186.856C155.539 186.856 186.809 155.539 186.809 116.963H154.733C154.733 137.841 137.794 154.78 116.914 154.78C106.478 154.78 97.0348 150.557 90.2011 143.677C83.3694 136.844 79.1442 127.401 79.1442 116.963C79.1442 109.845 81.0928 103.203 84.5067 97.5089C91.1037 86.5003 103.154 79.1455 116.914 79.1455Z"/><path class="p" style="--fr:-270deg;--n:2" clip-path="url(#m-l)" d="M232.265 97.5086C228.186 73.025 216.463 51.1029 199.621 34.2583L176.891 56.9871L166.359 67.5203L136.37 97.5086H199.43C200.949 103.725 201.708 110.273 201.708 116.963C201.708 163.795 163.748 201.755 116.914 201.755C93.5215 201.755 72.3599 192.265 56.9885 176.939V176.891C41.6615 161.517 32.1723 140.355 32.1723 116.963C32.1723 110.273 32.9314 103.725 34.4496 97.5086C43.2266 60.0234 76.8205 32.1702 116.914 32.1702V-0.00012207C58.9788 -0.00012207 10.8672 42.1824 1.61471 97.5086C0.568631 103.819 0 110.32 0 116.963C0 149.275 13.0968 178.505 34.2591 199.619C55.3738 220.782 84.6037 233.878 116.914 233.878C181.496 233.878 233.88 181.542 233.88 116.963C233.88 110.32 233.309 103.819 232.265 97.5086Z"/><path class="p" style="--fr:270deg;--n:3" clip-path="url(#m-r)" d="M232.265 97.5086C228.186 73.025 216.463 51.1029 199.621 34.2583L176.891 56.9871L166.359 67.5203L136.37 97.5086H199.43C200.949 103.725 201.708 110.273 201.708 116.963C201.708 163.795 163.748 201.755 116.914 201.755C93.5215 201.755 72.3599 192.265 56.9885 176.939V176.891C41.6615 161.517 32.1723 140.355 32.1723 116.963C32.1723 110.273 32.9314 103.725 34.4496 97.5086C43.2266 60.0234 76.8205 32.1702 116.914 32.1702V-0.00012207C58.9788 -0.00012207 10.8672 42.1824 1.61471 97.5086C0.568631 103.819 0 110.32 0 116.963C0 149.275 13.0968 178.505 34.2591 199.619C55.3738 220.782 84.6037 233.878 116.914 233.878C181.496 233.878 233.88 181.542 233.88 116.963C233.88 110.32 233.309 103.819 232.265 97.5086Z"/></g></svg></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Acople del isotipo</h3><button class="btn" data-play="mIso">Reproducir</button></div>
+        <p class="small muted" style="margin:0">Cuatro piezas llegan girando y encajan: 1,5 s cada una, con 0,4 s entre una y otra.</p></div>
+      <div class="mcard gcard"><div class="stage"><svg class="tint" id="mTint" viewBox="0 0 234 234" aria-label="Tinte a verde"><path d="M116.914 79.1455V47.0698C85.0753 47.0698 58.2192 68.3743 49.7735 97.5089C47.971 103.677 47.0215 110.225 47.0215 116.963C47.0215 136.274 54.8523 153.736 67.5213 166.358C80.1406 179.027 97.6035 186.856 116.914 186.856C155.539 186.856 186.809 155.539 186.809 116.963H154.733C154.733 137.841 137.794 154.78 116.914 154.78C106.478 154.78 97.0348 150.557 90.2011 143.677C83.3694 136.844 79.1442 127.401 79.1442 116.963C79.1442 109.845 81.0928 103.203 84.5067 97.5089C91.1037 86.5003 103.154 79.1455 116.914 79.1455Z"/><path d="M232.265 97.5086C228.186 73.025 216.463 51.1029 199.621 34.2583L176.891 56.9871L166.359 67.5203L136.37 97.5086H199.43C200.949 103.725 201.708 110.273 201.708 116.963C201.708 163.795 163.748 201.755 116.914 201.755C93.5215 201.755 72.3599 192.265 56.9885 176.939V176.891C41.6615 161.517 32.1723 140.355 32.1723 116.963C32.1723 110.273 32.9314 103.725 34.4496 97.5086C43.2266 60.0234 76.8205 32.1702 116.914 32.1702V-0.00012207C58.9788 -0.00012207 10.8672 42.1824 1.61471 97.5086C0.568631 103.819 0 110.32 0 116.963C0 149.275 13.0968 178.505 34.2591 199.619C55.3738 220.782 84.6037 233.878 116.914 233.878C181.496 233.878 233.88 181.542 233.88 116.963C233.88 110.32 233.309 103.819 232.265 97.5086Z"/></svg></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Ensamble y tinte</h3><button class="btn" data-play="mTint">Reproducir</button></div>
+        <p class="small muted" style="margin:0">El isotipo llega en Whispering White y termina en el verde de marca.</p></div>
+      <div class="mcard gcard"><div class="stage"><svg class="trz" id="mTrz" viewBox="0 0 234 234" aria-label="Trazo de guías"><path pathLength="1" style="--n:0" d="M0 117H234"/><path pathLength="1" style="--n:1" d="M117 0V234"/><path pathLength="1" style="--n:2" d="M117 117m-117 0a117 117 0 1 0 234 0a117 117 0 1 0-234 0"/><path pathLength="1" style="--n:3" d="M117 117L234 0"/><path pathLength="1" style="--n:4" d="M117 117m-70 0a70 70 0 1 0 140 0a70 70 0 1 0-140 0"/></svg></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Trazo de guías</h3><button class="btn" data-play="mTrz">Reproducir</button></div>
+        <p class="small muted" style="margin:0">Las guías se dibujan en 1,1 s, como en el logotipo y las grillas.</p></div>
+    </div>
+    <p class="src">El giro de modo está en el botón de arriba: medio anillo, 180°, 0,9 s.</p>
+  </div>
+</section>
+
+<section class="band" id="voz">
+  <div class="wrap">
+    <h2>Voz y tono</h2>
+    <p class="strong">Te habla de vos y va al grano.</p>
+    <p class="muted">Tomamos la voz de cómo escribe hoy Global Citizen en <a href="https://www.gcitizen.com.ar/">gcitizen.com.ar</a> y en <a href="https://www.forestamaipu.com/">Foresta Maipú</a>, su desarrollo en Maipú (29 de diciembre de 2026). Los textos entre comillas son suyos.</p>
+    <div class="rasgos" id="rasgos"></div>
+    <h3 style="margin:8px 0 12px">Cómo lo dice hoy</h3>
+    <div class="scroll"><table><thead><tr><th>Registro</th><th>Texto real</th><th>Fuente</th></tr></thead><tbody id="reales"></tbody></table></div>
+    <h3 style="margin:34px 0 12px">Mensajes del sistema <span class="tag sup">propuesta</span></h3>
+    <div class="scroll"><table><thead><tr><th>Momento</th><th>Mensaje</th></tr></thead><tbody id="pares"></tbody></table></div>
+    <div class="modos" style="margin-top:28px">
+      <div class="modo"><b>Cómo escribir</b><ul class="lista" style="margin-top:10px;font-size:14px">
+        <li>Hablale de vos: «Descubrí», «Respaldá», «Escribinos».</li>
+        <li>La empresa habla en plural: «Identificamos», «Gestionamos».</li>
+        <li>Llamados cortos que piden una acción.</li>
+        <li>Títulos en mayúsculas en el sitio institucional; en Foresta, mayúscula solo al inicio.</li>
+        <li>Sin emojis.</li>
+      </ul></div>
+      <div class="modo"><b>Para corregir</b><ul class="lista sup" style="margin-top:10px;font-size:14px">
+        <li>«Escribe un mensaje» usa tú; en su voz es «Escribinos».</li>
+        <li>Mayúscula en cada palabra: «De la Visión a la Realidad: Gestión Total» queda mejor como «De la visión a la realidad: gestión total».</li>
+        <li>Adjetivos que no suman («alto impacto», «experiencias únicas»): mejor un dato, como los m² o la ubicación.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="aplicaciones">
+  <div class="wrap">
+    <h2>Aplicaciones</h2>
+    <p class="muted">Piezas del manual original, como están en el portfolio.</p>
+    <div class="apps">
+      <div class="duo">
+        <figure><img src="../../works/global-citizen/manual/card-green.webp" alt="Tarjetería" width="1000" height="1011" loading="lazy"><figcaption>Tarjetería</figcaption></figure>
+        <figure><img src="../../works/global-citizen/manual/tube-flatlay.webp" alt="Papelería comercial, A4 membrete y tubo de planos" width="2000" height="1938" loading="lazy"><figcaption>Papelería comercial, A4 membrete y tubo de planos</figcaption></figure>
+      </div>
+      <figure><img src="../../works/global-citizen/manual/banner-dark.webp" alt="Global Citizen" width="1600" height="516" loading="lazy"></figure>
+      <figure><img src="../../works/global-citizen/manual/fence.webp" alt="Gráfica de obra" width="2000" height="928" loading="lazy"><figcaption>Gráfica de obra</figcaption></figure>
+      <figure><img src="../../works/global-citizen/manual/banner-wide.webp" alt="Global Citizen" width="2000" height="469" loading="lazy"></figure>
+      <figure><img src="../../works/global-citizen/manual/billboard.webp" alt="Cartelería" width="2000" height="1150" loading="lazy"><figcaption>Cartelería</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="archivos">
+  <div class="wrap">
+    <h2>Archivos del kit</h2>
+    <div class="split" style="margin-bottom:28px">
+      <div>
+        <p class="strong">El código está a la vista porque es el manual.</p>
+        <p>Cada valor de esta página sale de estos archivos, no de una imagen. Una persona lo lee, un desarrollador lo copia y una IA lo usa para armar piezas nuevas con la marca.</p>
+        <p>La página lee marca.tokens.json al abrirse: cambiás un color o una duración ahí y cambia todo.</p>
+      </div>
+      <div>
+        <h3 style="margin-bottom:10px">Cómo usarlos</h3>
+        <ol class="pasos">
+          <li><b>Interfaz:</b> pasá marca.tokens.json a variables CSS o Tailwind con Style Dictionary o Tokens Studio, o importalo en Figma.</li>
+          <li><b>Con IA:</b> dale DESIGN.md y voz.md al agente junto con el pedido. Por ejemplo: «armá la pantalla de reserva con esta marca».</li>
+          <li><b>Animación:</b> cargá tema/blueprint.json o tema/claro.json en una animación Lottie con slots llamados fondo, primario, secundario, modulo y lema.</li>
+          <li><b>Marca:</b> usá logo.svg y mark.svg tal cual, sin redibujarlos.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="tabs" id="ftabs"></div>
+    <div class="fbar"><span class="small muted" id="fdesc"></span><button class="btn" id="copiar">Copiar</button></div>
+    <pre id="fcont">Cargando…</pre>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">Identidad Global Citizen: ZMA BLK Design, Mendoza. Archivos tomados del caso publicado en el portfolio.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MID="M116.914 79.1455V47.0698C85.0753 47.0698 58.2192 68.3743 49.7735 97.5089C47.971 103.677 47.0215 110.225 47.0215 116.963C47.0215 136.274 54.8523 153.736 67.5213 166.358C80.1406 179.027 97.6035 186.856 116.914 186.856C155.539 186.856 186.809 155.539 186.809 116.963H154.733C154.733 137.841 137.794 154.78 116.914 154.78C106.478 154.78 97.0348 150.557 90.2011 143.677C83.3694 136.844 79.1442 127.401 79.1442 116.963C79.1442 109.845 81.0928 103.203 84.5067 97.5089C91.1037 86.5003 103.154 79.1455 116.914 79.1455Z", OUT="M232.265 97.5086C228.186 73.025 216.463 51.1029 199.621 34.2583L176.891 56.9871L166.359 67.5203L136.37 97.5086H199.43C200.949 103.725 201.708 110.273 201.708 116.963C201.708 163.795 163.748 201.755 116.914 201.755C93.5215 201.755 72.3599 192.265 56.9885 176.939V176.891C41.6615 161.517 32.1723 140.355 32.1723 116.963C32.1723 110.273 32.9314 103.725 34.4496 97.5086C43.2266 60.0234 76.8205 32.1702 116.914 32.1702V-0.00012207C58.9788 -0.00012207 10.8672 42.1824 1.61471 97.5086C0.568631 103.819 0 110.32 0 116.963C0 149.275 13.0968 178.505 34.2591 199.619C55.3738 220.782 84.6037 233.878 116.914 233.878C181.496 233.878 233.88 181.542 233.88 116.963C233.88 110.32 233.309 103.819 232.265 97.5086Z";
+let T=null;
+
+/* modo */
+const modoNames={dark:'Modo oscuro (blueprint)',light:'Modo claro'};
+const setModo=m=>{
+  document.documentElement.setAttribute('data-gc-theme',m);
+  $('modoLbl').textContent=modoNames[m];
+  $('modoBtn').setAttribute('aria-label',m==='dark'?'Cambiar a modo claro':'Cambiar a modo oscuro (blueprint)');
+  if(T){aplicar();paleta()}
+};
+$('modoBtn').onclick=()=>setModo(document.documentElement.getAttribute('data-gc-theme')==='dark'?'light':'dark');
+
+/* tokens */
+const get=(o,p)=>p.split('.').reduce((a,k)=>a&&a[k],o);
+const resolve=v=>{if(typeof v==='string'&&/^\{.+\}$/.test(v)){const t=get(T,v.slice(1,-1));return t?resolve(t.$value):v}return v};
+const css=v=>{v=resolve(v);if(v&&v.hex){const a=v.alpha;if(a!=null&&a<1){const c=v.components.map(x=>Math.round(x*255));return `rgb(${c.join(' ')} / ${a})`}return v.hex}return v};
+const ms=v=>{v=resolve(v);return v&&v.value!=null?v.value:0};
+const lum=h=>{const c=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+const cr=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const f1=n=>n.toFixed(1).replace('.',',');
+const keyOf=()=>document.documentElement.getAttribute('data-gc-theme')==='dark'?'blueprint':'claro';
+const map={fondo:'--bg',texto:'--fg','texto-suave':'--muted',linea:'--line',tinta:'--gc-ink',modulo:'--gc-mod',tarjeta:'--gc-card',reticula:'--gc-grid'};
+function aplicar(){
+  const m=T.color.modo[keyOf()], r=document.documentElement.style;
+  for(const [k,v] of Object.entries(map)) if(m[k]) r.setProperty(v,css(m[k].$value));
+  r.setProperty('--gc-ease','cubic-bezier('+T.motion.curva['gc-ease'].$value.join(',')+')');
+  r.setProperty('--gc-green',T.color.isotipo.$value.hex);
+}
+function paleta(){
+  const fondo=T.color.modo[keyOf()].fondo.$value.hex;
+  const sw=g=>Object.entries(g).filter(([k])=>!k.startsWith('$')).map(([k,t])=>{
+    const h=t.$value.hex.toUpperCase(), n=k.split('-').map(w=>w[0].toUpperCase()+w.slice(1)).join(' ');
+    const ink=cr(h,'#1C1C1C')>=cr(h,'#FFFFFF')?'#0e1f1a':'#fff', c=cr(h,fondo);
+    return `<li><div class="c" style="background:${h};color:${ink}"><b>${esc(n)}</b><span>${h}</span></div><div class="i"><span>Como texto en este modo</span><span class="${c>=4.5?'ok':'no'}">${f1(c)}</span></div></li>`}).join('');
+  $('swI').innerHTML=sw(T.color.institucional); $('swX').innerHTML=sw(T.color.extendida);
+  $('modos').innerHTML=['blueprint','claro'].map(k=>{const m=T.color.modo[k];
+    return `<div class="modo" style="background:${m.fondo.$value.hex};color:${m.texto.$value.hex}"><b>${k==='blueprint'?'Blueprint (predeterminado)':'Claro'}</b><ul>${Object.entries(m).filter(([n])=>!n.startsWith('$')).map(([n,t])=>`<li><i style="background:${css(t.$value)}"></i>${esc(n)} · ${t.$value.hex.toUpperCase()}${t.$value.alpha!=null&&t.$value.alpha<1?' al '+Math.round(t.$value.alpha*100)+' %':''}</li>`).join('')}</ul></div>`}).join('');
+}
+function motion(){
+  const d=T.motion.duracion, max=1600;
+  $('durs').innerHTML=Object.entries(d).filter(([k])=>!k.startsWith('$')).map(([k,t])=>{const v=ms(t.$value);
+    return `<div title="${esc(t.$description||'')}"><span>${esc(k)}</span><span><i style="width:${Math.min(100,v/max*100)}%"></i></span><span>${v.toLocaleString('es-AR')} ms</span></div>`}).join('');
+  $('curvas').innerHTML=Object.entries(T.motion.curva).filter(([k])=>!k.startsWith('$')).map(([k,t])=>{
+    const [a,b,x,y]=t.$value, P=v=>(10+v*180).toFixed(1), Q=v=>(110-v*100).toFixed(1);
+    return `<div class="gcard"><svg viewBox="0 0 200 120" role="img" aria-label="Curva ${esc(k)}"><path d="M10 110 C ${P(a)} ${Q(b)}, ${P(x)} ${Q(y)}, 190 10" fill="none" stroke="var(--gc-ink)" stroke-width="3"/><line x1="10" y1="110" x2="${P(a)}" y2="${Q(b)}" stroke="var(--gc-ink)" stroke-opacity=".4" stroke-dasharray="3 3"/><line x1="190" y1="10" x2="${P(x)}" y2="${Q(y)}" stroke="var(--gc-ink)" stroke-opacity=".4" stroke-dasharray="3 3"/></svg><p class="small" style="margin:8px 0 0;color:var(--fg)"><b>${esc(k)}</b> · cubic-bezier(${t.$value.join(', ')})<br><span class="muted">${esc(t.$description||'')}</span></p></div>`}).join('');
+  watch($('durs'));
+}
+
+/* módulos: misma lógica que GcConcept */
+(function(){
+  const R=60, k=(2*R/234).toFixed(4);
+  const PD={ML:[MID,'L'],MR:[MID,'R'],OL:[OUT,'L'],OR:[OUT,'R']};
+  const rowA=[['ML','MR','OL','OR'],['ML','OL','OR'],['ML','MR','OL'],['MR','OR'],['OL','MR'],['ML','MR','OR'],['ML','MR'],['MR']];
+  const rowB=[['ML','MR'],['ML','OL','MR'],['OL','OR'],['ML'],['OL','ML'],['OR','MR'],['ML','MR','OL'],['MR','OL']];
+  let seed=11; const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
+  const mk=rows=>rows.map((ps,i)=>({ps,rot:[0,90,180,270][Math.floor(rnd()*4)],i}));
+  const A=mk(rowA), B=mk(rowB);
+  const defs=`<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="gcc-L"><rect x="-60" y="-60" width="176.914" height="360"/></clipPath><clipPath id="gcc-R"><rect x="116.914" y="-60" width="180" height="360"/></clipPath></defs></svg>`;
+  $('gcc').innerHTML=defs+[A,B].map((row,ri)=>`<ul class="gcc__row" style="--r:${ri}"><li class="gcc__cell gcc__cell--logo" style="--i:0"><svg viewBox="-70 -70 140 140" aria-hidden="true"><g class="gcc__in"><g transform="scale(${k}) translate(-117 -117)"><path d="${MID}"/><path d="${OUT}"/></g></g></svg></li>`+
+    row.map(c=>`<li class="gcc__cell" style="--i:${c.i+1};--rot:${c.rot}deg"><svg viewBox="-70 -70 140 140" aria-hidden="true"><g class="gcc__in"><g class="gcc__turn"><g transform="scale(${k}) translate(-117 -117)">${c.ps.map(p=>`<path d="${PD[p][0]}" clip-path="url(#gcc-${PD[p][1]})"/>`).join('')}</g></g></g></svg></li>`).join('')+`</ul>`).join('');
+})();
+
+/* entrar en pantalla y repetir */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-in');io.unobserve(e.target)}}),{threshold:.25});
+const watch=el=>el&&io.observe(el);
+const replay=el=>{if(!el)return;el.classList.remove('is-in');void el.getBoundingClientRect();requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('is-in')))};
+['gcc','mIso','mTint','mTrz'].forEach(id=>watch($(id)));
+watch(document.querySelector('.gcl'));
+$('replayLogo').onclick=()=>replay(document.querySelector('.gcl'));
+$('replayMods').onclick=()=>replay($('gcc'));
+document.querySelectorAll('[data-play]').forEach(b=>b.onclick=()=>replay($(b.dataset.play)));
+
+/* voz */
+const rasgos=[['Cercana','Habla de vos e invita: «Tomemos un café».'],['Directa','Llamados cortos que piden una acción: «Respaldá tu inversión».'],['Concreta','Cuenta qué hace la empresa, en plural: «Gestionamos todos los aspectos de nuestros desarrollos».'],['Con relato','En el podcast se permite contar historias.']];
+const reales=[
+  ['Lema','Ideas Globales / Desarrollos locales','gcitizen.com.ar'],
+  ['Institucional','Identificamos negocios inmobiliarios de alto impacto y los desarrollamos','gcitizen.com.ar'],
+  ['Institucional','Gestionamos todos los aspectos de nuestros desarrollos, desde la concepción hasta la entrega final.','gcitizen.com.ar'],
+  ['Inversión','Respaldá tu inversión. Valorizá tu capital.','gcitizen.com.ar'],
+  ['Llamado a la acción','Descubrí tu próxima inversión. Tomemos un café.','gcitizen.com.ar'],
+  ['Relato','Las historias reales. Las que construyen futuro con los pies en la tierra… y a veces también con vértigo.','gcitizen.com.ar (podcast Detrás del ladrillo)'],
+  ['Beneficio','Vos te ocupás de trabajar, nosotros del resto.','forestamaipu.com'],
+  ['Pregunta al usuario','¿Qué buscás?','forestamaipu.com'],
+  ['Visita','Coordiná tu visita por WhatsApp y te mostramos el espacio que buscás.','forestamaipu.com']
+];
+const pares=[
+  ['Confirmación','Listo, tu visita quedó confirmada: jueves 8, 10:30 h, en Foresta. Te esperamos.'],
+  ['Recordatorio','Mañana a las 10:30 h te esperamos en Foresta. ¿Necesitás otro horario? Cambialo acá.'],
+  ['Error','Ese horario ya no está. Elegí otro o escribinos por WhatsApp.'],
+  ['Inversión','Invertí en un puesto de cowork en Foresta, un edificio que ya funciona. Te contamos cómo.'],
+  ['Bienvenida','Bienvenido a Global Citizen. Desde acá ves tus visitas y tus unidades.']
+];
+$('rasgos').innerHTML=rasgos.map(([a,b])=>`<div><b>${a}</b><span class="muted">${esc(b)}</span></div>`).join('');
+$('reales').innerHTML=reales.map(([r,t,f])=>`<tr><td>${r}</td><td>«${esc(t)}»</td><td class="muted">${esc(f)}</td></tr>`).join('');
+$('pares').innerHTML=pares.map(([m,o])=>`<tr><td>${m}</td><td>${esc(o)}</td></tr>`).join('');
+
+
+/* archivos */
+const files=[
+ ['marca.tokens.json','Los valores de la marca (colores, modos, tipografía, forma y movimiento) en el estándar W3C. Cada uno dice de qué archivo del portfolio sale.'],
+ ['DESIGN.md','Los mismos valores en YAML, más las reglas y su porqué. Es lo que lee un agente de IA.'],
+ ['voz.md','La voz con textos reales de la marca, reglas y mensajes del sistema.'],
+ ['tema/blueprint.json','Tema para animaciones Lottie: pone los colores y el lema del modo blueprint.'],
+ ['tema/claro.json','Lo mismo, para el modo claro.'],
+ ['../../works/global-citizen/mark.svg','Isotipo final del portfolio.'],
+ ['../../works/global-citizen/logo.svg','Logotipo final del portfolio.']
+];
+const cache={};
+async function show(i){
+  $('ftabs').innerHTML=files.map(([f],j)=>`<button class="btn" aria-pressed="${j===i}" data-f="${j}">${f.split('/').slice(-1)[0]==='claro.json'||f.split('/').slice(-1)[0]==='blueprint.json'?f:f.split('/').slice(-1)[0]}</button>`).join('');
+  $('fdesc').textContent=files[i][1];
+  try{if(!cache[i]){const r=await fetch(files[i][0]);if(!r.ok)throw 0;cache[i]=await r.text()}$('fcont').textContent=cache[i]}catch(e){$('fcont').textContent='No se pudo cargar este archivo.'}
+}
+$('ftabs').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b)show(+b.dataset.f)});
+$('copiar').onclick=()=>{navigator.clipboard.writeText($('fcont').textContent).then(()=>{$('copiar').textContent='Copiado';setTimeout(()=>$('copiar').textContent='Copiar',1400)}).catch(()=>{$('copiar').textContent='No se pudo copiar'})};
+show(0);
+
+fetch('marca.tokens.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{
+  T=j;$('tokState').textContent='Colores y movimiento leídos de marca.tokens.json';aplicar();paleta();motion();
+}).catch(()=>{$('tokState').textContent='No se pudieron leer los tokens: valores del CSS del portfolio'});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,756 @@
+{
+  "$description": "Global Citizen: tokens de marca en formato W3C Design Tokens 2025.10, tomados del portfolio de ZMA BLK Design. $extensions.zima.origen dice de qué archivo sale cada valor.",
+  "color": {
+    "institucional": {
+      "ocean-green": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3647,
+            0.7216,
+            0.5412
+          ],
+          "hex": "#5db88a"
+        },
+        "$description": "Verde de marca según la paleta del manual.",
+        "$extensions": {
+          "zima.origen": "manual (BrandManual.astro)"
+        }
+      },
+      "minty-fresh": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4549,
+            0.7529,
+            0.5882
+          ],
+          "hex": "#74c096"
+        },
+        "$description": "Paleta institucional.",
+        "$extensions": {
+          "zima.origen": "manual (BrandManual.astro)"
+        }
+      },
+      "teal-breeze": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5725,
+            0.8039,
+            0.7137
+          ],
+          "hex": "#92cdb6"
+        },
+        "$description": "Paleta institucional.",
+        "$extensions": {
+          "zima.origen": "manual (BrandManual.astro)"
+        }
+      },
+      "whispering-white": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8745,
+            0.9373,
+            0.898
+          ],
+          "hex": "#dfefe5"
+        },
+        "$description": "Paleta institucional.",
+        "$extensions": {
+          "zima.origen": "manual (BrandManual.astro)"
+        }
+      },
+      "pure-snow": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9804,
+            0.9804,
+            0.9804
+          ],
+          "hex": "#fafafa"
+        },
+        "$description": "Paleta institucional. Fondo del modo claro.",
+        "$extensions": {
+          "zima.origen": "manual (BrandManual.astro)"
+        }
+      }
+    },
+    "extendida": {
+      "tranquil-teal": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1137,
+            0.2941,
+            0.2353
+          ],
+          "hex": "#1d4b3c"
+        },
+        "$description": "Paleta extendida.",
+        "$extensions": {
+          "zima.origen": "manual (BrandManual.astro)"
+        }
+      },
+      "verdant-glow": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3686,
+            0.6588,
+            0.3529
+          ],
+          "hex": "#5ea85a"
+        },
+        "$description": "Paleta extendida.",
+        "$extensions": {
+          "zima.origen": "manual (BrandManual.astro)"
+        }
+      },
+      "deep-onyx": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1098,
+            0.1098,
+            0.1098
+          ],
+          "hex": "#1c1c1c"
+        },
+        "$description": "Paleta extendida. Texto del modo claro.",
+        "$extensions": {
+          "zima.origen": "manual (BrandManual.astro)"
+        }
+      },
+      "serene-sand": {
+        "$type": "color",
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8863,
+            0.8314,
+            0.749
+          ],
+          "hex": "#e2d4bf"
+        },
+        "$description": "Paleta extendida.",
+        "$extensions": {
+          "zima.origen": "manual (BrandManual.astro)"
+        }
+      }
+    },
+    "isotipo": {
+      "$type": "color",
+      "$value": {
+        "colorSpace": "srgb",
+        "components": [
+          0.3647,
+          0.7255,
+          0.5412
+        ],
+        "hex": "#5db98a"
+      },
+      "$description": "Relleno del isotipo en logo.svg y mark.svg, y verde que usa el sitio. Difiere en un punto del Ocean Green del manual (#5DB88A).",
+      "$extensions": {
+        "zima.origen": "archivos finales (logo.svg, mark.svg)"
+      }
+    },
+    "modo": {
+      "blueprint": {
+        "$description": "Modo oscuro, el predeterminado del caso.",
+        "fondo": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0118,
+              0.0275,
+              0.0196
+            ],
+            "hex": "#030705"
+          },
+          "$description": "Fondo.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        },
+        "texto": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9255,
+              0.9216,
+              0.902
+            ],
+            "hex": "#ecebe6"
+          },
+          "$description": "Texto principal.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        },
+        "texto-suave": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6549,
+              0.6941,
+              0.6706
+            ],
+            "hex": "#a7b1ab"
+          },
+          "$description": "Texto secundario.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        },
+        "linea": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9255,
+              0.9216,
+              0.902
+            ],
+            "alpha": 0.14,
+            "hex": "#ecebe6"
+          },
+          "$description": "Líneas y bordes.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        },
+        "tinta": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3647,
+              0.7255,
+              0.5412
+            ],
+            "hex": "#5db98a"
+          },
+          "$description": "Verde de trazos, guías e isotipo.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        },
+        "modulo": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8745,
+              0.9373,
+              0.898
+            ],
+            "hex": "#dfefe5"
+          },
+          "$description": "Relleno de los módulos de fondo (con opacidad 0,5 a 0,7).",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        },
+        "tarjeta": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0078,
+              0.0196,
+              0.0157
+            ],
+            "hex": "#020504"
+          },
+          "$description": "Fondo de tarjetas de retícula.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        },
+        "reticula": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3647,
+              0.7255,
+              0.5412
+            ],
+            "alpha": 0.07,
+            "hex": "#5db98a"
+          },
+          "$description": "Líneas de la retícula.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        }
+      },
+      "claro": {
+        "fondo": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9804,
+              0.9804,
+              0.9804
+            ],
+            "hex": "#fafafa"
+          },
+          "$description": "Fondo.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        },
+        "texto": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1098,
+              0.1098,
+              0.1098
+            ],
+            "hex": "#1c1c1c"
+          },
+          "$description": "Texto principal.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        },
+        "texto-suave": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3098,
+              0.349,
+              0.3255
+            ],
+            "hex": "#4f5953"
+          },
+          "$description": "Texto secundario.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        },
+        "linea": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1098,
+              0.1098,
+              0.1098
+            ],
+            "alpha": 0.14,
+            "hex": "#1c1c1c"
+          },
+          "$description": "Líneas y bordes.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        },
+        "tinta": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1725,
+              0.5412,
+              0.3569
+            ],
+            "hex": "#2c8a5b"
+          },
+          "$description": "Verde de trazos y guías en claro.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        },
+        "modulo": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7373,
+              0.8627,
+              0.7961
+            ],
+            "hex": "#bcdccb"
+          },
+          "$description": "Relleno de los módulos de fondo.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        },
+        "tarjeta": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.9451,
+              0.9686,
+              0.9529
+            ],
+            "hex": "#f1f7f3"
+          },
+          "$description": "Fondo de tarjetas.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        },
+        "reticula": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3647,
+              0.7255,
+              0.5412
+            ],
+            "alpha": 0.13,
+            "hex": "#5db98a"
+          },
+          "$description": "Líneas de la retícula.",
+          "$extensions": {
+            "zima.origen": "CSS del portfolio (global.css)"
+          }
+        }
+      }
+    }
+  },
+  "tipografia": {
+    "uso": {
+      "$type": "fontFamily",
+      "$value": [
+        "Nunito Sans",
+        "sans-serif"
+      ],
+      "$description": "Fuente de uso: Bold, Regular y Light.",
+      "$extensions": {
+        "zima.origen": "manual (BrandManual.astro)"
+      }
+    },
+    "logotipo": {
+      "$type": "fontFamily",
+      "$value": [
+        "Candle"
+      ],
+      "$description": "Base del logotipo. El logotipo se usa siempre desde logo.svg.",
+      "$extensions": {
+        "zima.origen": "manual (BrandManual.astro)"
+      }
+    },
+    "lema": {
+      "$type": "fontFamily",
+      "$value": [
+        "Jost",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ],
+      "$description": "Fuente con la que el portfolio compone el lema IDEAS GLOBALES · DESARROLLOS LOCALES (300 y 700).",
+      "$extensions": {
+        "zima.origen": "GcLogos.astro"
+      }
+    },
+    "peso": {
+      "light": {
+        "$type": "fontWeight",
+        "$value": 300,
+        "$extensions": {
+          "zima.origen": "manual (BrandManual.astro)"
+        }
+      },
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$extensions": {
+          "zima.origen": "manual (BrandManual.astro)"
+        }
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$extensions": {
+          "zima.origen": "manual (BrandManual.astro)"
+        }
+      }
+    }
+  },
+  "forma": {
+    "isotipo-caja": {
+      "$type": "number",
+      "$value": 234,
+      "$description": "Caja del isotipo en mark.svg (234 × 234).",
+      "$extensions": {
+        "zima.origen": "archivos finales (logo.svg, mark.svg)"
+      }
+    },
+    "radios-modulo": {
+      "$type": "number",
+      "$value": [
+        177.7,
+        128.85,
+        106.2,
+        57.4
+      ],
+      "$description": "Radios exterior y medio de los medios anillos (caja de 356).",
+      "$extensions": {
+        "zima.origen": "gcmods.ts"
+      }
+    },
+    "giro-modulos": {
+      "$type": "number",
+      "$value": [
+        0,
+        90,
+        180,
+        270
+      ],
+      "$description": "Giros que usan los módulos en el concepto.",
+      "$extensions": {
+        "zima.origen": "GcConcept.astro"
+      }
+    },
+    "angulo-construccion": {
+      "$type": "number",
+      "$value": 45,
+      "$description": "Ángulo de la grilla constructiva.",
+      "$extensions": {
+        "zima.origen": "manual (BrandManual.astro)"
+      }
+    },
+    "radio-tarjeta": {
+      "$type": "dimension",
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "Tarjetas de retícula.",
+      "$extensions": {
+        "zima.origen": "GcGrid.astro"
+      }
+    },
+    "paso-reticula": {
+      "$type": "dimension",
+      "$value": {
+        "value": 22,
+        "unit": "px"
+      },
+      "$description": "Paso de la retícula en las tarjetas.",
+      "$extensions": {
+        "zima.origen": "GcGrid.astro"
+      }
+    }
+  },
+  "motion": {
+    "curva": {
+      "gc-ease": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.3,
+          0.7,
+          0.2,
+          1
+        ],
+        "$description": "Curva de toda la marca: ensamble de módulos, isotipo y aplicaciones.",
+        "$extensions": {
+          "zima.origen": "CSS del portfolio (global.css)"
+        }
+      },
+      "giro-modo": {
+        "$type": "cubicBezier",
+        "$value": [
+          0.22,
+          1,
+          0.36,
+          1
+        ],
+        "$description": "Giro del botón de modo.",
+        "$extensions": {
+          "zima.origen": "GcModeWidget.astro"
+        }
+      }
+    },
+    "duracion": {
+      "ensamble": {
+        "$type": "duration",
+        "$value": {
+          "value": 1500,
+          "unit": "ms"
+        },
+        "$description": "Llegada de un módulo girando (rango del caso: 1.300 a 1.800 ms).",
+        "$extensions": {
+          "zima.origen": "GcLogos / GcHero / GcResources"
+        }
+      },
+      "trazo": {
+        "$type": "duration",
+        "$value": {
+          "value": 1100,
+          "unit": "ms"
+        },
+        "$description": "Dibujo de líneas guía.",
+        "$extensions": {
+          "zima.origen": "GcLogos.astro"
+        }
+      },
+      "fundido-letras": {
+        "$type": "duration",
+        "$value": {
+          "value": 1100,
+          "unit": "ms"
+        },
+        "$description": "Entrada de las letras del logotipo.",
+        "$extensions": {
+          "zima.origen": "GcLogos.astro"
+        }
+      },
+      "giro-modo": {
+        "$type": "duration",
+        "$value": {
+          "value": 900,
+          "unit": "ms"
+        },
+        "$description": "Giro de 180° del botón de modo.",
+        "$extensions": {
+          "zima.origen": "GcModeWidget.astro"
+        }
+      },
+      "cambio-modo": {
+        "$type": "duration",
+        "$value": {
+          "value": 600,
+          "unit": "ms"
+        },
+        "$description": "Transición de fondo y texto al cambiar de modo.",
+        "$extensions": {
+          "zima.origen": "CSS del portfolio (global.css)"
+        }
+      },
+      "tinte": {
+        "$type": "duration",
+        "$value": {
+          "value": 900,
+          "unit": "ms"
+        },
+        "$description": "Módulo que pasa a verde de marca al final de una secuencia.",
+        "$extensions": {
+          "zima.origen": "GcHero.astro"
+        }
+      },
+      "escalon-isotipo": {
+        "$type": "duration",
+        "$value": {
+          "value": 400,
+          "unit": "ms"
+        },
+        "$description": "Retraso entre las cuatro piezas del isotipo.",
+        "$extensions": {
+          "zima.origen": "GcLogos.astro"
+        }
+      },
+      "escalon-modulos": {
+        "$type": "duration",
+        "$value": {
+          "value": 90,
+          "unit": "ms"
+        },
+        "$description": "Retraso entre módulos de una fila.",
+        "$extensions": {
+          "zima.origen": "GcConcept.astro"
+        }
+      },
+      "escalon-letras": {
+        "$type": "duration",
+        "$value": {
+          "value": 60,
+          "unit": "ms"
+        },
+        "$description": "Retraso entre letras.",
+        "$extensions": {
+          "zima.origen": "GcLogos.astro"
+        }
+      }
+    },
+    "patron": {
+      "ensamble-radial": {
+        "$type": "transition",
+        "$value": {
+          "duration": "{motion.duracion.ensamble}",
+          "delay": {
+            "value": 0,
+            "unit": "ms"
+          },
+          "timingFunction": "{motion.curva.gc-ease}"
+        },
+        "$description": "Keyframe gc-radial: de opacidad 0, giro de un 16 % del ángulo de origen y escala 0,9, a su lugar.",
+        "$extensions": {
+          "zima.origen": "CSS del portfolio (global.css)"
+        }
+      },
+      "acople-isotipo": {
+        "$type": "transition",
+        "$value": {
+          "duration": "{motion.duracion.ensamble}",
+          "delay": "{motion.duracion.escalon-isotipo}",
+          "timingFunction": "{motion.curva.gc-ease}"
+        },
+        "$description": "Las cuatro piezas del isotipo llegan desde −200°, 200°, −270° y 270° y encajan.",
+        "$extensions": {
+          "zima.origen": "GcLogos.astro"
+        }
+      },
+      "trazo-guias": {
+        "$type": "transition",
+        "$value": {
+          "duration": "{motion.duracion.trazo}",
+          "delay": {
+            "value": 0,
+            "unit": "ms"
+          },
+          "timingFunction": [
+            0,
+            0,
+            0.58,
+            1
+          ]
+        },
+        "$description": "Las guías se dibujan (ease-out).",
+        "$extensions": {
+          "zima.origen": "GcLogos.astro"
+        }
+      },
+      "giro-modo": {
+        "$type": "transition",
+        "$value": {
+          "duration": "{motion.duracion.giro-modo}",
+          "delay": {
+            "value": 0,
+            "unit": "ms"
+          },
+          "timingFunction": "{motion.curva.giro-modo}"
+        },
+        "$description": "El medio anillo del botón gira 180° al cambiar de modo.",
+        "$extensions": {
+          "zima.origen": "GcModeWidget.astro"
+        }
+      }
+    }
+  }
+}

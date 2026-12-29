@@ -1,0 +1,51 @@
+{
+  "rules": [
+    {
+      "id": "fondo",
+      "type": "Color",
+      "value": [
+        0.9804,
+        0.9804,
+        0.9804,
+        1
+      ]
+    },
+    {
+      "id": "primario",
+      "type": "Color",
+      "value": [
+        0.3647,
+        0.7255,
+        0.5412,
+        1
+      ]
+    },
+    {
+      "id": "secundario",
+      "type": "Color",
+      "value": [
+        0.1098,
+        0.1098,
+        0.1098,
+        1
+      ]
+    },
+    {
+      "id": "modulo",
+      "type": "Color",
+      "value": [
+        0.7373,
+        0.8627,
+        0.7961,
+        1
+      ]
+    },
+    {
+      "id": "lema",
+      "type": "Text",
+      "value": {
+        "text": "IDEAS GLOBALES · DESARROLLOS LOCALES"
+      }
+    }
+  ]
+}
