@@ -1141,9 +1141,15 @@
   // ---------- WhatsApp: indica el plan consultado y de dónde vino quien escribe ----------
   const params = new URLSearchParams(location.search);
   const origen = params.get("utm_source") || params.get("ref") || "";
+  // El nombre del salón va al final, donde queda el cursor; el plan y el origen, antes.
+  const MENSAJES = {
+    "Versión para otro servicio": "Hola, consulto por una versión del sistema de turnos para otro tipo de servicio. Mi negocio es: ",
+    "Licencia de por vida": "Hola, consulto por la licencia de por vida del sistema de turnos. Mi salón se llama: ",
+  };
   document.querySelectorAll("[data-wa]").forEach((a) => {
-    const plan = a.dataset.plan ? "\n(Consulto por: " + a.dataset.plan + ")" : "";
-    const texto = MENSAJE + plan + (origen ? "\n(vengo de: " + origen + ")" : "");
+    const p = a.dataset.plan;
+    const base = MENSAJES[p] || (p ? "Hola, consulto por el sistema de turnos, plan " + p + ". Mi salón se llama: " : MENSAJE);
+    const texto = (origen ? "(Vengo de: " + origen + ")\n" : "") + base;
     a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(texto);
     a.target = "_blank"; a.rel = "noopener";
   });
