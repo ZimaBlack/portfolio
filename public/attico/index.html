@@ -5,6 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Attico · Cuadernos Artesanales</title>
 <meta name="robots" content="noindex">
+<script>
+/* En celular no se carga el 3D (pesa y se pone lento): se muestran las fotos. La decisión se toma una vez al abrir la página. */
+window.ATTICO_FOTOS=matchMedia('(max-width:680px)').matches||(matchMedia('(hover:none) and (pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600);
+if(window.ATTICO_FOTOS)document.documentElement.classList.add('fotos');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -109,6 +114,21 @@ body.fly .top,body.fly .hh-txt,body.fly #v-inicio,body.fly .ship,body.fly footer
 .hh-stage canvas{cursor:pointer!important}
 @media(max-width:760px){.hhero{grid-template-columns:minmax(0,1fr)}.hh-txt{padding:28px max(5vw,16px) 0}.hh-stage{height:clamp(340px,56vh,520px)}}
 #configurar{display:none}
+/* modo fotos (celular o navegador sin 3D): el visor muestra la foto real y el inicio, dos fotos */
+.fotos .hero>.scol{grid-column:1}
+.fotos .hero .strip{margin-right:0}
+.fotos #stage{background:#fff}
+.fotos #stage .tools,.fotos #stage .pghint,.fotos #stage .fxw,.fotos #stage .loading{display:none!important}
+.mph{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+.mph[hidden],.mph-no[hidden]{display:none}
+.mph-no{position:absolute;inset:0;margin:0;display:grid;place-items:center;padding:24px;text-align:center;color:#5f5b55;font-size:15px}
+.fotos .hh-stage{height:auto;display:flex;justify-content:center;align-items:center;padding:28px max(5vw,16px) 40px}
+.hh-fan{display:flex;justify-content:center;width:100%;max-width:520px}
+.hh-fan a{flex:1 1 0;max-width:250px;aspect-ratio:4/5;background:#fff;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);transition:transform .4s}
+.hh-fan a:first-child{transform:rotate(-4deg) translateX(10px)}
+.hh-fan a:last-child{transform:rotate(4deg) translateX(-10px) translateY(14px)}
+.hh-fan img{width:100%;height:100%;object-fit:cover;display:block}
+@media(max-width:680px){.fotos .stage{height:auto;aspect-ratio:1/1}.fotos .mph{object-fit:cover}}
 .home-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:0 28px}
 .home-hd h1{font-size:clamp(16px,1.4vw,20px);text-transform:uppercase;letter-spacing:.34em;font-weight:600}
 .home-hd .find{flex:1 1 320px;max-width:520px}
@@ -375,6 +395,8 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
  <div class="scol">
  <div class="stage" id="stage">
   <div class="loading" id="loading">Cargando el cuaderno…</div>
+  <img class="mph" id="mph" alt="" hidden>
+  <p class="mph-no" id="mphNo" hidden></p>
   <div class="fxw" hidden><button id="bFx" class="fxb" type="button" aria-expanded="false" aria-controls="fx">Ajustes de imagen</button>
    <div class="fx" id="fx" hidden><div id="fxPre" class="fxpre" aria-label="Estilos"></div><p class="fxh">Capas</p><div id="fxLay" class="fxg"></div><p class="fxh">Imagen</p><div id="fxList"></div><button id="fxReset" type="button">Restablecer</button></div></div>
   <p class="pghint" id="pgHint" hidden>Hacé click en la hoja de la derecha para pasarla</p>
@@ -438,16 +460,10 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
  </div>
  <div class="mfoot" id="mFoot"></div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/environments/RoomEnvironment.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/BokehShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/FXAAShader.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/BokehPass.js"></script>
+<script>
+/* el visor 3D y sus librerías solo se descargan fuera del celular */
+if(!window.ATTICO_FOTOS)document.write(["build/three.min.js", "examples/js/controls/OrbitControls.js", "examples/js/environments/RoomEnvironment.js", "examples/js/shaders/CopyShader.js", "examples/js/shaders/BokehShader.js", "examples/js/shaders/FXAAShader.js", "examples/js/postprocessing/EffectComposer.js", "examples/js/postprocessing/RenderPass.js", "examples/js/postprocessing/ShaderPass.js", "examples/js/postprocessing/BokehPass.js"].map(u=>'<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/'+u+'"><\/script>').join(''));
+</script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -545,9 +561,11 @@ function photosOf(it){
 const NOFOTO='Pronto vas a ver fotos reales de este modelo.';
 function strip(){
  const it=curItem();if(!it)return;const ph=photosOf(it);
+ if(document.documentElement.classList.contains('fotos')){const m=$('mph'),no=$('mphNo');if(ph.length){m.src=img(ph[0]);m.alt=it.name;m.hidden=false;no.hidden=true}else{m.hidden=true;m.removeAttribute('src');no.textContent=NOFOTO;no.hidden=false}}
  if(!ph.length){$('strip').innerHTML=`<p class="note" style="margin:0;padding:8px 0">${NOFOTO}</p>`;return}
  $('strip').innerHTML=ph.slice(0,6).map((p,i)=>`<button class="t" type="button" data-i="${i}" aria-label="Ver foto ${i+1}"><img src="${esc(img(p))}" alt="" loading="lazy"></button>`).join('')+`<button class="real" id="bReal" type="button">Ver fotos reales</button>`;
 }
+$('mph').addEventListener('click',()=>openPhotos(curItem(),0));
 $('strip').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;openPhotos(curItem(),b.dataset.i?+b.dataset.i:0)});
 /* carrusel */
 let mList=[],mIdx=0,mBack=null;
@@ -729,8 +747,13 @@ $('bFx').addEventListener('click',()=>{const on=$('fx').hidden;$('fx').hidden=!o
 $('cartList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){cart.splice(+b.dataset.rm,1);syncUI()}});
 
 /* ---------- three ---------- */
-const GLOK=(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
-if(!window.THREE||!GLOK){$('loading').textContent='Este navegador no puede mostrar el visor 3D.';}
+const GLOK=!window.ATTICO_FOTOS&&(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
+if(window.ATTICO_FOTOS||!window.THREE||!GLOK){
+ // sin 3D: fotos reales en el visor y en el inicio
+ document.documentElement.classList.add('fotos');
+ const fan=['attico-clasico-a5-negro','attico-clasico-a5-rojo'].map(byId);
+ $('hhStage').innerHTML=`<div class="hh-fan">${fan.map(it=>`<a href="#${esc(it.id)}" aria-label="${esc(it.name)}"><img src="${esc(img(it.id))}" alt="${esc(it.name)}"></a>`).join('')}</div>`;
+}
 else{
 const T=THREE;
 const stage=$('stage');
