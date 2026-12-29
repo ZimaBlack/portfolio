@@ -1630,7 +1630,7 @@ function start(d){
  theme();
  if(d&&typeof d.open==='number'){openGoal=d.open;openT=d.open;flipGoal=d.flip|0;midGoal=d.mid|0}
  syncUI();syncFX();
- if(window.__start3d)window.__start3d();
+ try{if(window.__start3d)window.__start3d()}catch(e){console.warn("3D no disponible",e)}
  route();
 }
 window.claude?.hot?.snapshot?.(()=>({S,cart,open:openGoal,flip:flipGoal,mid:midGoal,light,FX}));
