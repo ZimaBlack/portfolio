@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Contratar · Turnos · ZMA BLK</title>
+<meta name="theme-color" content="#f5f0e8">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+  @font-face { font-family: "Nunito Sans"; src: url(../fonts/nunito-sans.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
+  :root { --fondo: #f5f0e8; --papel: #fffdf9; --tinta: #141414; --suave: #6b665e; --linea: #e0d8ca; --c: #e8502f; --r: 28px; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 400 17px/1.6 "Nunito Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  header { border-bottom: 1px solid var(--linea); }
+  .caja { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+  header .caja { height: 64px; display: flex; align-items: center; }
+  .marca { display: inline-flex; align-items: center; gap: 12px; font-weight: 900; text-decoration: none; color: var(--tinta); }
+  .marca span { color: var(--suave); font-weight: 700; padding-left: 12px; border-left: 1px solid var(--linea); line-height: 1.2; }
+  .logo { display: block; height: 30px; width: auto; aspect-ratio: 465 / 338; overflow: visible; }
+  .logo .l { fill: currentColor; }
+  .logo .bar { fill: currentColor; opacity: .22; }
+  main { padding: 48px 0 72px; }
+  .ok { width: 56px; height: 56px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-size: 1.6rem; font-weight: 900; }
+  h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.15; letter-spacing: -.02em; margin: 22px 0 10px; }
+  .intro { color: var(--suave); margin: 0 0 32px; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+  li { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: 24px; }
+  li b { display: block; font-size: 1.1rem; margin-bottom: 4px; }
+  li p { margin: 0 0 16px; color: #3a3732; }
+  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--tinta); color: #fff; font-weight: 800; text-decoration: none; }
+  .btn.c { background: var(--c); }
+  .volver { display: inline-block; margin-top: 28px; color: var(--suave); font-weight: 700; }
+  form { display: grid; gap: 12px; }
+  label { display: grid; gap: 4px; font-weight: 700; font-size: .9rem; }
+  input, select { font: inherit; font-size: 16px; padding: 11px 14px; border: 1px solid #cfc9bf; border-radius: 12px; background: #fff; color: var(--tinta); width: 100%; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 480px) { .dos { grid-template-columns: 1fr; } }
+  form .btn { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 800; }
+  .aviso { margin: 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--linea); background: #fff; font-weight: 700; }
+  .aviso.error { border-color: #c0392b; color: #a5281b; }
+  li.hecho form > :not(.aviso) { display: none; }
+</style>
+</head>
+<body>
+<header>
+  <div class="caja">
+    <a class="marca" href="../" aria-label="ZMA BLK · Turnos">
+    <svg class="logo logo-cab" viewBox="180 222 465 338" aria-hidden="true" focusable="false">
+      <g transform="matrix(1.195951,0,0,1.195951,-80.778466,40.428012)">
+    <g transform="matrix(3.279186,0,0,3.279186,-436.684048,-361.096768)"><path class="l" style="--i:0" d="M204.068,168.182L217.968,168.182L201.668,195.632L229.718,195.632L229.718,188.382L214.968,188.382L231.518,160.632L204.068,160.632L204.068,168.182Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-432.550983,-361.096768)"><path class="l" style="--i:1" d="M244.918,177.782L254.468,192.382L264.068,177.782L266.168,195.632L275.068,195.632L269.418,158.882L254.468,180.232L239.568,158.882L233.918,195.632L242.818,195.632L244.918,177.782Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-427.665721,-361.096768)"><path class="l" style="--i:2" fill-rule="nonzero" d="M285.968,188.882L304.468,188.882L303.918,182.432L286.568,182.432L285.968,188.882ZM295.118,173.482L300.068,184.832L299.768,186.982L303.968,195.632L313.568,195.632L295.118,158.432L276.718,195.632L286.268,195.632L290.618,186.632L290.218,184.782L295.118,173.482Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-447.341403,-450.976893)"><path class="l" style="--i:3" d="M211.218,250.482L217.768,250.482C220.202,250.482 222.343,250.141 224.193,249.457C226.043,248.774 227.51,247.782 228.593,246.482C229.677,245.182 230.218,243.616 230.218,241.782C230.218,239.782 229.677,238.124 228.593,236.807C227.51,235.491 226.043,234.507 224.193,233.857C222.343,233.207 220.202,232.882 217.768,232.882L204.918,232.882L204.918,267.882L218.618,267.882C221.385,267.882 223.785,267.541 225.818,266.857C227.852,266.174 229.427,265.116 230.543,263.682C231.66,262.249 232.218,260.366 232.218,258.032C232.218,256.266 231.827,254.757 231.043,253.507C230.26,252.257 229.218,251.224 227.918,250.407C226.618,249.591 225.168,248.999 223.568,248.632C221.968,248.266 220.318,248.082 218.618,248.082L211.218,248.082L211.218,252.682L217.668,252.682C218.502,252.682 219.26,252.757 219.943,252.907C220.627,253.057 221.235,253.299 221.768,253.632C222.302,253.966 222.718,254.399 223.018,254.932C223.318,255.466 223.468,256.099 223.468,256.832C223.468,257.966 223.21,258.857 222.693,259.507C222.177,260.157 221.485,260.624 220.618,260.907C219.752,261.191 218.768,261.332 217.668,261.332L213.368,261.332L213.368,239.432L216.868,239.432C218.302,239.432 219.427,239.732 220.243,240.332C221.06,240.932 221.468,241.832 221.468,243.032C221.468,243.832 221.285,244.507 220.918,245.057C220.552,245.607 220.027,246.032 219.343,246.332C218.66,246.632 217.835,246.782 216.868,246.782L211.218,246.782L211.218,250.482Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-446.323564,-450.976893)"><path class="l" style="--i:4" d="M238.118,232.882L238.118,267.882L260.944,267.882L260.944,260.022L246.568,260.022L246.568,232.882L238.118,232.882Z"/></g>
+    <g transform="matrix(3.279186,0,0,3.279186,-387.653711,-450.976893)"><path class="l" style="--i:5" d="M264.518,232.882L264.518,267.882L273.268,267.882L273.268,232.882L264.518,232.882ZM285.168,232.882L270.818,249.532L285.568,267.882L295.818,267.882L280.868,249.282L295.068,232.882L285.168,232.882Z"/></g>
+    <g transform="matrix(0.606555,0,0,1,220.952616,21.037369)"><rect class="bar" x="334.629" y="380.843" width="74.922" height="25.822"/></g>
+  </g>
+    </svg>
+    <span>Turnos</span></a>
+  </div>
+</header>
+<main>
+  <div class="caja">
+    <h1 id="titulo">Contratar su plan</h1>
+    <p class="intro">Primero paga la puesta en marcha y armamos su página. Cuando está lista le enviamos el link para activar la suscripción: el abono empieza a correr recién ahí.</p>
+    <ol>
+      <li id="paso-datos">
+        <b>1. Complete sus datos</b>
+        <p>Le enviamos por correo el plazo para pagar la puesta en marcha y la lista del material para armar su página.</p>
+        <form id="form-alta" novalidate>
+          <label>Su nombre <input name="nombre" required maxlength="80" autocomplete="name"></label>
+          <label>Nombre del salón <input name="salon" required maxlength="120" autocomplete="organization"></label>
+          <label>Su correo <input name="correo" type="email" required maxlength="120" autocomplete="email"></label>
+          <label>WhatsApp (opcional) <input name="telefono" type="tel" maxlength="30" autocomplete="tel" inputmode="tel"></label>
+          <div class="dos">
+            <label>Plan que eligió
+              <select name="plan" required><option value="">Elegir</option><option value="esencial">Esencial</option><option value="estilo">Estilo</option><option value="full">Full</option></select></label>
+            <label>Por cuántos meses
+              <select name="meses" required><option value="">Elegir</option><option value="6">6 meses</option><option value="12">12 meses</option></select></label>
+          </div>
+          <label>Cómo va a pagar la puesta en marcha
+            <select name="medio" required>
+              <option value="">Elegir</option>
+              <option value="tarjeta">Tarjeta, débito o dinero en Mercado Pago (plazo: 3 días)</option>
+              <option value="cuotas">En cuotas con tarjeta (plazo: 3 días)</option>
+              <option value="efectivo">En efectivo, Pago Fácil o Rapipago (plazo: 5 días)</option>
+              <option value="transferencia">Transferencia (plazo: 3 días)</option>
+            </select></label>
+          <p class="aviso" id="aviso-alta" role="status" hidden></p>
+          <button class="btn c" type="submit" id="enviar-alta">Enviar mis datos</button>
+        </form>
+      </li>
+      <li>
+        <b>2. Pague la puesta en marcha</b>
+        <p>Para los primeros 10 clientes es de $250.000, en cualquier plan. Se paga en un pago o en cuotas, dentro del plazo del medio que elija. Con este pago reserva su lugar.</p>
+        <a class="btn c" href="https://mpago.la/2kpsPoD" target="_blank" rel="noopener">Pagar la puesta en marcha</a>
+      </li>
+      <li>
+        <b>3. Envíenos el material</b>
+        <p>Logo, colores, fotos, servicios, horarios y equipo. La lista exacta según su plan le llega por correo, y puede mandarla por ahí o por WhatsApp.</p>
+        <a class="btn" href="https://wa.me/5492614712481?text=Hola%2C%20quiero%20contratar%20el%20sistema%20de%20turnos.%20Plan%20%28Esencial%2C%20Estilo%20o%20Full%29%20y%20meses%20%286%20o%2012%29%3A%20%0AMi%20sal%C3%B3n%20se%20llama%3A%20" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+      </li>
+      <li>
+        <b>4. Active su suscripción</b>
+        <p>Cuando su página está lista se la mostramos y le enviamos el link de la suscripción. El abono empieza a correr recién ahí. En 12 meses se pagan 11 abonos: el mes bonificado es el último.</p>
+      </li>
+    </ol>
+    <a class="volver" href="../">Volver a la página de turnos</a>
+  </div>
+</main>
+<script>
+  (function () {
+    // Datos públicos del proyecto de Supabase (los mismos de /meetings). No son claves secretas.
+    const SUPABASE = "https://ntqghdshcrqjlqrqssus.supabase.co", CLAVE = "sb_publishable_QNk3B_wuW5hLScTAZHAvZg_AZlZOChw";
+    const form = document.getElementById("form-alta"), aviso = document.getElementById("aviso-alta"), boton = document.getElementById("enviar-alta");
+    const decir = (texto, error) => { aviso.textContent = texto; aviso.hidden = !texto; aviso.classList.toggle("error", !!error); };
+    // Si el link de Mercado Pago trae ?plan=estilo&meses=12, quedan elegidos
+    const q = new URLSearchParams(location.search);
+    if (/^(esencial|estilo|full)$/.test(q.get("plan") || "")) { form.plan.value = q.get("plan"); document.getElementById("titulo").textContent = "Contratar el plan " + form.plan.options[form.plan.selectedIndex].text; }
+    if (/^(6|12)$/.test(q.get("meses") || "")) form.meses.value = q.get("meses");
+    const ERRORES = {
+      ya_registrada: "Ya recibimos sus datos hoy. Revise su correo (y el spam).",
+      muchas_solicitudes: "Estamos recibiendo muchas altas. Pruebe en un rato o escríbanos por WhatsApp.",
+      datos_invalidos: "Revise los datos, por favor.",
+    };
+    const fecha = new Intl.DateTimeFormat("es-AR", { timeZone: "America/Argentina/Mendoza", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const d = Object.fromEntries(new FormData(form));
+      for (const k of Object.keys(d)) d[k] = String(d[k]).trim();
+      if (!d.nombre || !d.salon) { decir("Complete su nombre y el del salón.", true); return; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo)) { decir("Revise su correo, por favor.", true); form.correo.focus(); return; }
+      if (!d.plan || !d.meses || !d.medio) { decir("Elija el plan, los meses y cómo va a pagar la puesta en marcha.", true); return; }
+      boton.disabled = true; decir("Enviando…");
+      try {
+        const r = await fetch(SUPABASE + "/rest/v1/rpc/turnos_alta", {
+          method: "POST", headers: { apikey: CLAVE, "Content-Type": "application/json" },
+          body: JSON.stringify({ p_nombre: d.nombre, p_salon: d.salon, p_correo: d.correo, p_plan: d.plan,
+            p_meses: Number(d.meses), p_medio: d.medio, p_telefono: d.telefono || null }),
+        });
+        const j = await r.json().catch(() => null);
+        if (!r.ok) throw new Error((j && j.message) || "error");
+        document.getElementById("paso-datos").classList.add("hecho");
+        decir("¡Gracias! Le enviamos los próximos pasos a " + d.correo + " (si no los ve, revise el spam). El plazo para pagar la puesta en marcha es hasta el " + fecha.format(new Date(j)) + " h.");
+      } catch (err) {
+        decir(ERRORES[err.message] || "No se pudo enviar. Escríbanos por WhatsApp y lo cargamos nosotros.", true);
+      } finally { boton.disabled = false; }
+    });
+  })();
+</script>
+</body>
+</html>

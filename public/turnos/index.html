@@ -201,6 +201,12 @@
   .plan .chip s { font-weight: 700; opacity: .55; margin-right: 4px; }
   .plan .fund { margin-top: 8px; font-size: .8rem; font-weight: 800; color: var(--c); }
   .plan.dest .fund { color: var(--cl); }
+  .como-contratar { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: left; }
+  .como-contratar li { border: 1px solid var(--linea); border-radius: 16px; padding: 16px 18px; background: var(--papel, #fff); }
+  .como-contratar b { display: block; font-size: .95rem; margin-bottom: 4px; }
+  .como-contratar span { font-size: .88rem; color: var(--suave); }
+  .nota-contratar { margin: 12px 0 0; font-size: .88rem; color: var(--suave); }
+  @media (max-width: 760px) { .como-contratar { grid-template-columns: 1fr; } }
   .lanzamiento { display: inline-block; margin-top: 18px; padding: 10px 18px; border-radius: 999px; background: var(--c); color: #fff; font-size: .92rem; font-weight: 800; }
   .plan .total { margin-top: 12px; font-size: .88rem; color: var(--suave); }
   .plan.dest .total b { color: #fff; }
@@ -532,6 +538,12 @@
       <h2>Planes</h2>
       <p class="intro"><span class="dk">Alojamiento, dominio, mantenimiento y soporte, a precio fijo. Valores en pesos argentinos.</span><span class="mv">Precio fijo, todo incluido. En pesos.</span></p>
       <p class="lanzamiento">Lanzamiento: los primeros 10 en contratar por 6 o 12 meses pagan $250.000 de puesta en marcha, en cualquier plan. La puesta en marcha se paga en un pago o en cuotas.</p>
+      <ol class="como-contratar" aria-label="Cómo se contrata">
+        <li><b>1. Elige su plan y paga la puesta en marcha</b><span>En un pago o en cuotas. Con eso reserva su lugar.</span></li>
+        <li><b>2. Armamos su página</b><span>Con su logo, sus colores y sus servicios.</span></li>
+        <li><b>3. Activa su suscripción</b><span>Cuando la página está lista le enviamos el link. El abono empieza a correr recién ahí.</span></li>
+      </ol>
+      <p class="nota-contratar">En 12 meses se pagan 11 abonos: el mes bonificado es el último.</p>
 
       <div class="conmut" id="conmut-meses" role="group" aria-label="Permanencia">
         <button type="button" data-meses="6" aria-pressed="true">6 meses</button>
@@ -662,10 +674,10 @@
         <details data-g="cuentas" name="faq" hidden><summary>¿Quién conecta el correo y Mercado Pago?</summary><p>Se conectan con las cuentas del salón durante la puesta en marcha, y las pruebas se hacen en ese momento. Nosotros no tocamos su correo ni su dinero: los cobros van directo a su cuenta de Mercado Pago.</p></details>
         <details data-g="cuentas" name="faq" hidden><summary>¿Qué pasa con mis datos si dejo el servicio?</summary><p>Son del salón. Al finalizar se entrega la lista de clientes en una planilla de Excel.</p></details>
         <details data-g="costos" name="faq" hidden><summary>¿Qué incluye el abono mensual?</summary><p>El alojamiento, el dominio, las actualizaciones del sistema y la atención por WhatsApp o correo. El plan Full suma la base de clientes, la venta de productos, el control semanal, la base de datos custodiada y el soporte prioritario.</p></details>
-        <details data-g="costos" name="faq" hidden><summary>¿Por qué hay una permanencia mínima?</summary><p>El abono cubre el alojamiento, el dominio y el mantenimiento desde el primer día, y la puesta en marcha lleva trabajo previo. La permanencia mínima, de 6 meses o de 12 meses con un mes bonificado, permite sostener ese servicio. Cumplida, el servicio continúa mes a mes.</p></details>
+        <details data-g="costos" name="faq" hidden><summary>¿Por qué hay una permanencia mínima?</summary><p>El abono cubre el alojamiento, el dominio y el mantenimiento desde el primer día, y la puesta en marcha lleva trabajo previo. La permanencia mínima, de 6 meses o de 12 meses con el último mes bonificado, permite sostener ese servicio. Cumplida, el servicio continúa mes a mes.</p></details>
         <details data-g="costos" name="faq" hidden><summary>¿Se devuelve la puesta en marcha?</summary><p>No. Se paga una sola vez y cubre la configuración inicial del sistema.</p></details>
         <details data-g="costos" name="faq" hidden><summary>¿Qué significa «licencia de por vida»?</summary><p>Que el sistema es suyo: se paga una sola vez y no vence ni tiene abono mensual. Se entrega como la demo, con el dominio y el alojamiento configurados e incluidos por un año, las gestiones completas a su nombre y un manual de uso. Después del primer año, el alojamiento y el dominio quedan a su cargo.</p></details>
-        <details data-g="costos" name="faq" hidden><summary>¿Cómo se contrata?</summary><p>En tres pasos: una consulta de 15 minutos, sin compromiso, para ver cómo toma hoy los turnos; la configuración, que hacemos nosotros y usted revisa antes de abrir la agenda; y la puesta en marcha, donde conectamos el correo y los cobros y le enseñamos a usar el panel.</p></details>
+        <details data-g="costos" name="faq" hidden><summary>¿Cómo se contrata?</summary><p>En tres pasos: elige su plan y paga la puesta en marcha; armamos su página con su material y usted la revisa; y cuando está lista le enviamos el link para activar la suscripción. El abono empieza a correr recién cuando su página está lista.</p></details>
       </div>
     </div>
   </section>
@@ -1192,17 +1204,14 @@
   };
   const esLinkDeMP = (u) => /^https:\/\/(www\.mercadopago\.com\.ar|mpago\.la|link\.mercadopago\.com\.ar)\//.test(u || "");
   let mesesElegidos = 6;
+  // Contratar no suscribe: lleva a pagar la puesta en marcha. El link de la suscripción (PAGOS) se manda
+  // por correo cuando la página del salón está lista, así el abono empieza a correr recién ahí.
   function enlacesDePago() {
     document.querySelectorAll("[data-pago]").forEach((a) => {
-      if (!a.dataset.whatsapp) a.dataset.whatsapp = a.href;
-      const url = (PAGOS[a.dataset.pago] || {})[mesesElegidos];
-      a.href = esLinkDeMP(url) ? url : a.dataset.whatsapp;
+      a.href = "contratar/?plan=" + a.dataset.pago + "&meses=" + mesesElegidos;
+      a.removeAttribute("target"); a.removeAttribute("rel");
     });
-    document.querySelectorAll("[data-puesta]").forEach((a) => {
-      const url = (PAGOS[a.dataset.puesta] || {}).puesta;
-      a.hidden = !esLinkDeMP(url);
-      if (!a.hidden) a.href = url;
-    });
+    document.querySelectorAll("[data-puesta]").forEach((a) => { a.hidden = true; });
   }
   botonesMeses.forEach((b) => b.addEventListener("click", () => { mesesElegidos = Number(b.dataset.meses); enlacesDePago(); }));
   enlacesDePago();
