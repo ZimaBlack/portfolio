@@ -121,7 +121,7 @@
       muchas_solicitudes: "Estamos recibiendo muchas altas. Pruebe en un rato o escríbanos por WhatsApp.",
       datos_invalidos: "Revise los datos, por favor.",
     };
-    const fecha = new Intl.DateTimeFormat("es-AR", { timeZone: "America/Argentina/Mendoza", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
+    const fecha = new Intl.DateTimeFormat("es-AR", { timeZone: "America/Argentina/Mendoza", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const d = Object.fromEntries(new FormData(form));
