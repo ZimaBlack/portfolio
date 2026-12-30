@@ -227,6 +227,10 @@
   .plan.dest .premium { border-color: var(--cl); color: var(--cl); }
   .plan.dest .btn { background: var(--c); }
   .plan.dest .btn:hover { background: #fff; color: var(--tinta); }
+  .dudas { margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: 22px 24px; }
+  .dudas p { flex: 1 1 320px; }
+  .dudas b { display: block; font-size: 1.1rem; }
+  .dudas span { color: var(--suave); font-size: .95rem; }
   .todos { margin-top: 28px; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: 26px 24px; }
   .todos > p { text-align: center; font-size: .78rem; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); }
   .todos ul { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 22px; }
@@ -623,6 +627,10 @@
         </article>
       </div>
 
+      <div class="dudas">
+        <p><b>¿Tiene dudas antes de contratar?</b><span>Coordine una reunión de consulta por videollamada, sin compromiso. Elige el día y la hora.</span></p>
+        <a class="btn sec" href="https://zimablack.github.io/meetings/?busca=Turnos" data-evento="planes_reunion">Coordinar una reunión</a>
+      </div>
       <div class="todos">
         <p>Incluido en todos los planes</p>
         <ul>
@@ -826,6 +834,7 @@
       <p class="sub"><span class="dk">Cuéntenos cómo toma hoy los turnos y le decimos qué plan se ajusta a su salón.</span><span class="mv">Cuéntenos cómo toma turnos hoy y le recomendamos un plan.</span></p>
       <div class="acciones">
         <a class="btn" href="#" data-wa data-evento="cierre_whatsapp"><svg class="ico" aria-hidden="true"><use href="#i-wa-solido"/></svg>Hablar con ventas</a>
+        <a class="btn sec" href="https://zimablack.github.io/meetings/?busca=Turnos" data-evento="cierre_reunion">Coordinar una reunión</a>
         <a class="btn sec" href="https://zimablack.github.io/portfolio/#contacto" data-evento="cierre_otros_medios" target="_blank" rel="noopener">Otros medios</a>
       </div>
     </div>
