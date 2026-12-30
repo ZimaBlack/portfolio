@@ -9,37 +9,64 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <style>
   @font-face { font-family: "Nunito Sans"; src: url(../fonts/nunito-sans.woff2) format("woff2"); font-weight: 200 1000; font-display: swap; }
-  :root { --fondo: #f5f0e8; --papel: #fffdf9; --tinta: #141414; --suave: #6b665e; --linea: #e0d8ca; --c: #e8502f; --r: 28px; }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 400 17px/1.6 "Nunito Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  :root { --fondo: #f5f0e8; --papel: #fffdf9; --tinta: #141414; --suave: #6b665e; --linea: #e0d8ca; --c: #e8502f; --r: 24px; }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 400 17px/1.55 "Nunito Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   header { border-bottom: 1px solid var(--linea); }
-  .caja { max-width: 640px; margin: 0 auto; padding: 0 20px; }
+  .caja { max-width: 660px; margin: 0 auto; padding: 0 20px; }
   header .caja { height: 64px; display: flex; align-items: center; }
   .marca { display: inline-flex; align-items: center; gap: 12px; font-weight: 900; text-decoration: none; color: var(--tinta); }
   .marca span { color: var(--suave); font-weight: 700; padding-left: 12px; border-left: 1px solid var(--linea); line-height: 1.2; }
   .logo { display: block; height: 30px; width: auto; aspect-ratio: 465 / 338; overflow: visible; }
-  .logo .l { fill: currentColor; }
-  .logo .bar { fill: currentColor; opacity: .22; }
-  main { padding: 48px 0 72px; }
-  .ok { width: 56px; height: 56px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-size: 1.6rem; font-weight: 900; }
-  h1 { font-size: clamp(1.8rem, 5vw, 2.4rem); line-height: 1.15; letter-spacing: -.02em; margin: 22px 0 10px; }
-  .intro { color: var(--suave); margin: 0 0 32px; }
-  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-  li { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: 24px; }
-  li b { display: block; font-size: 1.1rem; margin-bottom: 4px; }
-  li p { margin: 0 0 16px; color: #3a3732; }
-  .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border-radius: 999px; background: var(--tinta); color: #fff; font-weight: 800; text-decoration: none; }
-  .btn.c { background: var(--c); }
-  .volver { display: inline-block; margin-top: 28px; color: var(--suave); font-weight: 700; }
+  .logo .l { fill: currentColor; } .logo .bar { fill: currentColor; opacity: .22; }
+  main { padding: 32px 0 72px; }
+  .avance { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 0 0 8px; padding: 0; list-style: none; }
+  .avance li { height: 4px; border-radius: 4px; background: var(--linea); }
+  .avance li.on { background: var(--tinta); }
+  .paso-n { margin: 0 0 18px; font-size: .85rem; color: var(--suave); font-weight: 700; }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.3rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 10px; }
+  .intro { color: #3a3732; margin: 0 0 24px; }
+  .card { background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: 22px; margin: 0 0 14px; }
+  .card h2 { font-size: 1.05rem; margin: 0 0 12px; }
+  .fila { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-top: 1px solid var(--linea); }
+  .fila:first-of-type { border-top: 0; padding-top: 0; }
+  .fila span { color: var(--suave); }
+  .fila b { text-align: right; }
+  .fila s { color: var(--suave); font-weight: 400; margin-right: 6px; }
+  .hoy { border: 2px solid var(--tinta); }
+  .etq { display: inline-block; font-size: .75rem; font-weight: 800; letter-spacing: .02em; padding: 3px 10px; border-radius: 999px; background: var(--tinta); color: #fff; margin-bottom: 10px; }
+  .etq.suave { background: var(--linea); color: var(--tinta); }
+  .monto { font-size: 2rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; margin: 0 0 4px; }
+  .card p { margin: 0; color: #3a3732; }
+  .card p + p { margin-top: 8px; }
+  .linea { list-style: none; margin: 0; padding: 0; counter-reset: l; }
+  .linea li { position: relative; padding: 0 0 16px 40px; counter-increment: l; }
+  .linea li::before { content: counter(l); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--tinta); display: grid; place-items: center; font-size: .8rem; font-weight: 800; }
+  .linea li.ya::before { background: var(--tinta); color: #fff; content: "✓"; }
+  .linea li:last-child { padding-bottom: 0; }
+  .linea b { display: block; }
+  .linea span { color: var(--suave); font-size: .95rem; }
+  .opciones { display: grid; gap: 10px; }
+  .op { display: flex; gap: 12px; align-items: flex-start; border: 1px solid var(--linea); border-radius: 16px; padding: 14px 16px; background: #fff; cursor: pointer; min-height: 44px; }
+  .op:has(input:checked) { border: 2px solid var(--tinta); padding: 13px 15px; }
+  .op input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--tinta); flex: none; }
+  .op b { display: block; }
+  .op span { color: var(--suave); font-size: .92rem; }
+  .meses { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
   form { display: grid; gap: 12px; }
-  label { display: grid; gap: 4px; font-weight: 700; font-size: .9rem; }
-  input, select { font: inherit; font-size: 16px; padding: 11px 14px; border: 1px solid #cfc9bf; border-radius: 12px; background: #fff; color: var(--tinta); width: 100%; }
-  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-  @media (max-width: 480px) { .dos { grid-template-columns: 1fr; } }
-  form .btn { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 800; }
-  .aviso { margin: 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--linea); background: #fff; font-weight: 700; }
-  .aviso.error { border-color: #c0392b; color: #a5281b; }
-  li.hecho form > :not(.aviso) { display: none; }
+  label.campo { display: grid; gap: 4px; font-weight: 700; font-size: .9rem; }
+  input[type=text], input[type=email], input[type=tel] { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #cfc9bf; border-radius: 12px; background: #fff; color: var(--tinta); width: 100%; }
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 22px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; border-radius: 999px; background: var(--tinta); color: #fff; font: inherit; font-weight: 800; text-decoration: none; border: 0; cursor: pointer; }
+  .btn.c { background: var(--c); }
+  .btn.sec { background: transparent; color: var(--tinta); border: 1px solid var(--tinta); }
+  .btn:disabled { opacity: .5; cursor: wait; }
+  .atras { background: none; border: 0; font: inherit; color: var(--suave); font-weight: 700; cursor: pointer; min-height: 44px; padding: 0 4px; text-decoration: underline; }
+  :focus-visible { outline: 3px solid var(--c); outline-offset: 2px; }
+  .aviso { margin: 12px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px solid #c0392b; color: #a5281b; background: #fff; font-weight: 700; }
+  .nota { font-size: .9rem; color: var(--suave); margin: 14px 0 0; }
+  .pantalla[hidden] { display: none; }
+  .ok { width: 52px; height: 52px; border-radius: 50%; background: var(--tinta); color: #fff; display: grid; place-items: center; font-size: 1.5rem; font-weight: 900; margin-bottom: 16px; }
 </style>
 </head>
 <body>
@@ -62,92 +89,245 @@
 </header>
 <main>
   <div class="caja">
-    <h1 id="titulo">Contratar su plan</h1>
-    <p class="intro">Primero paga la puesta en marcha y armamos su página. Cuando está lista le enviamos el link para activar la suscripción: el abono empieza a correr recién ahí.</p>
-    <ol>
-      <li id="paso-datos">
-        <b>1. Complete sus datos</b>
-        <p>Le enviamos por correo el plazo para pagar la puesta en marcha y la lista del material para armar su página.</p>
-        <form id="form-alta" novalidate>
-          <label>Su nombre <input name="nombre" required maxlength="80" autocomplete="name"></label>
-          <label>Nombre del salón <input name="salon" required maxlength="120" autocomplete="organization"></label>
-          <label>Su correo <input name="correo" type="email" required maxlength="120" autocomplete="email"></label>
-          <label>WhatsApp (opcional) <input name="telefono" type="tel" maxlength="30" autocomplete="tel" inputmode="tel"></label>
-          <div class="dos">
-            <label>Plan que eligió
-              <select name="plan" required><option value="">Elegir</option><option value="esencial">Esencial</option><option value="estilo">Estilo</option><option value="full">Full</option></select></label>
-            <label>Por cuántos meses
-              <select name="meses" required><option value="">Elegir</option><option value="6">6 meses</option><option value="12">12 meses</option></select></label>
-          </div>
-          <label>Cómo va a pagar la puesta en marcha
-            <select name="medio" required>
-              <option value="">Elegir</option>
-              <option value="tarjeta">Tarjeta, débito o dinero en Mercado Pago (plazo: 3 días)</option>
-              <option value="cuotas">En cuotas con tarjeta (plazo: 3 días)</option>
-              <option value="efectivo">En efectivo, Pago Fácil o Rapipago (plazo: 5 días)</option>
-              <option value="transferencia">Transferencia (plazo: 3 días)</option>
-            </select></label>
-          <p class="aviso" id="aviso-alta" role="status" hidden></p>
-          <button class="btn c" type="submit" id="enviar-alta">Enviar mis datos</button>
-        </form>
-      </li>
-      <li>
-        <b>2. Pague la puesta en marcha</b>
-        <p>Para los primeros 10 clientes es de $250.000, en cualquier plan. Se paga en un pago o en cuotas, dentro del plazo del medio que elija. Con este pago reserva su lugar.</p>
-        <a class="btn c" href="https://mpago.la/2kpsPoD" target="_blank" rel="noopener">Pagar la puesta en marcha</a>
-      </li>
-      <li>
-        <b>3. Envíenos el material y registre su dominio</b>
-        <p>Logo, colores, fotos, servicios, horarios y equipo. La lista exacta según su plan le llega por correo, y puede mandarla por ahí o por WhatsApp. El dominio (por ejemplo susalon.com.ar) queda a nombre del salón: se registra en NIC Argentina con la clave fiscal del titular, y le pasamos los pasos. Si ya tiene uno, lo conectamos.</p>
-        <a class="btn" href="https://wa.me/5492614712481?text=Hola%2C%20quiero%20contratar%20el%20sistema%20de%20turnos.%20Plan%20%28Esencial%2C%20Estilo%20o%20Full%29%20y%20meses%20%286%20o%2012%29%3A%20%0AMi%20sal%C3%B3n%20se%20llama%3A%20" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-      </li>
-      <li>
-        <b>4. Active su suscripción</b>
-        <p>Cuando su página está lista se la mostramos y le enviamos el link de la suscripción. El abono empieza a correr recién ahí. En 12 meses se pagan 11 abonos: el mes bonificado es el último.</p>
-      </li>
-    </ol>
-    <a class="volver" href="../">Volver a la página de turnos</a>
+    <ol class="avance" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+    <p class="paso-n" id="paso-n" aria-live="polite"></p>
+
+    <!-- Pantalla 1: qué se paga primero -->
+    <section class="pantalla" id="p1" data-n="1">
+      <h1 id="t1">Para contratar Estilo, primero se paga la puesta en marcha</h1>
+      <p class="intro">Con ese pago reservamos su lugar y armamos su página. El abono mensual empieza recién cuando su página está lista y usted la aprueba.</p>
+      <div class="meses" role="radiogroup" aria-label="Por cuántos meses">
+        <label class="op"><input type="radio" name="meses" value="6"><span><b>6 meses</b><span>6 abonos</span></span></label>
+        <label class="op"><input type="radio" name="meses" value="12"><span><b>12 meses</b><span>11 abonos, el último mes es bonificado</span></span></label>
+      </div>
+      <div class="card hoy">
+        <span class="etq">Hoy</span>
+        <p class="monto" id="puesta-monto">$250.000</p>
+        <p><b>Puesta en marcha</b>, en un pago o en cuotas. <span id="puesta-antes"></span></p>
+      </div>
+      <div class="card">
+        <span class="etq suave">Cuando su página esté lista</span>
+        <p class="monto" id="abono-monto">$70.000 por mes</p>
+        <p id="abono-detalle"></p>
+      </div>
+      <p class="nota">Ahora no se cobra nada: primero completa sus datos y elige cómo pagar.</p>
+      <div class="acciones">
+        <button class="btn c" type="button" data-ir="2">Seguir</button>
+        <a class="atras" href="../#planes">Ver los otros planes</a>
+      </div>
+    </section>
+
+    <!-- Pantalla 2: datos -->
+    <section class="pantalla" id="p2" data-n="2" hidden>
+      <h1>Sus datos</h1>
+      <p class="intro">A este correo le enviamos el plazo para pagar la puesta en marcha y la lista del material para su página.</p>
+      <form id="f-datos" novalidate>
+        <label class="campo">Su nombre <input type="text" id="nombre" name="nombre" required maxlength="80" autocomplete="name"></label>
+        <label class="campo">Nombre del salón <input type="text" id="salon" name="salon" required maxlength="120" autocomplete="organization"></label>
+        <label class="campo">Su correo <input type="email" id="correo" name="correo" required maxlength="120" autocomplete="email"></label>
+        <label class="campo">WhatsApp (opcional) <input type="tel" id="telefono" name="telefono" maxlength="30" autocomplete="tel" inputmode="tel"></label>
+      </form>
+      <p class="aviso" id="aviso2" role="alert" hidden></p>
+      <div class="acciones">
+        <button class="btn c" type="button" data-ir="3">Seguir</button>
+        <button class="atras" type="button" data-ir="1">Volver</button>
+      </div>
+    </section>
+
+    <!-- Pantalla 3: medio de pago -->
+    <section class="pantalla" id="p3" data-n="3" hidden>
+      <h1>¿Cómo va a pagar la puesta en marcha?</h1>
+      <p class="intro">Cada medio tiene su plazo. Si no se paga dentro del plazo, el lugar queda libre para otro salón.</p>
+      <div class="opciones" role="radiogroup" aria-label="Medio de pago">
+        <label class="op"><input type="radio" name="medio" value="tarjeta"><span><b>Tarjeta, débito o dinero en Mercado Pago</b><span>En un pago. Plazo: 3 días.</span></span></label>
+        <label class="op"><input type="radio" name="medio" value="cuotas"><span><b>En cuotas con tarjeta</b><span>Por Mercado Pago. Plazo: 3 días.</span></span></label>
+        <label class="op"><input type="radio" name="medio" value="efectivo"><span><b>En efectivo</b><span>Pago Fácil o Rapipago, desde Mercado Pago. Plazo: 5 días.</span></span></label>
+        <label class="op"><input type="radio" name="medio" value="transferencia"><span><b>Transferencia</b><span>Le enviamos los datos por correo. Plazo: 3 días.</span></span></label>
+      </div>
+      <p class="aviso" id="aviso3" role="alert" hidden></p>
+      <div class="acciones">
+        <button class="btn c" type="button" data-ir="4">Seguir</button>
+        <button class="atras" type="button" data-ir="2">Volver</button>
+      </div>
+    </section>
+
+    <!-- Pantalla 4: revisar y confirmar -->
+    <section class="pantalla" id="p4" data-n="4" hidden>
+      <h1>Revise y confirme</h1>
+      <p class="intro">Al confirmar no se cobra nada: le mostramos cómo pagar la puesta en marcha y se lo enviamos por correo.</p>
+      <div class="card hoy">
+        <h2>Lo que paga ahora</h2>
+        <div class="fila"><span>Puesta en marcha</span><b id="r-puesta"></b></div>
+        <div class="fila"><span>Cómo</span><b id="r-medio"></b></div>
+      </div>
+      <div class="card">
+        <h2>Lo que paga después</h2>
+        <div class="fila"><span>Plan</span><b id="r-plan"></b></div>
+        <div class="fila"><span>Abono</span><b id="r-abono"></b></div>
+        <div class="fila"><span>Desde</span><b>Cuando su página está lista</b></div>
+        <div class="fila"><span>Cobros</span><b id="r-cobros"></b></div>
+      </div>
+      <div class="card">
+        <h2>Sus datos</h2>
+        <div class="fila"><span>Salón</span><b id="r-salon"></b></div>
+        <div class="fila"><span>Nombre</span><b id="r-nombre"></b></div>
+        <div class="fila"><span>Correo</span><b id="r-correo"></b></div>
+      </div>
+      <p class="aviso" id="aviso4" role="alert" hidden></p>
+      <div class="acciones">
+        <button class="btn c" type="button" id="confirmar">Confirmar</button>
+        <button class="atras" type="button" data-ir="3">Volver</button>
+      </div>
+    </section>
+
+    <!-- Pantalla 5: pagar y qué sigue -->
+    <section class="pantalla" id="p5" data-n="5" hidden>
+      <div class="ok" aria-hidden="true">✓</div>
+      <h1>Su lugar está reservado hasta el <span id="plazo"></span></h1>
+      <p class="intro">Le enviamos todo a <b id="f-correo"></b>. Si no lo ve, revise el spam.</p>
+      <div class="card hoy">
+        <span class="etq">Ahora</span>
+        <p class="monto" id="f-monto">$250.000</p>
+        <p id="f-como"></p>
+        <div class="acciones" id="f-boton"></div>
+      </div>
+      <div class="card">
+        <h2>Qué sigue</h2>
+        <ol class="linea">
+          <li class="ya"><b>Sus datos</b><span>Recibidos.</span></li>
+          <li><b>Paga la puesta en marcha</b><span>Le confirmamos el pago por correo.</span></li>
+          <li><b>Nos envía el material y registra su dominio</b><span>Logo, fotos, servicios, horarios y equipo. Le pasamos la lista y los pasos del dominio.</span></li>
+          <li><b>Armamos su página y la revisa</b><span>Le mostramos cómo quedó y ajustamos lo que haga falta.</span></li>
+          <li><b>Activa la suscripción</b><span>Le enviamos el link. El abono empieza a correr recién ahí.</span></li>
+        </ol>
+      </div>
+      <div class="acciones"><a class="btn sec" id="f-wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+    </section>
   </div>
 </main>
 <script>
-  (function () {
-    // Datos públicos del proyecto de Supabase (los mismos de /meetings). No son claves secretas.
-    const SUPABASE = "https://ntqghdshcrqjlqrqssus.supabase.co", CLAVE = "sb_publishable_QNk3B_wuW5hLScTAZHAvZg_AZlZOChw";
-    const form = document.getElementById("form-alta"), aviso = document.getElementById("aviso-alta"), boton = document.getElementById("enviar-alta");
-    const decir = (texto, error) => { aviso.textContent = texto; aviso.hidden = !texto; aviso.classList.toggle("error", !!error); };
-    // Si el link de Mercado Pago trae ?plan=estilo&meses=12, quedan elegidos
-    const q = new URLSearchParams(location.search);
-    if (/^(esencial|estilo|full)$/.test(q.get("plan") || "")) { form.plan.value = q.get("plan"); document.getElementById("titulo").textContent = "Contratar el plan " + form.plan.options[form.plan.selectedIndex].text; }
-    if (/^(6|12)$/.test(q.get("meses") || "")) form.meses.value = q.get("meses");
-    const ERRORES = {
-      ya_registrada: "Ya recibimos sus datos hoy. Revise su correo (y el spam).",
-      muchas_solicitudes: "Estamos recibiendo muchas altas. Pruebe en un rato o escríbanos por WhatsApp.",
-      datos_invalidos: "Revise los datos, por favor.",
-    };
-    const fecha = new Intl.DateTimeFormat("es-AR", { timeZone: "America/Argentina/Mendoza", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
-    form.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const d = Object.fromEntries(new FormData(form));
-      for (const k of Object.keys(d)) d[k] = String(d[k]).trim();
-      if (!d.nombre || !d.salon) { decir("Complete su nombre y el del salón.", true); return; }
-      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.correo)) { decir("Revise su correo, por favor.", true); form.correo.focus(); return; }
-      if (!d.plan || !d.meses || !d.medio) { decir("Elija el plan, los meses y cómo va a pagar la puesta en marcha.", true); return; }
-      boton.disabled = true; decir("Enviando…");
-      try {
+{
+  const PLANES = {
+    esencial: { nombre: "Esencial", abono: 50000, lista: 300000 },
+    estilo:   { nombre: "Estilo",   abono: 70000, lista: 380000 },
+    full:     { nombre: "Full",     abono: 120000, lista: 380000 }
+  };
+  const PUESTA = 250000; // precio de lanzamiento, los primeros 10
+  const LINK_PUESTA = "https://mpago.la/2kpsPoD";
+  const WHATSAPP = "5492614712481";
+  const MEDIOS = {
+    tarjeta: "Tarjeta, débito o dinero en Mercado Pago, en un pago",
+    cuotas: "En cuotas con tarjeta, por Mercado Pago",
+    efectivo: "En efectivo, con Pago Fácil o Rapipago desde Mercado Pago",
+    transferencia: "Transferencia"
+  };
+  // Datos públicos del proyecto de Supabase (los mismos de /meetings). No son claves secretas.
+  const SUPABASE = "https://ntqghdshcrqjlqrqssus.supabase.co", CLAVE = "sb_publishable_QNk3B_wuW5hLScTAZHAvZg_AZlZOChw";
+  const PRUEBA = document.documentElement.dataset.prueba === "1";
+
+  const $ = (id) => document.getElementById(id);
+  const pesos = (n) => "$" + n.toLocaleString("es-AR");
+  const q = new URLSearchParams(location.search);
+  const estado = {
+    plan: PLANES[q.get("plan")] ? q.get("plan") : "estilo",
+    meses: q.get("meses") === "12" ? 12 : 6,
+    medio: ""
+  };
+  try { Object.assign(estado, JSON.parse(sessionStorage.getItem("turnos-alta") || "{}"), PLANES[q.get("plan")] ? { plan: q.get("plan") } : {}); } catch (e) {}
+  const guardar = () => { try { sessionStorage.setItem("turnos-alta", JSON.stringify(estado)); } catch (e) {} };
+
+  function pintar() {
+    const p = PLANES[estado.plan], cobros = estado.meses === 12 ? 11 : 6;
+    $("t1").textContent = "Para contratar " + p.nombre + ", primero se paga la puesta en marcha";
+    document.title = "Contratar " + p.nombre + " · Turnos · ZMA BLK";
+    $("puesta-monto").textContent = pesos(PUESTA);
+    $("puesta-antes").textContent = "Precio de lanzamiento para los primeros 10 (después, " + pesos(p.lista) + ").";
+    $("abono-monto").textContent = pesos(p.abono) + " por mes";
+    $("abono-detalle").textContent = "Plan " + p.nombre + " por " + estado.meses + " meses: " + cobros + " abonos por Mercado Pago, " + pesos(p.abono * cobros) + " en total." + (estado.meses === 12 ? " El mes 12 es bonificado." : "");
+    document.querySelectorAll("input[name=meses]").forEach((r) => { r.checked = Number(r.value) === estado.meses; });
+    document.querySelectorAll("input[name=medio]").forEach((r) => { r.checked = r.value === estado.medio; });
+    $("r-puesta").textContent = pesos(PUESTA);
+    $("r-medio").textContent = MEDIOS[estado.medio] || "";
+    $("r-plan").textContent = p.nombre + ", " + estado.meses + " meses";
+    $("r-abono").textContent = pesos(p.abono) + " por mes";
+    $("r-cobros").textContent = cobros + (estado.meses === 12 ? " (el mes 12 es bonificado)" : "");
+    for (const k of ["nombre", "salon", "correo"]) $("r-" + k).textContent = estado[k] || "";
+  }
+
+  function mostrar(n) {
+    document.querySelectorAll(".pantalla").forEach((s) => { s.hidden = Number(s.dataset.n) !== n; });
+    document.querySelectorAll(".avance li").forEach((li, i) => li.classList.toggle("on", i < Math.min(n, 4)));
+    $("paso-n").textContent = n <= 4 ? "Paso " + n + " de 4" : "Listo";
+    const h = $("p" + n).querySelector("h1"); h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  }
+
+  const decir = (id, t) => { $(id).textContent = t; $(id).hidden = !t; };
+
+  function valida(n) {
+    if (n === 3) {
+      for (const k of ["nombre", "salon", "correo", "telefono"]) estado[k] = $(k).value.trim();
+      if (!estado.nombre || !estado.salon) { decir("aviso2", "Complete su nombre y el del salón."); return false; }
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(estado.correo)) { decir("aviso2", "Revise su correo, por favor."); $("correo").focus(); return false; }
+      decir("aviso2", "");
+    }
+    if (n === 4 && !estado.medio) { decir("aviso3", "Elija cómo va a pagar la puesta en marcha."); return false; }
+    decir("aviso3", "");
+    return true;
+  }
+
+  document.querySelectorAll("[data-ir]").forEach((b) => b.addEventListener("click", () => {
+    const n = Number(b.dataset.ir), actual = Number(b.closest(".pantalla").dataset.n);
+    if (n > actual && !valida(n)) return;
+    guardar(); pintar(); mostrar(n);
+  }));
+  document.querySelectorAll("input[name=meses]").forEach((r) => r.addEventListener("change", () => { estado.meses = Number(r.value); guardar(); pintar(); }));
+  document.querySelectorAll("input[name=medio]").forEach((r) => r.addEventListener("change", () => { estado.medio = r.value; guardar(); }));
+  for (const k of ["nombre", "salon", "correo", "telefono"]) { if (estado[k]) $(k).value = estado[k]; }
+
+  const ERRORES = {
+    ya_registrada: "Ya recibimos sus datos hoy. Revise su correo (y el spam).",
+    muchas_solicitudes: "Estamos recibiendo muchas altas. Pruebe en un rato o escríbanos por WhatsApp.",
+    datos_invalidos: "Revise los datos, por favor."
+  };
+  const fecha = new Intl.DateTimeFormat("es-AR", { timeZone: "America/Argentina/Mendoza", weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+
+  $("confirmar").addEventListener("click", async () => {
+    const b = $("confirmar"); b.disabled = true; decir("aviso4", "");
+    try {
+      let vence;
+      if (PRUEBA) { vence = new Date(Date.now() + (estado.medio === "efectivo" ? 5 : 3) * 864e5); }
+      else {
         const r = await fetch(SUPABASE + "/rest/v1/rpc/turnos_alta", {
           method: "POST", headers: { apikey: CLAVE, "Content-Type": "application/json" },
-          body: JSON.stringify({ p_nombre: d.nombre, p_salon: d.salon, p_correo: d.correo, p_plan: d.plan,
-            p_meses: Number(d.meses), p_medio: d.medio, p_telefono: d.telefono || null }),
+          body: JSON.stringify({ p_nombre: estado.nombre, p_salon: estado.salon, p_correo: estado.correo, p_plan: estado.plan,
+            p_meses: estado.meses, p_medio: estado.medio, p_telefono: estado.telefono || null })
         });
         const j = await r.json().catch(() => null);
         if (!r.ok) throw new Error((j && j.message) || "error");
-        document.getElementById("paso-datos").classList.add("hecho");
-        decir("¡Gracias! Le enviamos los próximos pasos a " + d.correo + " (si no los ve, revise el spam). El plazo para pagar la puesta en marcha es hasta el " + fecha.format(new Date(j)) + " h.");
-      } catch (err) {
-        decir(ERRORES[err.message] || "No se pudo enviar. Escríbanos por WhatsApp y lo cargamos nosotros.", true);
-      } finally { boton.disabled = false; }
-    });
-  })();
+        vence = new Date(j);
+      }
+      $("plazo").textContent = fecha.format(vence) + " h";
+      $("f-correo").textContent = estado.correo;
+      $("f-monto").textContent = pesos(PUESTA);
+      const caja = $("f-boton"); caja.textContent = "";
+      if (estado.medio === "transferencia") {
+        $("f-como").textContent = "Por transferencia. Los datos de la cuenta están en el correo que le enviamos. Cuando transfiera, mándenos el comprobante por WhatsApp o respondiendo ese correo.";
+      } else {
+        $("f-como").textContent = MEDIOS[estado.medio] + ". Es el pago único de la puesta en marcha: todavía no es la suscripción.";
+        const a = document.createElement("a"); a.className = "btn c"; a.href = LINK_PUESTA; a.target = "_blank"; a.rel = "noopener";
+        a.textContent = "Pagar la puesta en marcha"; caja.append(a);
+      }
+      $("f-wa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hola, soy " + estado.nombre + " de " + estado.salon + ". Contraté el plan " + PLANES[estado.plan].nombre + " por " + estado.meses + " meses.");
+      try { sessionStorage.removeItem("turnos-alta"); } catch (e) {}
+      mostrar(5);
+    } catch (err) {
+      decir("aviso4", ERRORES[err.message] || "No se pudo enviar. Escríbanos por WhatsApp y lo cargamos nosotros.");
+    } finally { b.disabled = false; }
+  });
+
+  pintar(); mostrar(1);
+}
 </script>
 </body>
 </html>
