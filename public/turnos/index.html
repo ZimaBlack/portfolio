@@ -201,18 +201,24 @@
   .plan .chip s { font-weight: 700; opacity: .55; margin-right: 4px; }
   .plan .fund { margin-top: 8px; font-size: .8rem; font-weight: 800; color: var(--c); }
   .plan.dest .fund { color: var(--cl); }
-  .como-contratar { list-style: none; margin: 22px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: left; }
-  .como-contratar li { border: 1px solid var(--linea); border-radius: 16px; padding: 16px 18px; background: var(--papel, #fff); }
-  .como-contratar b { display: block; font-size: .95rem; margin-bottom: 4px; }
-  .como-contratar span { font-size: .88rem; color: var(--suave); }
   .nota-contratar { margin: 12px 0 0; font-size: .88rem; color: var(--suave); }
-  @media (max-width: 760px) { .como-contratar { grid-template-columns: 1fr; } }
-  .lanzamiento { display: inline-block; margin-top: 18px; padding: 10px 18px; border-radius: 999px; background: var(--c); color: #fff; font-size: .92rem; font-weight: 800; }
+  .lanz { margin-top: 22px; display: grid; gap: 6px 22px; align-items: center; background: var(--papel); border: 1px solid var(--linea); border-left: 6px solid var(--c); border-radius: var(--r); padding: 20px 24px; transition: border-color 1.6s; }
+  .lanz__et { justify-self: start; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--c); color: var(--c); font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+  .lanz__monto { font-size: 1.05rem; color: var(--suave); }
+  .lanz__monto b { font-size: 1.9rem; font-weight: 900; letter-spacing: -.02em; color: var(--tinta); margin-right: 4px; }
+  .lanz__txt { color: var(--suave); font-size: .95rem; }
+  .pasos3 { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 12px; counter-reset: p; }
+  .pasos3 li { display: grid; grid-template-columns: auto 1fr; gap: 2px 16px; align-items: start; background: var(--papel); border: 1px solid var(--linea); border-radius: var(--r); padding: 20px 22px; }
+  .pasos3__ic { grid-row: span 3; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--c2); color: var(--tinta); transition: background 1.6s; }
+  .pasos3__ic svg { width: 26px; height: 26px; }
+  .pasos3 small { font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
+  .pasos3 b { font-size: 1.05rem; }
+  .pasos3 li > span:last-child { color: var(--suave); font-size: .92rem; }
   .plan .total { margin-top: 12px; font-size: .88rem; color: var(--suave); }
   .plan.dest .total b { color: #fff; }
   .plan .incluye { margin-top: 18px; padding-top: 20px; border-top: 1px solid var(--linea); font-size: .76rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
   .plan.dest .incluye { border-color: #333; }
-  .plan .lista { margin-top: 14px; flex: 1; }
+  .plan .lista { margin-top: 14px; flex: 1; align-content: start; }
   .plan .btn { margin-top: 24px; }
   .plan .pm-pago { display: inline-block; margin-top: 8px; font-size: .84rem; font-weight: 800; color: var(--c); }
   .plan.dest .pm-pago { color: var(--cl); }
@@ -361,6 +367,10 @@
     .tour-tel .tel { width: 280px; }
     .pasos li { display: block; }
     .planes { grid-template-columns: repeat(3, 1fr); }
+    .lanz { grid-template-columns: auto auto 1fr; }
+    .pasos3 { grid-template-columns: repeat(3, 1fr); }
+    .pasos3 li { grid-template-columns: 1fr; text-align: left; }
+    .pasos3__ic { grid-row: auto; margin-bottom: 10px; }
     .plan.dest { transform: translateY(-10px); }
     .todos ul { grid-template-columns: repeat(4, 1fr); }
     .lic { grid-template-columns: 1fr 1.2fr; gap: 56px; padding: 44px; align-items: start; }
@@ -384,6 +394,7 @@
   <symbol id="i-rayo" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#fff"/><path d="M18.500 4 8 18h7.200L13 28l11-15h-7.300z" fill="var(--c, #e8502f)"/></symbol>
   <!-- Íconos de las tarjetas -->
   <symbol id="n-turno" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.500 10h17M9 15l2 2 4-4"/></symbol>
+  <symbol id="n-plan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4.500" y="3.500" width="15" height="17" rx="2.500"/><path d="M8 8.500l1.300 1.300L11.500 7.500M13.500 9h3M8 14l1.300 1.300 2.200-2.300M13.500 14.500h3"/></symbol>
   <symbol id="n-agenda" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/></symbol>
   <symbol id="n-clientes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.500" width="18" height="15" rx="3"/><circle cx="9" cy="11" r="2.200"/><path d="M5.500 17c.5-2 2-3 3.500-3s3 1 3.500 3M14.500 10h4M14.500 13.500h3"/></symbol>
   <symbol id="n-avisos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16.500V11a6 6 0 0 1 12 0v5.500l1.500 2h-15zM10 20.500a2.200 2.200 0 0 0 4 0"/></symbol>
@@ -537,13 +548,17 @@
       <span class="ojo">Valores publicados</span>
       <h2>Planes</h2>
       <p class="intro"><span class="dk">Alojamiento, mantenimiento y soporte, a precio fijo. El dominio queda a nombre de su salón. Valores en pesos argentinos.</span><span class="mv">Precio fijo, con alojamiento y soporte. En pesos.</span></p>
-      <p class="lanzamiento">Lanzamiento: los primeros 10 en contratar por 6 o 12 meses pagan $250.000 de puesta en marcha, en cualquier plan. La puesta en marcha se paga en un pago o en cuotas.</p>
-      <ol class="como-contratar" aria-label="Cómo se contrata">
-        <li><b>1. Elige su plan y paga la puesta en marcha</b><span>En un pago o en cuotas. Con eso reserva su lugar.</span></li>
-        <li><b>2. Armamos su página</b><span>Con su logo, sus colores y sus servicios. Mientras, usted registra su dominio: le pasamos los pasos.</span></li>
-        <li><b>3. Activa su suscripción</b><span>Cuando la página está lista le enviamos el link. El abono empieza a correr recién ahí.</span></li>
+      <div class="lanz">
+        <span class="lanz__et">Lanzamiento</span>
+        <p class="lanz__monto"><b>$250.000</b> de puesta en marcha</p>
+        <p class="lanz__txt">Para los primeros 10 salones que contraten por 6 o 12 meses, en cualquier plan. En un pago o en cuotas.</p>
+      </div>
+      <ol class="pasos3" aria-label="Cómo se contrata">
+        <li><span class="pasos3__ic"><svg aria-hidden="true"><use href="#n-plan"/></svg></span><small>Paso 1</small><b>Elige su plan</b><span>Esencial, Estilo o Full, por 6 o 12 meses.</span></li>
+        <li><span class="pasos3__ic"><svg aria-hidden="true"><use href="#n-cobros"/></svg></span><small>Paso 2</small><b>Paga la puesta en marcha</b><span>En un pago o en cuotas. Con eso reserva su lugar.</span></li>
+        <li><span class="pasos3__ic"><svg aria-hidden="true"><use href="#n-imagen"/></svg></span><small>Paso 3</small><b>Armamos su página</b><span>Cuando está lista, activa la suscripción: el abono empieza recién ahí.</span></li>
       </ol>
-      <p class="nota-contratar">En 12 meses se pagan 11 abonos: el mes bonificado es el último.</p>
+      <p class="nota-contratar">El dominio queda a nombre del salón: mientras armamos la página, le pasamos los pasos para registrarlo. En 12 meses se pagan 11 abonos: el mes bonificado es el último.</p>
 
       <div class="conmut" id="conmut-meses" role="group" aria-label="Permanencia">
         <button type="button" data-meses="6" aria-pressed="true">6 meses</button>
@@ -580,7 +595,7 @@
           <p class="total"></p>
           <p class="incluye">Todo Esencial, y además</p>
           <ul class="lista">
-            <li>Paleta de colores y tipografía de su marca</li>
+            <li>Colores y estilo de su marca, tomados de su Instagram o su material gráfico</li>
             <li>Fotos del salón y del equipo</li>
             <li>Textos y promociones iniciales redactados</li>
           </ul>
