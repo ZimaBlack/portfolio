@@ -367,7 +367,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
 .pt-brand{display:flex;gap:10px;align-items:center;font-weight:700;font-size:16px}
 .pt-side{position:sticky;top:0;height:100vh;border-right:1px solid var(--line);background:var(--bg2);display:flex;flex-direction:column;gap:18px;padding:22px 12px}
 .pt-side .pt-brand{padding:0 12px}
-.pt-nav{display:flex;flex-direction:column;gap:2px;flex:1}
+.pt-nav{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;flex:1;padding:0;border:0}
 .pt-nav a{position:relative;display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;color:var(--ink);text-decoration:none;font-size:15px}
 .pt-nav a:hover{background:var(--bg)}
 .pt-nav a[aria-current=page]{background:var(--bg);box-shadow:inset 3px 0 0 var(--acc);font-weight:600}
@@ -376,12 +376,12 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
 .pt-n{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--acc);color:var(--acc-ink);font-size:12px;font-weight:700;display:inline-grid;place-items:center;margin-left:auto}
 .pt-n[hidden]{display:none}
 .pt-main{padding:clamp(20px,3.4vw,44px);display:grid;gap:22px;align-content:start;max-width:980px;width:100%}
-.pg{display:grid;gap:18px;align-content:start}.pg[hidden]{display:none}
-.pg h1{font-size:clamp(26px,3vw,34px);margin:0;display:flex;align-items:center;gap:12px}
-.pg h2{font-size:18px;margin:0;display:flex;align-items:center;gap:10px}
-.pg .sub{margin:0;color:var(--mute);font-size:16px;max-width:62ch}
-.pg .note{margin:0;font-size:14px;color:var(--mute)}
-.pg p{margin:0}
+.ptp{display:grid;gap:18px;align-content:start}.ptp[hidden]{display:none}
+.ptp h1{font-size:clamp(26px,3vw,34px);margin:0;display:flex;align-items:center;gap:12px}
+.ptp h2{font-size:18px;margin:0;display:flex;align-items:center;gap:10px}
+.ptp .sub{margin:0;color:var(--mute);font-size:16px;max-width:62ch}
+.ptp .note{margin:0;font-size:14px;color:var(--mute)}
+.ptp p{margin:0}
 .pt-mob-only{display:none}
 .box{border:1px solid var(--line);background:var(--bg);padding:clamp(16px,2.4vw,22px);display:grid;gap:14px}
 .box ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:15px}
@@ -449,8 +449,8 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
 .clist strong{display:block;font-size:16px}.clist small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
 .clist em{font-style:normal;font-size:13px;font-weight:600;white-space:nowrap}
 .clist em.ok{color:#2f8a4c}.clist em.error{color:#c0392b}.clist em.falta{color:var(--mute)}
-.pg .dot{width:12px;height:12px}
-.pg[data-pg=conf] .wiz-p{max-width:none;gap:16px}
+.ptp .dot{width:12px;height:12px}
+.ptp[data-pg=conf] .wiz-p{max-width:none;gap:16px}
 .nextc a{font-weight:600;color:var(--ink)}
 .steps li{padding-left:4px}
 /* barra de borrador en la tienda */
@@ -582,7 +582,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
   </aside>
   <div class="pt-main" id="ptMain">
 
-   <section class="pg" data-pg="inicio">
+   <section class="ptp" data-pg="inicio">
     <h1 id="ptHola">Tu tienda</h1>
     <p class="sub" id="ptHolaSub"></p>
     <ol class="todo" id="ptTodo"></ol>
@@ -590,7 +590,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
     <p class="pt-mob-only"><a href="#inicio">Ver la tienda</a></p>
    </section>
 
-   <section class="pg" data-pg="productos" hidden>
+   <section class="ptp" data-pg="productos" hidden>
     <h1>Productos</h1>
     <p class="sub">Tocá un producto para cambiar su precio, el stock, el link de pago o si se muestra en la tienda.</p>
     <div class="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="ptQ" type="search" placeholder="Buscar por nombre, tamaño o color" aria-label="Buscar productos" autocomplete="off"></div>
@@ -603,9 +603,9 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
     </div>
    </section>
 
-   <section class="pg" data-pg="producto" hidden><div id="ptProd"></div></section>
+   <section class="ptp" data-pg="producto" hidden><div id="ptProd"></div></section>
 
-   <section class="pg" data-pg="envios" hidden>
+   <section class="ptp" data-pg="envios" hidden>
     <h1>Envíos</h1>
     <p class="sub">Así se calcula el costo de envío que ve el cliente cuando escribe su código postal.</p>
     <div class="box">
@@ -627,7 +627,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
     </div>
    </section>
 
-   <section class="pg" data-pg="cashback" hidden>
+   <section class="ptp" data-pg="cashback" hidden>
     <h1>Cashback</h1>
     <p class="sub">Un porcentaje de la compra que el cliente puede usar como descuento en su próxima compra. Está apagado hasta que lo actives.</p>
     <div class="box">
@@ -642,7 +642,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
     </div>
    </section>
 
-   <section class="pg" data-pg="config" hidden>
+   <section class="ptp" data-pg="config" hidden>
     <h1>Configuración</h1>
     <p class="sub">Acá se conectan los servicios que usa la tienda. Se hace una sola vez. Empezá por el servidor.</p>
     <div class="row1"><button class="btn1" id="wTest0" type="button">Probar conexiones</button><span class="msg" id="wMsg0" aria-live="polite"></span></div>
@@ -650,7 +650,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
     <p class="wiz-safe">Las claves que escribas en estas pantallas no se guardan en la página ni se mandan a ningún lado: solo arman el texto que vas a pegar en el servidor, en «Guardar las claves». No las mandes por WhatsApp ni por mail.</p>
    </section>
 
-   <section class="pg" data-pg="conf" hidden>
+   <section class="ptp" data-pg="conf" hidden>
     <a class="back" href="#portal/configuracion">← Configuración</a>
 
     <section class="wiz-p" data-c="servidor">
@@ -746,7 +746,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
     <p class="nextc" id="ptNext"></p>
    </section>
 
-   <section class="pg" data-pg="publicar" hidden>
+   <section class="ptp" data-pg="publicar" hidden>
     <h1>Publicar cambios</h1>
     <p class="sub" id="ptPubSub"></p>
     <div class="box">
@@ -1208,7 +1208,7 @@ function admin(soft){
  if(soft&&admBuilt&&document.activeElement&&document.activeElement.closest('#ptMain'))return;
  admBuilt=true;ptShow()}
 function ptShow(){const[pg,arg]=ptRoute();PT.pg=pg;PT.arg=arg;
- document.querySelectorAll('#ptMain>.pg').forEach(s=>s.hidden=s.dataset.pg!==pg);
+ document.querySelectorAll('#ptMain>.ptp').forEach(s=>s.hidden=s.dataset.pg!==pg);
  const nav={producto:'productos',conf:'config'}[pg]||pg;
  document.querySelectorAll('.pt-nav a[data-nav]').forEach(a=>a.setAttribute('aria-current',a.dataset.nav===nav?'page':'false'));
  ({inicio:rInicio,productos:rProductos,producto:rProducto,envios:rEnvios,cashback:rCashback,config:rConfig,conf:rConf,publicar:rPublicar}[pg])(arg);
