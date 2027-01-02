@@ -5,10 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Attico · Cuadernos Artesanales</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script src="tienda.js"></script>
 <script>
 /* En celular no se carga el 3D (pesa y se pone lento): se muestran las fotos. La decisión se toma una vez al abrir la página. */
 window.ATTICO_FOTOS=matchMedia('(max-width:680px)').matches||(matchMedia('(hover:none) and (pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600);
 if(window.ATTICO_FOTOS)document.documentElement.classList.add('fotos');
+/* pantalla de carga: se va cuando la portada está lista, o a los 8 segundos pase lo que pase */
+window.__ldrOff=()=>{const l=document.getElementById('ldr');if(l&&!l.classList.contains('off')){l.classList.add('off');setTimeout(()=>l.remove(),800)}};
+setTimeout(()=>window.__ldrOff(),8000);
+addEventListener('error',()=>setTimeout(()=>window.__ldrOff(),600));
+addEventListener('load',()=>{const h=location.hash.slice(1);if(window.ATTICO_FOTOS||!window.THREE||(h&&h!=='inicio'))setTimeout(()=>window.__ldrOff(),250)});
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -94,12 +105,12 @@ body::after{content:"";position:fixed;inset:0;z-index:60;pointer-events:none;bac
 .mfoot img{width:100%;height:100%;object-fit:cover;display:block}
 .mcount{font-size:13px;color:#bdb8ae}
 .view{display:none}
-[data-view=inicio] #v-inicio,[data-view=prod] #v-prod,[data-view=admin] #v-admin,[data-view=nosotros] #v-nosotros,[data-view=sobre] #v-sobre{display:block}
+[data-view=inicio] #v-inicio,[data-view=prod] #v-prod,[data-view=nosotros] #v-nosotros,[data-view=sobre] #v-sobre{display:block}
 [data-view=attico] #configurar{display:grid}
 [data-view=inicio] #v-hero{display:grid}
 .top,.hh-txt,#v-inicio,.ship,footer,.hero>.panel,.strip,.tools,.wa{transition:opacity .9s cubic-bezier(.4,0,.2,1)}
 @keyframes vfade{from{opacity:0}to{opacity:1}}
-[data-view=inicio] #v-inicio,[data-view=inicio] .hh-txt,[data-view=prod] #v-prod,[data-view=nosotros] #v-nosotros,[data-view=sobre] #v-sobre,[data-view=admin] #v-admin,[data-view=attico] .hero>.panel,[data-view=attico] .strip{animation:vfade .8s cubic-bezier(.4,0,.2,1) both}
+[data-view=inicio] #v-inicio,[data-view=inicio] .hh-txt,[data-view=prod] #v-prod,[data-view=nosotros] #v-nosotros,[data-view=sobre] #v-sobre,[data-view=attico] .hero>.panel,[data-view=attico] .strip{animation:vfade .8s cubic-bezier(.4,0,.2,1) both}
 body.fly .top,body.fly .hh-txt,body.fly #v-inicio,body.fly .ship,body.fly footer,body.fly .hero>.panel,body.fly .strip,body.fly .tools,body.fly .wa{opacity:0;pointer-events:none}
 .stage.flying{position:fixed!important;inset:0!important;z-index:45;background:transparent}
 .hhero{grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);align-items:center;min-height:clamp(440px,72vh,760px);border-bottom:1px solid var(--line)}
@@ -126,10 +137,12 @@ body.fly .top,body.fly .hh-txt,body.fly #v-inicio,body.fly .ship,body.fly footer
 .hh-stage>.hh-fan{position:absolute;inset:0;margin:auto;height:fit-content;padding:0 max(5vw,16px)}
 .fotos .hh-stage>.hh-fan{position:static;padding:0}
 .hh-fan{display:flex;justify-content:center;width:100%;max-width:520px;box-sizing:border-box}
-.hh-fan a{flex:1 1 0;max-width:250px;aspect-ratio:4/5;background:#fff;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);transition:transform .4s}
-.hh-fan a:first-child{transform:rotate(-4deg) translateX(10px)}
-.hh-fan a:last-child{transform:rotate(4deg) translateX(-10px) translateY(14px)}
+.hh-fan{gap:clamp(8px,2vw,24px)}
+.hh-fan a{flex:1 1 0;max-width:250px;aspect-ratio:4/5;background:#fff;overflow:hidden;transition:opacity .3s}
+.hh-fan a:hover{opacity:.85}
 .hh-fan img{width:100%;height:100%;object-fit:cover;display:block}
+/* portada en escritorio: título más ancho (menos cortes) y cuadernos más grandes */
+@media(min-width:1024px){.hhero{grid-template-columns:minmax(0,35fr) minmax(0,65fr);position:relative}.hh-txt{position:relative;z-index:2;max-width:none;padding-right:2vw}.hh-txt h2{max-width:none;font-size:clamp(34px,3.3vw,54px)}.hh-stage{height:clamp(520px,84vh,900px);z-index:1}:root:not(.fotos) .hh-stage{margin-left:-10vw}.hh-fan{max-width:760px}.hh-fan a{max-width:360px}}
 @media(max-width:680px){.fotos .stage{height:auto;aspect-ratio:1/1}.fotos .mph{object-fit:cover}}
 .home-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:0 28px}
 .home-hd h1{font-size:clamp(16px,1.4vw,20px);text-transform:uppercase;letter-spacing:.34em;font-weight:600}
@@ -145,7 +158,6 @@ body.fly .top,body.fly .hh-txt,body.fly #v-inicio,body.fly .ship,body.fly footer
 .tax .clear[hidden]{display:none}
 .card2 .dots{display:flex;gap:6px}.card2 .dots i{width:14px;height:14px;display:block;box-shadow:inset 0 0 0 1px var(--tline)}
 .ship-q{display:grid;gap:6px}.ship-q input{flex:1;min-height:44px;padding:0 12px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink)}.ship-q .save{min-height:44px;padding:0 14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-weight:600}
-.adm input.sm{min-height:40px}
 .wa{position:fixed;right:20px;bottom:20px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.18)}
 .wa[hidden]{display:none}.wa svg{width:30px;height:30px;fill:#fff}
 .txt{max-width:760px;display:grid;gap:16px;padding-block:8px clamp(40px,6vw,80px)}
@@ -173,21 +185,10 @@ body.fly .top,body.fly .hh-txt,body.fly #v-inicio,body.fly .ship,body.fly footer
 .gal .th button[aria-current=true]{border-color:var(--ink)}
 .gal .th img{width:100%;height:100%;object-fit:cover;display:block}
 .info{display:grid;gap:18px;align-content:start}
+.mp[hidden]{display:none}
 .mp{min-height:52px;padding:0 22px;border:0;background:#009ee3;color:#fff;font-weight:700;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .mp[aria-disabled=true]{background:var(--bg2);color:var(--mute);cursor:default}
 .stock{font-size:14px;color:var(--mute);margin:0}
-.adm{padding-block:clamp(24px,3vw,44px) clamp(40px,6vw,80px);display:grid;gap:18px}
-.adm table{width:100%;border-collapse:collapse;font-size:15px}
-.adm th,.adm td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
-.adm th{font-size:13px;color:var(--mute);font-weight:600}
-.adm tr.grp td{background:var(--bg2);border-top:2px solid var(--ink)}
-.adm td.name{display:flex;gap:10px;align-items:center;min-width:200px}
-.adm td.name img{width:40px;height:40px;object-fit:cover;background:#fff;flex:none}
-.adm input{width:100%;min-height:44px;padding:0 10px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink)}
-.adm input.bad{border-color:#d0342c}
-.adm .save{min-height:44px;padding:0 14px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-weight:600}
-.adm .save:disabled{opacity:.35;cursor:default}
-.adm .msg{font-size:13px;color:var(--mute)}
 .banner{padding:12px 14px;border:1px solid var(--line);background:var(--bg2);font-size:15px;margin:0}
 .drawer li .pay{font-size:13px;color:#009ee3;font-weight:600}
 .stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
@@ -275,7 +276,6 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
  .tax{position:relative;top:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
  .tax>p{grid-column:1/-1}
  .gal{position:relative;top:0}
- .adm .scroll table{min-width:760px}
  .car figure{padding:8px}
 }
 @media(max-width:960px) and (min-width:681px){.hero{grid-template-columns:minmax(0,1fr) clamp(300px,42vw,420px)}.panel{padding:20px}}
@@ -290,13 +290,75 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
  nav ul{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* en modo claro el fondo blanco de las fotos se funde con el papel: sin recuadros blancos */
+.light .hh-fan a,.light .card2 .ph,.light .gal .big,.light .gal .th button,.light .strip button.t,.light .res img,.light.fotos #stage{background:transparent}
+.light .hh-fan img,.light .card2 .ph img,.light .gal .big img,.light .gal .th img,.light .strip button.t img,.light .mph,.light .res img{mix-blend-mode:multiply}
+.sizes[hidden]{display:none}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th{width:34%;text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:10px 12px 10px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+.spec td{padding:10px 0;border-bottom:1px solid var(--line)}
+#wOut{width:100%;min-height:200px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.certs{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.certs li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.certs .mk{width:64px;height:64px;display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;font-weight:700;font-size:15px}
+.certs img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:6px}
+.certs strong{display:block}
+.txt h2{font-size:clamp(22px,2.2vw,28px);margin-top:12px}
+.guide{display:grid;gap:10px;padding:16px;border:1px solid var(--line);background:var(--bg2)}
+.guide h2{font-size:20px;margin:0}.guide ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}.guide p{margin:0;font-size:15px}
+#admOut{width:100%;min-height:220px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.feat{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;line-height:1.45}
+.feat[hidden],.seals-w[hidden],.cb[hidden]{display:none}
+.feat li::marker{color:var(--mute)}
+.seals-w{display:grid;gap:8px}
+.seals{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.seals li{position:relative}
+.seal{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
+.seal .mk{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid currentColor;border-radius:50%;font-size:10px;font-weight:700;letter-spacing:.03em}
+.seal img{width:44px;height:44px;object-fit:contain;display:block;background:#fff;border-radius:4px}
+.seal .mk:has(img){border:0;border-radius:4px}
+.seal-tip{display:none;position:absolute;left:0;bottom:calc(100% + 8px);z-index:5;width:max-content;max-width:min(260px,70vw);padding:8px 12px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4}
+.seal-tip strong{display:block;font-weight:600}
+.seals li:last-child:not(:first-child) .seal-tip{left:auto;right:0}
+.seal[aria-expanded=true]+.seal-tip{display:block;animation:vfade .2s ease both}
+.seal-d{margin:0;font-size:13px;color:var(--mute)}
+.cb{margin:0;font-size:14px;padding:10px 12px;border:1px dashed var(--line)}
+.tax-t{display:none}
+@media(max-width:960px){
+ .tax{grid-template-columns:minmax(0,1fr)!important}
+ .tax-t{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:600}
+ .tax-t::after{content:"+";font-weight:400;font-size:20px}
+ .tax-t[aria-expanded=true]::after{content:"−"}
+ #tax{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+ .tax:not(.open) #tax{display:none}
+ .tax>p{order:-1}
+}
+@media(max-width:560px){
+ .cat{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ .card2{gap:8px}
+ .card2 .meta{flex-direction:column;align-items:flex-start;gap:2px;padding-top:8px}
+ .card2 strong{font-size:14px}
+ .card2 b{font-size:13px}
+ .home-hd h1{letter-spacing:.2em}
+ .drawer{padding:16px max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) 16px}
+ .wa{right:14px;bottom:max(14px,env(safe-area-inset-bottom,0px))}
+ .gal .th button{width:60px;height:60px}
+}
+/* pantalla de carga: tapa la portada hasta que el 3D o las fotos estén listos */
+.ldr{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;background:var(--bg);transition:opacity .6s cubic-bezier(.4,0,.2,1),visibility .6s}
+.ldr i{width:26px;height:26px;background:#cf2f21;transform:rotate(45deg);animation:ldr 1.4s cubic-bezier(.4,0,.2,1) infinite}
+.ldr span{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);padding-left:.32em}
+.ldr.off{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes ldr{0%,100%{transform:rotate(45deg) scale(.72);opacity:.55}50%{transform:rotate(225deg) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.ldr i{animation:none}}
 </style>
 </head>
 <body>
+<div class="ldr" id="ldr" role="status" aria-label="Cargando la tienda"><i aria-hidden="true"></i><span>Attico</span></div>
 <header class="band top" id="top" style="padding-block:0">
  <nav class="wrap">
   <a class="brand" href="#inicio" aria-label="Attico, cuadernos artesanales"><img class="lg-d" src="logo_light.png" alt="Attico" height="44"><img class="lg-l" src="logo_dark.png" alt="Attico" height="44"></a>
-  <ul><li><a href="#inicio">Tienda</a></li><li><a href="#productos">Productos</a></li><li><a href="#nosotros">Sobre nosotros</a></li><li><a href="#sobre-el-producto">Sobre el producto</a></li></ul>
+  <ul><li><a href="#inicio">Tienda</a></li><li><a href="#productos">Productos</a></li><li><a href="#sobre-el-producto">Sobre el producto</a></li></ul>
   <div class="right"><button class="ico" id="bTheme" type="button" aria-label="Modo oscuro" title="Modo oscuro" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><button class="cart" id="bCart" type="button" aria-label="Abrir el carrito">Carrito <b id="nCart">0</b></button></div>
  </nav>
 </header>
@@ -317,7 +379,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
    <div class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="hq" type="search" placeholder="Buscar por nombre, tamaño o color" aria-label="Buscar productos" autocomplete="off"></div>
   </div>
   <div class="shop">
-   <aside class="tax" aria-label="Filtros"><p class="crumbs">Productos · <span id="nRes"></span></p><div id="tax"></div></aside>
+   <aside class="tax" id="taxBox" aria-label="Filtros"><p class="crumbs">Productos · <span id="nRes"></span></p><button type="button" class="tax-t" id="taxT" aria-expanded="false" aria-controls="tax">Filtrar por línea, tamaño y color</button><div id="tax"></div></aside>
    <div class="cat" id="cat"></div>
   </div>
  </div>
@@ -329,6 +391,10 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
    <p class="crumbs"><a href="#inicio">Tienda</a> / <span id="ppKind"></span></p>
    <h1 id="ppName"></h1>
    <p class="pricebig" id="ppPrice"></p>
+   <p class="lede" id="ppLede"></p>
+   <ul class="feat" id="ppFeat" hidden></ul>
+   <div class="seals-w" id="ppSeals" hidden></div>
+   <p class="cb" id="ppCb" hidden></p>
    <fieldset id="ppVar"></fieldset>
    <p class="stock" id="ppStock"></p>
    <div class="buyrow"><div class="qty"><button type="button" id="ppMinus" aria-label="Uno menos">−</button><span id="ppQ">1</span><button type="button" id="ppPlus" aria-label="Uno más">+</button></div><button class="cta" id="ppAdd" type="button">Agregar al carrito</button></div>
@@ -336,61 +402,31 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
    <p class="note" id="ppNote"></p>
    <button class="real" id="ppPhotos" type="button" style="margin-left:0;justify-self:start">Ver fotos reales</button>
    <div class="ship-q"><label class="note" for="shPp">Calcular envío a sucursal</label><div class="row" style="flex-wrap:nowrap"><input id="shPp" type="text" inputmode="text" autocomplete="postal-code" placeholder="Código postal" maxlength="8"><button type="button" class="save" data-ship="shPp">Calcular</button></div><p class="note" id="shPpR" aria-live="polite"></p></div>
+   <div class="sizes" id="ppSpecs" hidden></div>
   </div>
- </div>
-</section>
-<section class="view band" id="v-nosotros">
- <div class="wrap txt">
-  <p class="crumbs"><a href="#inicio">Tienda</a> / Sobre nosotros</p>
-  <h1>Sobre nosotros</h1>
-  <p>Attico hace cuadernos artesanales.</p>
-  <p class="banner">Este texto queda para que lo completes con la historia de la marca.</p>
  </div>
 </section>
 <section class="view band" id="v-sobre">
  <div class="wrap txt">
   <p class="crumbs"><a href="#inicio">Tienda</a> / Sobre el producto</p>
   <h1>Sobre el producto</h1>
+  <p>Cuadernos y libretas artesanales, hechos a mano en Mendoza.</p>
   <ul>
-   <li>Cuadernos Attico de tapa dura de símil cuero en negro o rojo, con un rombo hundido al frente y elástico al tono.</li>
-   <li>Línea Clásico, cosida y con lomo recto, y línea Anillado, con doble aro metálico.</li>
-   <li>Tamaños A4, A5, A5-H, A6 y A6-H. El A6 vertical lleva una solapa con muesca en V en lugar del rombo.</li>
-   <li>Hojas lisas, rayadas, punteadas o cuadriculadas, y esquineros metálicos opcionales.</li>
-   <li>Libretas cosidas A4 y A6 en negro o roja, y el pack Krafterpack A6.</li>
+   <li><strong>Attico Clásico:</strong> encuadernación cosida y tapa dura forrada con vinilo mate, en negro o rojo. Se abre a 180º.</li>
+   <li><strong>Attico Anillado:</strong> doble alambre metálico negro y tapa dura forrada con vinilo mate. Se abre a 360º.</li>
+   <li><strong>Libretas:</strong> costura expuesta, tapa blanda y rombo calado en tapa y contratapa.</li>
+   <li><strong>Krafterpack:</strong> set de 2 libretas A6 de papel de caña de azúcar.</li>
+   <li>Cinta marcapáginas, cierre elástico y sobre interior para guardar papeles en los cuadernos. Esquinas metálicas opcionales.</li>
+   <li>Papel de 80 g de tono ahuesado, que no cansa la vista.</li>
+  </ul>
+  <h2>Materiales certificados</h2>
+  <p>Compramos el papel y el cartón con certificación, así que cada cuaderno se fabrica con materiales certificados.</p>
+  <ul class="certs">
+   <li><img src="sellos/fsc.png" alt="FSC"><span><strong>FSC</strong>Papel y cartón con certificación FSC, que garantiza la gestión forestal responsable. En todos los productos.</span></li>
+   <li><span class="mk">ECF</span><span><strong>ECF · Libre de Cloro Elemental</strong>El papel ahuesado de los cuadernos Attico y de las libretas A4 y A5 se blanquea sin cloro elemental.</span></li>
+   <li><span class="mk">TCF</span><span><strong>TCF · Totalmente Libre de Cloro</strong>El papel ecológico de caña de azúcar de la libreta A6 y el Krafterpack es totalmente libre de cloro.</span></li>
   </ul>
   <p><a href="#productos">Ver los productos</a></p>
- </div>
-</section>
-<section class="view band" id="v-admin">
- <div class="wrap adm">
-  <h1>Administrar productos</h1>
-  <p class="banner" id="admState">Conectando con la base de datos…</p>
-  <div id="admBody" hidden>
-  <p class="note">Cargá el precio en pesos, el stock y el link de pago de Mercado Pago de cada producto. Solo vos y quien tenga permiso de editor pueden guardar. El link tiene que empezar con https:// y ser de mercadopago.com, mercadopago.com.ar o mpago.la.</p>
-  <fieldset style="display:grid;gap:10px;max-width:640px"><legend style="font-size:18px">Botón de WhatsApp</legend>
-   <label class="note" for="admWa">Número con código de país, sin espacios ni signos. Si lo dejás vacío, el botón no aparece.</label>
-   <input id="admWa" type="tel" inputmode="numeric" placeholder="Por ejemplo 54 9 261 …">
-   <label class="note" for="admWaMsg">Mensaje inicial (opcional)</label>
-   <input id="admWaMsg" type="text" maxlength="200" placeholder="Hola, tengo una consulta sobre los cuadernos">
-   <div class="row" style="justify-content:flex-start"><button class="save" id="admWaSave" type="button">Guardar WhatsApp</button><span class="msg" id="admWaMsg2"></span></div>
-  </fieldset>
-  <fieldset style="display:grid;gap:10px;max-width:640px"><legend style="font-size:18px">Cobro del carrito con Mercado Pago</legend>
-   <label class="note" for="admCo">Dirección del servidor de cobro (por ejemplo https://tu-proyecto.vercel.app/api/checkout). Las credenciales nunca se cargan acá: van en el servidor.</label>
-   <input id="admCo" type="url" placeholder="https://…/api/checkout">
-   <div class="row" style="justify-content:flex-start"><button class="save" id="admCoSave" type="button">Guardar dirección</button><span class="msg" id="admCoMsg"></span></div>
-  </fieldset>
-  <fieldset style="display:grid;gap:10px;max-width:640px"><legend style="font-size:18px">Cotización de envío en vivo</legend>
-   <label class="note" for="admSh">Dirección del servidor de envíos (por ejemplo https://tu-proyecto.vercel.app/api/envio). Si está cargada, el cotizador suma un link a la tarifa en vivo de Correo Argentino. La tabla de abajo sigue como respaldo.</label>
-   <input id="admSh" type="url" placeholder="https://…/api/envio">
-   <div class="row" style="justify-content:flex-start"><button class="save" id="admShSave" type="button">Guardar dirección</button><span class="msg" id="admShMsg"></span></div>
-  </fieldset>
-  <fieldset style="display:grid;gap:10px"><legend style="font-size:18px">Envíos a sucursal por zona</legend>
-   <p class="note">Cada zona va por rango de código postal (los 4 números). Cargá el precio de envío a sucursal y los días estimados. Los valores salen de tu tarifa con el correo que uses.</p>
-   <div class="scroll"><table><thead><tr><th>Zona</th><th style="width:110px">CP desde</th><th style="width:110px">CP hasta</th><th style="width:130px">Precio ($)</th><th style="width:110px">Días</th><th></th></tr></thead><tbody id="zRows"></tbody></table></div>
-   <div class="row" style="justify-content:flex-start"><button class="save" id="zAdd" type="button" style="background:none;color:var(--ink)">Agregar zona</button><button class="save" id="zSave" type="button">Guardar zonas</button><span class="msg" id="zMsg"></span></div>
-  </fieldset>
-  <div class="scroll"><table><thead><tr><th>Producto</th><th style="width:130px">Precio ($)</th><th style="width:100px">Stock</th><th>Link de Mercado Pago / Etiqueta</th><th></th></tr></thead><tbody id="admRows"></tbody></table></div>
-  </div>
  </div>
 </section>
 <section class="hero" id="configurar">
@@ -420,9 +456,12 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
   <h1 id="pName"></h1>
   <p class="pricebig" id="pPrice"></p>
   <p class="lede" id="pLede"></p>
+  <ul class="feat" id="pFeat" hidden></ul>
+  <div class="seals-w" id="pSeals" hidden></div>
   <div id="opts" style="display:grid;gap:22px"></div>
   <div class="buy">
    <p class="sum" id="sum"></p>
+   <p class="cb" id="pCb" hidden></p>
    <div class="buyrow">
     <div class="qty"><button type="button" id="qMinus" aria-label="Uno menos">−</button><span id="qN">1</span><button type="button" id="qPlus" aria-label="Uno más">+</button></div>
     <button class="cta" id="cta" type="button">Agregar al carrito</button>
@@ -431,6 +470,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
    <p class="note" id="cNote"></p>
    <div class="ship-q"><label class="note" for="shC">Calcular envío a sucursal</label><div class="row" style="flex-wrap:nowrap"><input id="shC" type="text" inputmode="text" autocomplete="postal-code" placeholder="Código postal" maxlength="8"><button type="button" class="save" data-ship="shC">Calcular</button></div><p class="note" id="shCR" aria-live="polite"></p></div>
   </div>
+  <div class="sizes" id="pSpecs" hidden></div>
   <div class="sizes" id="medidas">
    <h2>Tamaños y medidas</h2>
    <p class="note">Medida de la hoja según el formato estándar. La tapa es unos milímetros más grande que la hoja.</p>
@@ -441,13 +481,14 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
 <section class="band ship" id="envios">
  <div class="wrap"><p>Envíos a todo el país,<span>a sucursal</span></p></div>
 </section>
-<footer class="band"><span>Attico · cuadernos artesanales</span><span>Prototipo de tienda</span></footer>
+<footer class="band"><span>Attico · cuadernos artesanales hechos a mano en Mendoza</span><span><a href="#sobre-el-producto">Sobre el producto</a></span></footer>
 </main>
 <aside class="drawer" id="drawer" aria-label="Carrito">
  <header><h2>Tu carrito</h2><button class="x" id="bClose" type="button" aria-label="Cerrar el carrito">✕</button></header>
  <ul id="cartList"></ul>
  <a class="mp" id="payAll" aria-disabled="true" style="margin-top:12px">Pagar todo con Mercado Pago</a>
  <div class="ship-q"><label class="note" for="shK">Calcular envío a sucursal</label><div class="row" style="flex-wrap:nowrap"><input id="shK" type="text" inputmode="text" autocomplete="postal-code" placeholder="Código postal" maxlength="8"><button type="button" class="save" data-ship="shK">Calcular</button></div><p class="note" id="shKR" aria-live="polite"></p></div>
+ <p class="cb" id="cartCb" hidden style="margin-top:12px"></p>
  <p class="note" id="payNote"></p>
 </aside>
 <div class="scrim" id="scrim" aria-hidden="true"></div>
@@ -471,9 +512,73 @@ if(!window.ATTICO_FOTOS)document.write('<script src="three-attico.min.js"><\/scr
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- producto: variantes por datos ---------- */
+/* ---------- AJUSTES DE LA TIENDA: están en tienda.js (lo arma el portal de gestión, que vive aparte, en el servidor) ---------- */
+const TIENDA=Object.assign({whatsapp:'',whatsappMensaje:'',cobro:'',envioServidor:'',zonas:[],productos:{},etiquetas:{},esquinas:{precio:5000,en:['attico-clasico-a4','attico-clasico-a5']},cashback:{activo:false,porcentaje:10,minimo:0,validezDias:0}},window.TIENDA||{});
+/* esquinas metálicas: suman su precio en la ficha y en el carrito, solo en los cuadernos que las ofrecen */
+const ESQ=()=>Math.max(0,Number((TIENDA.esquinas||{}).precio)||0);
+const esqOk=st=>((TIENDA.esquinas||{}).en||[]).includes(cardKey(st));
+const extraDe=s=>s&&s.corners==='con'&&s.format&&esqOk(s)?ESQ():0;
+const precioLinea=l=>{const c=byId(l.id);return c&&c.price!=null?c.price+extraDe(l.s):null};
+/* sellos de los productos. logo: ruta a un archivo oficial (por ejemplo 'sellos/fsc.svg'); vacío = se muestra la sigla */
+const SEALS={
+ fsc:{nombre:'FSC',etiqueta:'Certificación FSC',detalle:'Papel y cartón con certificación FSC, que garantiza la gestión forestal responsable.',logo:'sellos/fsc.png'},
+ ecf:{nombre:'ECF',etiqueta:'Libre de cloro elemental',detalle:'Producto ECF: papel blanqueado sin cloro elemental.',logo:''},
+ tcf:{nombre:'TCF',etiqueta:'Totalmente libre de cloro',detalle:'Producto TCF: papel totalmente libre de cloro.',logo:''}
+};
+/* fichas de producto: arriba una descripción corta y lo que distingue al producto; abajo la ficha técnica ordenada.
+   Los textos salen de los que escribió la marca, sin repetir datos entre la descripción y la ficha. */
+const INCLUYE='Cinta marcapáginas, cierre elástico en las tapas y sobre interior para guardar papeles';
+const PAPEL_AH='Tono ahuesado (no cansa la vista)',PAPEL_CA='Beige clarito (no cansa la vista), papel ecológico 100% caña de azúcar';
+const CERT_ECF='FSC (papel y cartón) · ECF (libre de cloro elemental)',CERT_TCF='FSC (papel) · TCF (totalmente libre de cloro)';
+const cuad=(tipo,resumen,med,esp,peso,extra)=>({sellos:['fsc','ecf'],tipo,resumen,destacados:extra.dest||[],specs:[
+ ['Formato',med[0]],['Medidas',med[1]],['Espesor',esp],['Peso',peso],
+ ['Hojas',extra.hojas||'100 hojas de 80 g'],['Papel',PAPEL_AH],
+ ['Encuadernación',tipo==='Clásico'?'Cosida, tapa dura':'Anillada, doble alambre metálico negro'],
+ ['Apertura',tipo==='Clásico'?'180º':'360º'],['Tapa','Forrada con vinilo mate'],['Incluye',INCLUYE],
+ ...(extra.adic?[['Adicional',extra.adic]]:[]),['Certificación',CERT_ECF]]});
+const libF=(formato,med,peso,hojas,papel,tapa,cert,sellos,resumen)=>({sellos,resumen,destacados:[],specs:[
+ ['Formato',formato],['Medidas',med],['Espesor','0,5 cm'],['Peso',peso],['Hojas',hojas],['Papel',papel],
+ ['Encuadernación','Costura expuesta, tapa blanda'],['Tapa',tapa],['Detalles','Rombo calado en tapa y contratapa, cierre elástico en las tapas'],['Certificación',cert]]});
+const ESQ_TXT='Esquinas metálicas: + $ 5.000';
+const INFO={
+ 'attico-clasico-a4':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura.',['A4 vertical','21 × 30 cm'],'1,6 cm','870 g',{adic:ESQ_TXT,dest:['Podés sumarle esquinas metálicas.']}),
+ 'attico-clasico-a5':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura.',['A5 vertical','15 × 21 cm'],'1,6 cm','435 g',{adic:ESQ_TXT,dest:['Podés sumarle esquinas metálicas.']}),
+ 'attico-clasico-a5h':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura y formato apaisado.',['A5 horizontal','21 × 15 cm'],'1,6 cm','435 g',{}),
+ 'attico-anillado-a4':cuad('Anillado','Cuaderno artesanal anillado, de tapa dura, con hojas punteadas.',['A4 vertical','21 × 30 cm'],'1,6 cm','650 g',{hojas:'100 hojas punteadas de 80 g',dest:['Edición única, hasta agotar stock.']}),
+ 'attico-anillado-a5':cuad('Anillado','Cuaderno artesanal anillado, de tapa dura.',['A5 vertical','15 × 21 cm'],'1,7 cm','335 g',{}),
+ 'attico-anillado-a5h':cuad('Anillado','Cuaderno artesanal anillado, de tapa dura y formato apaisado.',['A5 horizontal','21 × 15 cm'],'1,7 cm','335 g',{}),
+ 'libreta-a4':libF('A4 vertical','21 × 30 cm','120 g','50 hojas lisas o punteadas de 80 g',PAPEL_AH,'Papel perlado de 300 g; primera y última hoja de papel negro de 120 g',CERT_ECF.replace('papel y cartón','papel'),['fsc','ecf'],'Libreta artesanal con costura expuesta y tapa blanda.'),
+ 'libreta-a5':libF('A5 vertical','15 × 21 cm','120 g','50 hojas de 80 g',PAPEL_AH,'Papel perlado de 300 g; primera y última hoja de papel negro de 120 g',CERT_ECF.replace('papel y cartón','papel'),['fsc','ecf'],'Libreta artesanal con costura expuesta y tapa blanda.'),
+ 'libreta-a6':libF('A6 vertical','10 × 15 cm','60 g','50 hojas',PAPEL_CA,'Papel mate liso de 300 g; primera y última hoja de papel de 120 g',CERT_TCF,['fsc','tcf'],'Libreta artesanal con costura expuesta, de papel ecológico.'),
+ 'krafterpack':Object.assign(libF('A6 vertical','10 × 15 cm','60 g cada una','50 hojas lisas y 50 a elección: punteadas, rayadas o cuadriculadas',PAPEL_CA,'Papel mate liso o kraft de 300 g; primera y última hoja de papel de 120 g',CERT_TCF,['fsc','tcf'],'Set de 2 libretas artesanales con costura expuesta, de papel ecológico.'),{destacados:['Elegís el tipo de hoja de la segunda libreta.']}),
+ /* listas para cuando haya fotos y se sumen a la tienda */
+ ...Object.fromEntries([['kraft','Papel kraft de 140 g, superficie porosa (no apto para acuarela)'],['white','Papel obra blanco de 150 g, superficie suave (no apto para acuarela)'],['black','Papel negro de 140 g, superficie suave (no apto para acuarela)']].map(([k,p])=>['bitacora-'+k,{sellos:['fsc'],resumen:'Bitácora de dibujo artesanal, cosida y de tapa dura.',destacados:['Rombo semi calado en la tapa y esquinas metálicas.'],specs:[
+  ['Tamaños','A5: 15 × 21 cm, 2 cm, 425 g · A4: 21 × 30 cm, 1,6 cm, 800 g · Cuadrado: 25 × 25 cm, 1,6 cm, 800 g'],['Hojas','60 hojas'],['Papel',p],['Encuadernación','Cosida, tapa dura'],['Apertura','180º'],
+  ['Tapa','Forrada con vinilo negro mate (fácil de limpiar), rombo semi calado'],['Incluye','Esquinas metálicas, '+INCLUYE.charAt(0).toLowerCase()+INCLUYE.slice(1)],['Certificación','FSC (papel y cartón)']]}]))
+};
+const cardKey=st=>('attico-'+st.bind+'-'+st.format).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/-h$/,'h');
+const specRows=i=>i.specs.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
+function fichaInfo(pfx,info,lede){
+ const L=document.getElementById(pfx+'Lede'),F=document.getElementById(pfx+'Feat'),W=document.getElementById(pfx+'Seals'),T=document.getElementById(pfx+'Specs');
+ if(L){L.textContent=info?info.resumen:(lede||'');L.hidden=!L.textContent}
+ const d=info?info.destacados:[];F.innerHTML=d.map(x=>`<li>${esc(x)}</li>`).join('');F.hidden=!d.length;
+ if(T){T.innerHTML=info?`<h2>Ficha técnica</h2><table class="spec"><tbody>${specRows(info)}</tbody></table>`:'';T.hidden=!info}
+ const ss=(info&&info.sellos||[]).filter(k=>SEALS[k]);
+ W.innerHTML=ss.length?`<ul class="seals" aria-label="Sellos">${ss.map(k=>{const s=SEALS[k];return`<li><button type="button" class="seal" data-seal="${k}" aria-expanded="false" aria-label="${esc(s.etiqueta||s.nombre)}" aria-describedby="${pfx}tip-${k}"><span class="mk">${s.logo?`<img src="${esc(s.logo)}" alt="">`:esc(s.nombre)}</span></button><span class="seal-tip" id="${pfx}tip-${k}" role="tooltip"><strong>${esc(s.etiqueta||s.nombre)}</strong>${esc(s.detalle)}</span></li>`}).join('')}</ul><p class="seal-d" aria-live="polite">Tocá un sello para ver qué significa.</p>`:'';
+ W.hidden=!ss.length;
+}
+function cbNote(el,monto,esCarrito){
+ const c=TIENDA.cashback;if(!el)return;
+ if(!c||!c.activo||!(c.porcentaje>0)){el.hidden=true;return}
+ const min=c.minimo>0?c.minimo:0,pesos=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+ if(esCarrito&&!monto){el.hidden=true;return}
+ el.textContent=monto&&monto>=min?`Con esta compra sumás ${pesos(monto*c.porcentaje/100)} de descuento para tu próxima compra (${c.porcentaje}%).`
+  :`Cashback: comprando desde ${pesos(min)} te devolvemos el ${c.porcentaje}% como descuento para tu próxima compra${c.validezDias?`, válido por ${c.validezDias} días`:''}.`;
+ el.hidden=false;
+}
 const PRODUCT={
  brand:'Attico',
- lede:'Tapa dura de símil cuero con lomo recto, un rombo hundido al tono y guardas de color. Elegí la línea, el formato y el color, abrilo y miralo de cerca.',
+ lede:'Tapa dura forrada con vinilo mate, con un rombo hundido al tono. Elegí la línea, el formato y el color, abrilo y miralo de cerca.',
  price:null,
  options:[
   {id:'bind',label:'Línea',kind:'seg',values:[['Clásico','Clásico'],['Anillado','Anillado']]},
@@ -505,7 +610,7 @@ $('opts').innerHTML=PRODUCT.options.map(o=>o.kind==='color'
  ?`<fieldset><legend>${esc(o.label)} <span id="n-${o.id}"></span></legend><div class="sw" data-o="${o.id}">${o.values.map(([v,n,h])=>`<button type="button" data-v="${esc(v)}" aria-label="${esc(n)}" title="${esc(n)}"><i style="background:${esc(h)}"></i></button>`).join('')}</div></fieldset>`
  :`<fieldset><legend>${esc(o.label)}</legend><div class="seg" data-o="${o.id}"${o.cols?` style="grid-auto-flow:row;grid-template-columns:repeat(${o.cols},minmax(0,1fr))"`:''}>${o.values.map(([v,n])=>`<button type="button" data-v="${esc(v)}">${o.icon?`<span class="${o.icon} ${esc(v)}"></span>`:''}${esc(n)}</button>`).join('')}</div></fieldset>`).join('');
 $('opts').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;set(b.parentElement.dataset.o,b.dataset.v)});
-function set(k,v){const prev=S[k];S[k]=v;const av=PRODUCT.avail(S);let full=false;if(!av.includes(S.color)){S.color=av[0];full=true}syncUI();if(window.__apply3d&&prev!==v)window.__apply3d(full?undefined:k)}
+function set(k,v){const prev=S[k];S[k]=v;const av=PRODUCT.avail(S);let full=false;if(!av.includes(S.color)){S.color=av[0];full=true}if(S.corners==='con'&&!esqOk(S)){S.corners='sin';full=true}syncUI();if(window.__apply3d&&prev!==v)window.__apply3d(full?undefined:k)}
 
 function summary(st){return `${PRODUCT.code(st)}, hojas ${label('sheet',st.sheet).toLowerCase()}${st.corners==='con'?', con esquineros':''}`}
 function accent(){return S.color==='Rojo'?'#df0f1c':light?'#141414':'#ece7dc'}
@@ -517,7 +622,9 @@ function syncUI(){
   if(o.kind==='color')$('n-'+o.id).textContent=label(o.id,S[o.id]);
  }
  $('pName').textContent=PRODUCT.title(S);
- {const it=curItem();$('pPrice').innerHTML=esc(money(it&&it.price))+(it&&it.stock===0?'<small>Sin stock</small>':'');mpBtn($('cMp'),it);}
+ fichaInfo('p',INFO[cardKey(S)],PRODUCT.lede);cbNote($('pCb'),curItem()&&curItem().price!=null?curItem().price+extraDe(S):null);
+ {const it=curItem(),ex=extraDe(S),pr=it&&it.price!=null?it.price+ex:null;$('pPrice').innerHTML=esc(money(pr))+(it&&it.stock===0?'<small>Sin stock</small>':ex&&pr!=null?`<small>Incluye esquinas metálicas (+ ${esc(money(ex))})</small>`:'');mpBtn($('cMp'),it,ex);
+ const cb=document.querySelector('[data-o="corners"] button[data-v="con"]');if(cb){const ok=esqOk(S);cb.disabled=!ok;cb.title=ok?'':'Las esquinas metálicas se ofrecen en el Clásico A4 y A5';cb.textContent=ok&&ESQ()?'Con esquineros (+ '+money(ESQ())+')':'Con esquineros'}}
  strip();sizes();
  const r=document.documentElement.style,acc=accent();r.setProperty('--acc',acc);
  const [R,G,B]=[1,3,5].map(i=>parseInt(acc.slice(i,i+2),16)/255);
@@ -525,8 +632,9 @@ function syncUI(){
  $('sum').textContent='Tu cuaderno: '+summary(S)+'.';
  $('qN').textContent=qty;
  $('nCart').textContent=cart.reduce((a,i)=>a+i.q,0);
+ cbNote($('cartCb'),cart.reduce((a,i)=>{const p=precioLinea(i);return p!=null?a+p*i.q:a},0),true);
  if(typeof payAll==='function'&&typeof CFG!=='undefined')try{payAll()}catch(e){}
- $('cartList').innerHTML=cart.length?cart.map((it,i)=>{const c=byId(it.id);if(!c)return'';const u=mpOk(c.mp);return`<li><img class="thumb" src="${esc(img(c.id))}" alt="" style="object-fit:cover;background:#fff"><span><strong>${esc(c.name)} × ${it.q}</strong>${it.s?esc('Hojas '+label('sheet',it.s.sheet).toLowerCase()+(it.s.corners==='con'?', con esquineros':'')):''}<br>${esc(money(c.price))}${u?` · <a class="pay" href="${esc(u)}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`:''}</span><button class="x" type="button" data-rm="${i}" aria-label="Quitar">✕</button></li>`}).join(''):'<li class="empty" style="display:block;border:0">Todavía no agregaste nada.</li>';
+ $('cartList').innerHTML=cart.length?cart.map((it,i)=>{const c=byId(it.id);if(!c)return'';const u=mpOk(extraDe(it.s)?c.mpEsq:c.mp);return`<li><img class="thumb" src="${esc(img(c.id))}" alt="" style="object-fit:cover;background:#fff"><span><strong>${esc(c.name)} × ${it.q}</strong>${it.s?esc('Hojas '+label('sheet',it.s.sheet).toLowerCase()+(it.s.corners==='con'?', con esquineros':'')):''}<br>${esc(money(precioLinea(it)))}${u?` · <a class="pay" href="${esc(u)}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`:''}</span><button class="x" type="button" data-rm="${i}" aria-label="Quitar">✕</button></li>`}).join(''):'<li class="empty" style="display:block;border:0">Todavía no agregaste nada.</li>';
 }
 /* ---------- catálogo de la carpeta de Drive ----------
    Variantes (CATALOG): cada color de cada producto, con precio, stock y link de Mercado Pago propios.
@@ -546,12 +654,16 @@ CATALOG.push(lib('A4','Negro',['libreta-detalle-solapa']),lib('A4','Rojo',['libr
 CARDS.push({id:'libreta-a4',name:'Libreta A4',line:'Libretas',size:'A4',kind:'Libreta cosida',variants:['libreta-a4-negro','libreta-a4-roja']},
  {id:'libreta-a6',name:'Libreta A6',line:'Libretas',size:'A6',kind:'Libreta cosida',variants:['libreta-a6-negro','libreta-a6-roja']},
  {id:'krafterpack',name:'Krafterpack A6',line:'Krafterpack',size:'A6',kind:'Pack de libretas kraft',variants:['krafterpack-a6']});
-const TAGS={},CFG={wa:'',waMsg:'',checkout:'',ship:''};let ZONES=[];
+const TAGS={},CFG={wa:TIENDA.whatsapp,waMsg:TIENDA.whatsappMensaje,checkout:TIENDA.cobro,ship:TIENDA.envioServidor};let ZONES=TIENDA.zonas.map(z=>({...z}));
+const OCULTOS=new Set(Array.isArray(TIENDA.ocultos)?TIENDA.ocultos:[]);
 const NOPH={'attico-anillado-a4-negro':'attico-anillado-a5-negro'}; // variantes sin foto propia en Drive
 const img=id=>'fotos/'+(NOPH[id]||id)+'.jpg';
-const money=p=>p==null?'$ 00.000':'$ '+Number(p).toLocaleString('es-AR');
+const money=p=>p==null?'Precio a consultar':'$ '+Number(p).toLocaleString('es-AR');
 const byId=id=>CATALOG.find(i=>i.id===id);
 const cardOf=id=>CARDS.find(c=>c.id===id);
+/* precios, stock, links de pago y etiquetas cargados en tienda.js */
+for(const [id,d] of Object.entries(TIENDA.productos||{})){const it=byId(id);if(!it||!d)continue;if(typeof d.precio==='number'&&d.precio>=0)it.price=d.precio;if(Number.isInteger(d.stock)&&d.stock>=0)it.stock=d.stock;if(typeof d.mp==='string'&&d.mp)it.mp=d.mp;if(typeof d.mpEsq==='string'&&d.mpEsq)it.mpEsq=d.mpEsq}
+for(const [id,t] of Object.entries(TIENDA.etiquetas||{}))if(typeof t==='string')TAGS[id]=t.slice(0,24);
 const colorName=v=>v.color==null?'':(v.card.startsWith('libreta')&&v.color==='Rojo'?'Roja':v.color);
 const curItem=()=>CATALOG.find(i=>i.st&&i.st.bind===S.bind&&i.st.format===S.format&&i.st.color===S.color);
 // fotos reales: solo las de la combinación exacta que se está mirando (línea, tamaño y color), nunca de otro modelo
@@ -588,9 +700,9 @@ $('mClose').addEventListener('click',closePhotos);
 addEventListener('keydown',e=>{if($('modal').hidden)return;if(e.key==='Escape')closePhotos();else if(e.key==='ArrowRight')go(mIdx+1);else if(e.key==='ArrowLeft')go(mIdx-1)});
 /* buscador del panel 3D: lleva a la tarjeta */
 const cardHay=c=>fold(c.name+' '+c.kind+' '+c.line+' '+c.variants.map(v=>colorName(byId(v))).join(' '));
-function cardPrice(c){const ps=c.variants.map(v=>byId(v).price).filter(p=>p!=null);if(!ps.length)return'$ 00.000';const m=Math.min(...ps);return(ps.length<c.variants.length||Math.max(...ps)!==m?'Desde ':'')+money(m)}
+function cardPrice(c){const ps=c.variants.map(v=>byId(v).price).filter(p=>p!=null);if(!ps.length)return'Consultar';const m=Math.min(...ps);return(ps.length<c.variants.length||Math.max(...ps)!==m?'Desde ':'')+money(m)}
 function find(){
- const w=fold($('q').value.trim()).split(/\s+/).filter(Boolean),hit=CARDS.filter(c=>w.every(x=>cardHay(c).includes(x)));
+ const w=fold($('q').value.trim()).split(/\s+/).filter(Boolean),hit=CARDS.filter(c=>!OCULTOS.has(c.id)&&w.every(x=>cardHay(c).includes(x)));
  $('res').innerHTML=hit.length?hit.map(c=>`<li><button type="button" data-id="${esc(c.id)}"><img src="${esc(img(c.variants[0]))}" alt="" loading="lazy"><span><strong>${esc(c.name)}</strong><small>${esc(c.kind)}</small></span><em>${esc(cardPrice(c))}</em></button></li>`).join(''):'<li class="none">No hay productos con esas palabras.</li>';
  $('res').hidden=false;
 }
@@ -600,22 +712,25 @@ document.addEventListener('click',e=>{if(!e.target.closest('.find'))$('res').hid
 $('res').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;$('res').hidden=true;$('q').value='';location.hash=b.dataset.id});
 /* ---------- tienda: rutas, catálogo, fichas, carrito y administrador ---------- */
 const mpOk=u=>{try{const x=new URL(u);return x.protocol==='https:'&&/(^|\.)(mercadopago\.com(\.ar)?|mpago\.la|mpago\.li)$/.test(x.hostname)?x.href:null}catch(e){return null}};
-function mpBtn(a,it){const u=it&&mpOk(it.mp),out=it&&it.stock===0;
+function mpBtn(a,it,ex){const u=it&&mpOk(ex?it.mpEsq:it.mp),out=it&&it.stock===0;
  if(u&&!out){a.href=u;a.target='_blank';a.rel='noopener';a.setAttribute('aria-disabled','false');a.textContent='Comprar con Mercado Pago'}
- else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent=out?'Sin stock':'Pago con Mercado Pago a cargar'}
- const n=a.id==='cMp'?$('cNote'):$('ppNote');if(n)n.textContent=u?'Te lleva a Mercado Pago para pagar este producto.':'El link de pago de este producto todavía no se cargó en el administrador.'}
+ else{const w=String(CFG.wa||'').replace(/\D/g,'');
+  if(!out&&w.length>=8){a.href='https://wa.me/'+w+'?text='+encodeURIComponent('Hola, quiero comprar '+(it?it.name:'un cuaderno Attico')+(ex?' con esquinas metálicas':'')+'.');a.target='_blank';a.rel='noopener';a.setAttribute('aria-disabled','false');a.textContent='Comprar por WhatsApp'}
+  else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent=out?'Sin stock':'Pronto a la venta online'}}
+ const n=a.id==='cMp'?$('cNote'):$('ppNote');if(n)n.textContent=u&&!out?'Te lleva a Mercado Pago para pagar este producto.':''}
 function addCart(id,q,s){const k=id+JSON.stringify(s||{}),f=cart.find(i=>i.id+JSON.stringify(i.s||{})===k);f?f.q+=q:cart.push({id,q,s:s||null});syncUI();toast('Agregado al carrito')}
 /* filtros de la columna lateral */
 const TAX=[['line','Línea',['Attico Clásico','Attico Anillado','Libretas','Krafterpack']],['size','Tamaño',['A4','A5','A5-H','A6','A6-H']],['color','Color',['Negro','Rojo']]];
 const FIL={line:new Set(),size:new Set(),color:new Set()};
 const count=(k,v)=>CARDS.filter(c=>k==='color'?c.variants.some(x=>byId(x).color===v):c[k]===v).length;
 function side(){$('tax').innerHTML=TAX.map(([k,t,vals])=>`<fieldset><legend>${esc(t)}</legend>${vals.map(v=>`<label><input type="checkbox" data-k="${k}" value="${esc(v)}" ${FIL[k].has(v)?'checked':''}><span>${esc(k==='color'&&v==='Rojo'?'Rojo / Roja':v)}</span><small>${count(k,v)}</small></label>`).join('')}</fieldset>`).join('')+`<button type="button" id="taxClear" class="clear" ${[...Object.values(FIL)].some(x=>x.size)?'':'hidden'}>Quitar filtros</button>`}
+$('taxT').addEventListener('click',()=>{const o=!$('taxBox').classList.contains('open');$('taxBox').classList.toggle('open',o);$('taxT').setAttribute('aria-expanded',o)});
 $('tax').addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if(!i)return;i.checked?FIL[i.dataset.k].add(i.value):FIL[i.dataset.k].delete(i.value);home()});
 $('tax').addEventListener('click',e=>{if(e.target.id==='taxClear'){for(const k in FIL)FIL[k].clear();home()}});
 function home(){
  side();
  const w=fold($('hq').value.trim()).split(/\s+/).filter(Boolean);
- const list=CARDS.filter(c=>(!FIL.line.size||FIL.line.has(c.line))&&(!FIL.size.size||FIL.size.has(c.size))&&(!FIL.color.size||c.variants.some(v=>FIL.color.has(byId(v).color)))&&w.every(x=>cardHay(c).includes(x)));
+ const list=CARDS.filter(c=>!OCULTOS.has(c.id)&&(!FIL.line.size||FIL.line.has(c.line))&&(!FIL.size.size||FIL.size.has(c.size))&&(!FIL.color.size||c.variants.some(v=>FIL.color.has(byId(v).color)))&&w.every(x=>cardHay(c).includes(x)));
  $('nRes').textContent=list.length===1?'1 producto':`${list.length} productos`;
  $('cat').innerHTML=list.length?list.map(c=>{const tag=TAGS[c.id],dots=c.variants.map(v=>byId(v)).filter(v=>v.color).map(v=>`<i style="background:${v.color==='Negro'?'#232324':'#ad1f2b'}" title="${esc(colorName(v))}"></i>`).join('');
   return`<a class="card2" href="#${esc(c.id)}"><div class="ph"><img src="${esc(img(c.variants[0]))}" alt="" loading="lazy">${tag?`<span class="tag">${esc(tag)}</span>`:''}</div><div class="meta"><strong>${esc(c.name).replace(/-/g,'\u2011')}</strong><b>${esc(cardPrice(c))}</b></div></a>`}).join(''):'<p class="empty2">No hay productos con esos filtros.</p>';
@@ -629,19 +744,20 @@ function prodPage(c,vid){pc=c;pv=byId(vid&&c.variants.includes(vid)?vid:(pv&&c.v
  $('ppStock').textContent=it.stock==null?'':it.stock===0?'Sin stock':`${it.stock} en stock`;$('ppQ').textContent=ppQ;$('ppAdd').disabled=it.stock===0;
  $('gImg').src=img(ph[ppI]);$('gImg').alt=it.name;
  $('gTh').innerHTML=ph.map((p,k)=>`<button type="button" data-k="${k}" aria-current="${k===ppI}" aria-label="Foto ${k+1}"><img src="${esc(img(p))}" alt="" loading="lazy"></button>`).join('');
+ fichaInfo('pp',INFO[c.id],'');cbNote($('ppCb'),it.price);
  mpBtn($('ppMp'),it);document.title=c.name+' · Attico'}
 $('ppVar').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){ppI=0;prodPage(pc,b.dataset.v)}});
 $('gTh').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){ppI=+b.dataset.k;prodPage(pc,pv.id)}});
 $('gBig').addEventListener('click',()=>openPhotos(pv,ppI));$('ppPhotos').addEventListener('click',()=>openPhotos(pv,0));
 $('ppMinus').addEventListener('click',()=>{ppQ=Math.max(1,ppQ-1);$('ppQ').textContent=ppQ});$('ppPlus').addEventListener('click',()=>{ppQ=Math.min(99,ppQ+1);$('ppQ').textContent=ppQ});
 $('ppAdd').addEventListener('click',()=>{addCart(pv.id,ppQ,null);ppQ=1;$('ppQ').textContent=1});
-const VIEWS={inicio:'inicio',productos:'inicio',nosotros:'nosotros','sobre-el-producto':'sobre',gestion:'admin'};
+const VIEWS={inicio:'inicio',productos:'inicio',nosotros:'sobre','sobre-el-producto':'sobre'};
 function route(){
  const h=location.hash.slice(1),c=cardOf(h),it=byId(h);let v='inicio';const H=window.__heroState||null;
  const st=c&&c.three?{bind:c.name.includes('Anillado')?'Anillado':'Clásico',format:c.size}:it&&it.st?it.st:null;
- if(h==='attico'||st){v='attico';if(st){if(H&&H.on)H.keep=1;const t={...st};if(!t.color)t.color=PRODUCT.avail({...S,...t}).includes(S.color)?S.color:PRODUCT.avail({...S,...t})[0];const ch=['bind','format','color'].some(k=>S[k]!==t[k]);Object.assign(S,t);syncUI();if(ch&&window.__apply3d)window.__apply3d()}document.title=PRODUCT.title(S)+' · Attico'}
+ if(h==='attico'||st){v='attico';if(st){if(H&&H.on)H.keep=1;const t={...st};if(!t.color)t.color=PRODUCT.avail({...S,...t}).includes(S.color)?S.color:PRODUCT.avail({...S,...t})[0];if(S.corners==='con'&&!esqOk({...S,...t}))t.corners='sin';const ch=['bind','format','color','corners'].some(k=>t[k]!==undefined&&S[k]!==t[k]);Object.assign(S,t);syncUI();if(ch&&window.__apply3d)window.__apply3d()}document.title=PRODUCT.title(S)+' · Attico'}
  else if(c||it){v='prod';ppI=0;ppQ=1;prodPage(c||cardOf(it.card),it?it.id:null)}
- else if(VIEWS[h]){v=VIEWS[h];if(v==='inicio')home();if(v==='admin')admin();document.title={inicio:'Attico · Cuadernos Artesanales',nosotros:'Sobre nosotros · Attico',sobre:'Sobre el producto · Attico',admin:'Administrar · Attico'}[v]}
+ else if(VIEWS[h]){v=VIEWS[h];if(v==='inicio')home();document.title={inicio:'Attico · Cuadernos Artesanales',nosotros:'Sobre nosotros · Attico',sobre:'Sobre el producto · Attico',admin:'Administrar · Attico'}[v]}
  else{home();document.title='Attico · Cuadernos Artesanales'}
  document.body.dataset.view=v;
  if(H)window.__hero(v==='inicio');
@@ -649,84 +765,61 @@ function route(){
  document.querySelectorAll('nav ul a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(h||'inicio')||(v==='inicio'&&h==='inicio')?'page':'false'));
 }
 addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const b=e.target.closest('.seal');document.querySelectorAll('.seal[aria-expanded=true]').forEach(x=>{if(x!==b)x.setAttribute('aria-expanded','false')});if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.seal[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'))});
 /* envíos: tabla por zona de código postal, cargada en el administrador */
 function cpNum(v){const m=String(v).toUpperCase().replace(/\s/g,'').match(/\d{4}/);return m?+m[0]:null}
 function quote(id){const out=$(id+'R'),cp=cpNum($(id).value);
  if(cp==null){out.textContent='Escribí un código postal de 4 números, o el CPA (por ejemplo M5500).';return}
- const z=ZONES.find(z=>cp>=z.from&&cp<=z.to),su=coOk(CFG.ship);
- out.textContent=!z||z.price==null?`Para el código postal ${cp} todavía no hay tarifa cargada.${su?'':' Consultanos y te pasamos el costo.'}`:`Envío a sucursal (${z.name||'tu zona'}): ${money(z.price)}${z.days?`, llega en ${z.days} días hábiles aprox.`:''}`;
+ const z=ZONES.find(z=>cp>=z.from&&cp<=z.to&&z.price!=null)||ZONES.find(z=>cp>=z.from&&cp<=z.to),su=coOk(CFG.ship);
+ if(cp<1000||cp>9999){out.textContent='Ese código postal no existe en Argentina. Revisá los 4 números.';return}
+ if(z&&z.price!=null)out.textContent=`Envío a sucursal de Correo Argentino (${z.name||'tu zona'}): ${money(z.price)}${z.days?`. Llega en ${z.days} días hábiles aprox.`:''}`;
+ else{out.textContent=`Enviamos a sucursal de Correo Argentino${z&&z.name?` (${z.name})`:''}. El costo de envío al código postal ${cp} todavía no está cargado en la tienda.`;
+  const n=String(CFG.wa||'').replace(/\D/g,'');if(!su&&n.length>=8){const w=document.createElement('a');w.href='https://wa.me/'+n+'?text='+encodeURIComponent(`Hola, ¿cuánto sale el envío al código postal ${cp}?`);w.target='_blank';w.rel='noopener';w.textContent='Preguntar el costo por WhatsApp';out.append(document.createElement('br'),w)}}
  if(su){let it=id==='shK'?cart.map(i=>[i.id,i.q]):id==='shPp'?(typeof pv!=='undefined'&&pv?[[pv.id,1]]:[]):(()=>{const c=curItem();return c?[[c.id,1]]:[]})();
-  const a=document.createElement('a');a.href=su+(su.includes('?')?'&':'?')+'cp='+cp+'&f=html'+(it.length?'&c='+b64c(it):'');a.target='_blank';a.rel='noopener';a.textContent='Ver la tarifa en vivo de Correo Argentino';
-  out.append(document.createElement('br'),a)}}
+  /* tarifa en vivo desde el servidor de envíos (attico-checkout/api/envio); si no responde, queda la tabla de zonas */
+  const base=su+(su.includes('?')?'&':'?')+'cp='+cp+(it.length?'&c='+b64c(it):''),tabla=out.textContent,n=++quoteN[id]||(quoteN[id]=1);
+  out.textContent='Consultando la tarifa de Correo Argentino…';
+  const ctl=typeof AbortController==='function'?new AbortController():null,tm=setTimeout(()=>ctl&&ctl.abort(),9000);
+  fetch(base,{signal:ctl?ctl.signal:undefined,headers:{Accept:'application/json'}}).then(r=>r.json().then(j=>({ok:r.ok,j}))).then(({ok,j})=>{if(quoteN[id]!==n)return;
+   const ops=ok&&j&&Array.isArray(j.opciones)?j.opciones.filter(o=>o&&Number(o.precio)>=0):[];
+   if(ops.length)out.textContent=ops.map(o=>`${o.nombre}: ${money(Number(o.precio))}${o.dias?` (${o.dias} días hábiles)`:''}`).join(' · ')+(j.fuente==='correo'?'. Tarifa de Correo Argentino.':'.');
+   else out.textContent=tabla}).catch(()=>{if(quoteN[id]!==n)return;out.textContent=tabla;
+   const a=document.createElement('a');a.href=base+'&f=html';a.target='_blank';a.rel='noopener';a.textContent='Ver la tarifa en vivo de Correo Argentino';out.append(document.createElement('br'),a)}).finally(()=>clearTimeout(tm))}}
+const quoteN={};
 function b64c(a){return btoa(unescape(encodeURIComponent(JSON.stringify(a)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ship]');if(b)quote(b.dataset.ship)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.ship-q input'))quote(e.target.id)});
 /* pagar todo el carrito con el servidor de cobro, si está cargado */
 const coOk=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:null}catch(e){return null}};
 function payAll(){const a=$('payAll'),u=coOk(CFG.checkout),ok=u&&cart.length;
- if(ok){const c=b64c(cart.map(i=>[i.id,i.q]));a.href=u+(u.includes('?')?'&':'?')+'c='+c;a.target='_blank';a.rel='noopener';a.setAttribute('aria-disabled','false')}
+ if(ok){const c=b64c(cart.map(i=>extraDe(i.s)?[i.id,i.q,'esq']:[i.id,i.q]));a.href=u+(u.includes('?')?'&':'?')+'c='+c;a.target='_blank';a.rel='noopener';a.setAttribute('aria-disabled','false')}
  else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
- $('payNote').textContent=u?'Te lleva a Mercado Pago para pagar todo el carrito junto.':'El cobro del carrito completo se activa cuando cargues el servidor de cobro en el administrador. Mientras tanto, cada producto tiene su propio link.'}
+ $('payNote').textContent=u?'Te lleva a Mercado Pago para pagar todo el carrito junto.':'Pagá cada producto desde su ficha.';a.hidden=!u}
 /* WhatsApp flotante */
 function wa(){const n=String(CFG.wa||'').replace(/\D/g,''),b=$('wa');if(n.length>=8&&n.length<=15){b.href='https://wa.me/'+n+(CFG.waMsg?'?text='+encodeURIComponent(CFG.waMsg):'');b.hidden=false}else b.hidden=true}
 /* datos de la tienda, guardados en la base del artifact */
-let DB=null,dbState='Conectando con la base de datos…';
+let DB=null,NODB=false,dbState='Conectando con la base de datos…';
 function mergeDoc(id,d){if(!d)return;
- if(id==='tienda-config'){CFG.wa=typeof d.wa==='string'?d.wa:'';CFG.waMsg=typeof d.waMsg==='string'?d.waMsg:'';CFG.checkout=typeof d.checkout==='string'?d.checkout:'';CFG.ship=typeof d.ship==='string'?d.ship:'';return}
- if(id==='tienda-envios'){ZONES=Array.isArray(d.zones)?d.zones.filter(z=>z&&Number.isInteger(z.from)&&Number.isInteger(z.to)).slice(0,60):[];return}
+ if(id==='tienda-config'){for(const k of['wa','waMsg','checkout','ship'])if(typeof d[k]==='string'&&d[k])CFG[k]=d[k];return}
+ if(id==='tienda-envios'){const zs=Array.isArray(d.zones)?d.zones.filter(z=>z&&Number.isInteger(z.from)&&Number.isInteger(z.to)).slice(0,60):[];if(zs.length)ZONES=zs;return}
  if(id.startsWith('card-')){const t=typeof d.tag==='string'?d.tag.slice(0,24):'';TAGS[id.slice(5)]=t;return}
  const it=byId(id);if(!it)return;it.price=typeof d.price==='number'&&d.price>=0?d.price:null;it.stock=Number.isInteger(d.stock)&&d.stock>=0?d.stock:null;it.mp=typeof d.mp==='string'?d.mp:null}
-function refresh(){syncUI();wa();payAll();const v=document.body.dataset.view;if(v==='inicio')home();else if(v==='prod'&&pc)prodPage(pc,pv.id);else if(v==='admin')admin(true)}
+function refresh(){syncUI();wa();payAll();const v=document.body.dataset.view;if(v==='inicio')home();else if(v==='prod'&&pc)prodPage(pc,pv.id)}
 (async()=>{try{
  await new Promise(r=>setTimeout(r,0));
- const t=setTimeout(()=>{if(!DB){dbState='No se pudo abrir la base de datos: abrí la página desde Claude con tu cuenta para cargar precios.';refresh()}},10000);
+ const t=setTimeout(()=>{if(!DB){NODB=true;dbState='No se pudo abrir la base de datos: abrí la página desde Claude con tu cuenta para cargar precios.';refresh()}},10000);
  const db=window.claude&&window.claude.use?await window.claude.use('db'):null;
- if(!db){clearTimeout(t);dbState='La base de datos no está disponible en esta vista: abrí la página desde Claude con tu cuenta para cargar precios.';refresh();return}
+ if(!db){clearTimeout(t);NODB=true;dbState='La base de datos no está disponible en esta vista: abrí la página desde Claude con tu cuenta para cargar precios.';refresh();return}
  DB=db;db.collection('products').onSnapshot(q=>{clearTimeout(t);q.docs.forEach(d=>mergeDoc(d.id,d.data()));dbState='Conectado. Los cambios se guardan para todos los que ven la tienda.';refresh()},e=>{clearTimeout(t);dbState='No se pudieron leer los datos guardados.';refresh()});
-}catch(e){dbState='La base de datos no está disponible.';refresh()}})();
-let admBuilt=false,canAdmin=null;
-(async()=>{try{await new Promise(r=>setTimeout(r,0));const u=window.claude&&window.claude.use?await window.claude.use('user'):null;canAdmin=u?((await u.canEdit())===true||(await u.isOwner())===true):false}catch(e){canAdmin=false}if(document.body.dataset.view==='admin')admin()})();
-function zRow(z){return`<tr><td><input class="sm" data-z="name" maxlength="40" value="${esc(z.name||'')}" aria-label="Nombre de la zona"></td><td><input class="sm" data-z="from" type="number" min="1000" max="9999" value="${z.from??''}" aria-label="Código postal desde"></td><td><input class="sm" data-z="to" type="number" min="1000" max="9999" value="${z.to??''}" aria-label="Código postal hasta"></td><td><input class="sm" data-z="price" type="number" min="0" value="${z.price??''}" placeholder="—" aria-label="Precio"></td><td><input class="sm" data-z="days" maxlength="10" value="${esc(z.days||'')}" placeholder="—" aria-label="Días"></td><td><button type="button" class="x" data-zrm aria-label="Quitar zona">✕</button></td></tr>`}
-$('zAdd').addEventListener('click',()=>$('zRows').insertAdjacentHTML('beforeend',zRow({})));
-$('zRows').addEventListener('click',e=>{const b=e.target.closest('[data-zrm]');if(b)b.closest('tr').remove()});
-$('zSave').addEventListener('click',()=>{if(!DB||canAdmin!==true)return;const zs=[];let bad=false;
- $('zRows').querySelectorAll('tr').forEach(tr=>{const g=k=>tr.querySelector(`[data-z="${k}"]`),from=+g('from').value,to=+g('to').value,pr=g('price').value.trim(),price=pr===''?null:+pr;
-  const ok=Number.isInteger(from)&&Number.isInteger(to)&&from>=1000&&to<=9999&&from<=to&&(price===null||price>=0);g('from').classList.toggle('bad',!ok);g('to').classList.toggle('bad',!ok);if(!ok){bad=true;return}
-  zs.push({name:g('name').value.trim().slice(0,40),from,to,price,days:g('days').value.trim().slice(0,10)})});
- if(bad){$('zMsg').textContent='Revisá los rangos marcados (de 1000 a 9999, desde menor o igual que hasta).';return}
- save($('zSave'),$('zMsg'),'products/tienda-envios',{zones:zs,updated:Date.now()})});
-$('admCoSave').addEventListener('click',()=>{if(!DB||canAdmin!==true)return;const v=$('admCo').value.trim(),ok=v===''||coOk(v);$('admCo').classList.toggle('bad',!ok);if(!ok){$('admCoMsg').textContent='La dirección tiene que empezar con https://';return}
- save($('admCoSave'),$('admCoMsg'),'products/tienda-config',{wa:CFG.wa,waMsg:CFG.waMsg,checkout:v,ship:CFG.ship,updated:Date.now()})});
-$('admShSave').addEventListener('click',()=>{if(!DB||canAdmin!==true)return;const v=$('admSh').value.trim(),ok=v===''||coOk(v);$('admSh').classList.toggle('bad',!ok);if(!ok){$('admShMsg').textContent='La dirección tiene que empezar con https://';return}
- save($('admShSave'),$('admShMsg'),'products/tienda-config',{wa:CFG.wa,waMsg:CFG.waMsg,checkout:CFG.checkout,ship:v,updated:Date.now()})});
-function admin(soft){
- if(canAdmin!==true){$('admBody').hidden=true;$('admState').textContent=canAdmin===null?'Comprobando tus permisos…':'Esta sección es solo para quien administra la tienda.';return}
- $('admBody').hidden=false;
- $('admState').textContent=dbState;
- if(soft&&admBuilt&&document.activeElement&&document.activeElement.closest('.adm'))return;
- admBuilt=true;const dis=DB?'':'disabled';
- $('admWa').value=CFG.wa;$('admWaMsg').value=CFG.waMsg;$('admWaSave').disabled=!DB;$('admCo').value=CFG.checkout;$('admCoSave').disabled=!DB;$('admSh').value=CFG.ship;$('admShSave').disabled=!DB;$('zSave').disabled=!DB;
- $('zRows').innerHTML=ZONES.map(zRow).join('');
- $('admRows').innerHTML=CARDS.map(c=>`<tr class="grp" data-card="${esc(c.id)}"><td colspan="3"><strong>${esc(c.name)}</strong></td><td><input type="text" maxlength="24" data-f="tag" aria-label="Etiqueta de ${esc(c.name)}" value="${esc(TAGS[c.id]||'')}" placeholder="Etiqueta, por ejemplo Oferta o Destacado"></td><td><button class="save" type="button" ${dis}>Guardar</button><div class="msg"></div></td></tr>`+
-  c.variants.map(byId).map(i=>`<tr data-id="${esc(i.id)}"><td class="name"><img src="${esc(img(i.id))}" alt="">${esc(i.color?colorName(i):i.name)}</td><td><input type="number" min="0" step="1" inputmode="numeric" data-f="price" aria-label="Precio de ${esc(i.name)}" value="${i.price==null?'':esc(i.price)}" placeholder="—"></td><td><input type="number" min="0" step="1" inputmode="numeric" data-f="stock" aria-label="Stock de ${esc(i.name)}" value="${i.stock==null?'':esc(i.stock)}" placeholder="—"></td><td><input type="url" data-f="mp" aria-label="Link de Mercado Pago de ${esc(i.name)}" value="${esc(i.mp||'')}" placeholder="https://mpago.la/…"></td><td><button class="save" type="button" ${dis}>Guardar</button><div class="msg"></div></td></tr>`).join('')).join('');
-}
-async function save(btn,msg,path,data){btn.disabled=true;msg.textContent='Guardando…';try{await DB.doc(path).set(data);msg.textContent='Guardado'}catch(err){msg.textContent='No se pudo guardar: hace falta ser editor de esta página.'}btn.disabled=false}
-$('admRows').addEventListener('click',e=>{const b=e.target.closest('.save');if(!b||!DB||canAdmin!==true)return;const tr=b.closest('tr'),f=k=>tr.querySelector(`[data-f="${k}"]`),msg=tr.querySelector('.msg');
- if(tr.dataset.card){save(b,msg,'products/card-'+tr.dataset.card,{tag:f('tag').value.trim().slice(0,24),updated:Date.now()});return}
- const pr=f('price').value.trim(),st=f('stock').value.trim(),mp=f('mp').value.trim();
- const price=pr===''?null:Number(pr),stock=st===''?null:Number(st);
- f('price').classList.toggle('bad',price!==null&&!(price>=0));f('stock').classList.toggle('bad',stock!==null&&!(Number.isInteger(stock)&&stock>=0));f('mp').classList.toggle('bad',mp!==''&&!mpOk(mp));
- if(tr.querySelector('.bad')){msg.textContent='Revisá el campo marcado.';return}
- save(b,msg,'products/'+tr.dataset.id,{price,stock,mp:mp||null,updated:Date.now()})});
-$('admWaSave').addEventListener('click',()=>{if(!DB)return;const n=$('admWa').value.replace(/\D/g,'');const bad=n!==''&&(n.length<8||n.length>15);$('admWa').classList.toggle('bad',bad);if(bad){$('admWaMsg2').textContent='Escribí el número con código de país, por ejemplo 54 9 261 …';return}
- save($('admWaSave'),$('admWaMsg2'),'products/tienda-config',{wa:n,waMsg:$('admWaMsg').value.trim().slice(0,200),checkout:CFG.checkout,ship:CFG.ship,updated:Date.now()})});
+}catch(e){NODB=true;dbState='La base de datos no está disponible.';refresh()}})();
 /* medidas */
 const SIZES={'A4':[210,297],'A5':[148,210],'A5-H':[210,148],'A6':[105,148],'A6-H':[148,105]};
-function sizes(){$('sizeRows').innerHTML=Object.entries(SIZES).map(([f,[w,h]])=>`<tr class="${f===S.format?'on':''}"><td>${f}</td><td>${w} × ${h}</td><td>${w>h?'Horizontal':'Vertical'}</td><td><span class="bar" style="width:${Math.round(w*h/(210*297)*100)}%"></span></td></tr>`).join('')}
+function sizes(){$('medidas').hidden=!!INFO[cardKey(S)];$('sizeRows').innerHTML=Object.entries(SIZES).map(([f,[w,h]])=>`<tr class="${f===S.format?'on':''}"><td>${f}</td><td>${w} × ${h}</td><td>${w>h?'Horizontal':'Vertical'}</td><td><span class="bar" style="width:${Math.round(w*h/(210*297)*100)}%"></span></td></tr>`).join('')}
 let tT;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600)};
 $('qMinus').addEventListener('click',()=>{qty=Math.max(1,qty-1);syncUI()});
 $('qPlus').addEventListener('click',()=>{qty=Math.min(99,qty+1);syncUI()});
-$('cta').addEventListener('click',()=>{const it=curItem();if(!it)return;addCart(it.id,qty,{sheet:S.sheet,corners:S.corners});qty=1;syncUI()});
+$('cta').addEventListener('click',()=>{const it=curItem();if(!it)return;addCart(it.id,qty,{sheet:S.sheet,corners:esqOk(S)?S.corners:'sin',bind:S.bind,format:S.format});qty=1;syncUI()});
 $('bCart').addEventListener('click',()=>$('drawer').classList.add('on'));
 function theme(){document.documentElement.classList.toggle('light',!!light);if(window.__theme3d)window.__theme3d(light);$('bTheme').setAttribute('aria-pressed',!light);syncUI()}
 $('bTheme').addEventListener('click',()=>{light=light?0:1;theme()});
@@ -751,6 +844,7 @@ $('cartList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]')
 /* ---------- three ---------- */
 const GLOK=!window.ATTICO_FOTOS&&(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
 if(window.ATTICO_FOTOS||!window.THREE||!GLOK){
+ if(document.readyState==='complete')setTimeout(()=>window.__ldrOff(),250);else addEventListener('load',()=>setTimeout(()=>window.__ldrOff(),250));
  // sin 3D: fotos reales en el visor y en el inicio
  document.documentElement.classList.add('fotos');
  PRODUCT.lede=PRODUCT.lede.replace(', abrilo y miralo de cerca','');$('pLede').textContent=PRODUCT.lede;
@@ -1549,6 +1643,8 @@ function twinFrame(e,sp,r0,fe,sw){
 // abanico del hero: cuatro cuadernos cerrados, armados una sola vez como copias fijas que comparten texturas
 let LAST_SC=1;
 const FAN={items:[],ready:0,busy:0,S0:1,pick:-1,cm:new Map()};
+// en escritorio los cuadernos de la portada se ven más grandes
+const HSC=()=>innerWidth>=1024?1.22:1;
 const FSPEC=()=>innerWidth<=680?[{bind:'Clásico',format:'A5',color:'Negro'},{bind:'Clásico',format:'A5',color:'Rojo'}]:
  [{bind:'Anillado',format:'A6',color:'Rojo'},{bind:'Clásico',format:'A5',color:'Negro'},{bind:'Clásico',format:'A5',color:'Rojo'}];
 function colorMats(name){let m=FAN.cm.get(name);if(m)return m;m=new Map();for(const x of TWM())m.set(x,x.clone());FAN.cm.set(name,m);
@@ -1564,8 +1660,8 @@ async function fanBuild(){if(FAN.busy||FAN.ready)return;FAN.busy=1;stage.style.o
  stage.style.opacity='';FAN.busy=0;
  // si el visitante se fue de la home antes de terminar, descarto lo armado y dejo el cuaderno de la ficha como estaba
  if(!HERO.on||FAN.items.length<FSPEC().length){for(const it of FAN.items)scene.remove(it.g);FAN.items=[];window.__apply3d();return}
- const main=FAN.items[FAN.items.length-1];FAN.S0=main.sc*0.74;Object.assign(S,main.spec);window.__apply3d();
- FAN.ready=1;HERO.t=0;}
+ const main=FAN.items[FAN.items.length-1];FAN.S0=main.sc*0.74*HSC();Object.assign(S,main.spec);window.__apply3d();
+ FAN.ready=1;HERO.t=0;requestAnimationFrame(()=>requestAnimationFrame(()=>window.__ldrOff()));}
 const _m=new T.Matrix4(),_q=new T.Quaternion(),_p=new T.Vector3(),_s=new T.Vector3(),_e=new T.Euler(0.16,0.5,-0.02),_qe=new T.Quaternion().setFromEuler(_e);
 function fanFrame(dt){
  if(!FAN.ready){fanBuild();floatG.visible=false;shadowG.visible=false;return}
@@ -1574,7 +1670,7 @@ function fanFrame(dt){
  const H2=0.82;shadowG.visible=!!FLY.on;
  // juntos en abanico, el principal adelante, pivote común abajo; siguen al mouse (los de atrás con retraso) y se dan vuelta con el scroll
  // tres cuadernos en abanico suave: el A5 rojo adelante y los otros dos atrás, a cada lado y bien separados en profundidad para que nunca se toquen
- const CELL=n>=3?[[0.78,-0.12,-1.0,-0.15],[-0.78,0.06,-1.0,0.15],[0,0,0,0]]:[[0.62,0,-0.8,-0.1],[0,0,0,0]];
+ const hs=HSC(),CELL=n>=3?[[0.78*hs,-0.12,-1.0,-0.15],[-0.78*hs,0.06,-1.0,0.15],[0,0,0,0]]:[[0.62*hs,0,-0.8,-0.1],[0,0,0,0]];
  FAN.items.forEach((it,k)=>{const j=n-1-k,lag=j/Math.max(1,n-1),mx=HERO.mx+(HERO.mx2-HERO.mx)*lag,my=HERO.my+(HERO.my2-HERO.my)*lag,out=FLY.on&&k!==FAN.pick?fe:0,c=CELL[k]||[0,0],ph=k*1.7;
   it.g.visible=!(FLY.on&&k===FAN.pick);
   it.g.position.set(c[0]+0.06*mx*r0+out*3.2*Math.sign(c[0]||1),c[1]+(Math.sin(t0*0.8+ph)*0.04-0.6*(1-e)+0.5*sp)*r0-out*0.4,c[2]-out*1.2);
