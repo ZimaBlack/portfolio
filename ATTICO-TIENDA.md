@@ -19,7 +19,7 @@ Los datos que tienen que verse en la página publicada van en el bloque `TIENDA`
 
 ## Sellos
 - FSC, ECF y TCF se muestran con su sigla en un círculo y se explican al tocarlos. Están asignados así: FSC en todos; ECF en los cuadernos Attico y las libretas A4 y A5 (papel ahuesado); TCF en la libreta A6 y el Krafterpack (papel de caña de azúcar).
-- Para poner el logo oficial, subí el archivo a `public/attico/sellos/` y escribí la ruta en `SEALS.<sello>.logo` (por ejemplo `'sellos/fsc.svg'`).
+- El logo de FSC está en `public/attico/sellos/fsc.png` (recortado de la imagen de fsc.org que pasó Pablo). ECF y TCF siguen con la sigla: no hay un logo oficial de uso libre (el de TCF es una marca de certificación de la Chlorine Free Products Association). Para cambiar un logo, subí el archivo a `public/attico/sellos/` y escribí la ruta en `SEALS.<sello>.logo`.
 - **FSC:** el nombre, la sigla y el logo son marcas registradas. Usarlos en un producto o para promocionarlo exige una licencia de FSC (certificado de cadena de custodia del fabricante, o licencia promocional para quien solo vende productos certificados). Conviene confirmarlo con el proveedor del papel antes de publicar el logo.
 - ECF y TCF describen cómo se blanqueó el papel; no tienen un logo único obligatorio.
 

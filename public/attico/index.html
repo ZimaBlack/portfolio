@@ -298,7 +298,8 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
 .seal{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 4px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink)}
 .seal[aria-expanded=true]{border-color:var(--ink)}
 .seal .mk{display:grid;place-items:center;width:34px;height:34px;border:1.5px solid currentColor;border-radius:50%;font-size:10px;font-weight:700;letter-spacing:.03em}
-.seal img{width:34px;height:34px;object-fit:contain;display:block}
+.seal img{width:34px;height:34px;object-fit:contain;display:block;background:#fff;border-radius:4px}
+.seal .mk:has(img){border:0;border-radius:4px}
 .seal-d{margin:0;font-size:13px;color:var(--mute)}
 .cb{margin:0;font-size:14px;padding:10px 12px;border:1px dashed var(--line)}
 .tax-t{display:none}
@@ -535,7 +536,7 @@ const TIENDA={
 };
 /* sellos de los productos. logo: ruta a un archivo oficial (por ejemplo 'sellos/fsc.svg'); vacío = se muestra la sigla */
 const SEALS={
- fsc:{nombre:'FSC',etiqueta:'Certificación FSC',detalle:'Papel y cartón con certificación FSC, que garantiza la gestión forestal responsable.',logo:''},
+ fsc:{nombre:'FSC',etiqueta:'Certificación FSC',detalle:'Papel y cartón con certificación FSC, que garantiza la gestión forestal responsable.',logo:'sellos/fsc.png'},
  ecf:{nombre:'ECF',etiqueta:'Libre de cloro elemental',detalle:'Producto ECF: papel blanqueado sin cloro elemental.',logo:''},
  tcf:{nombre:'TCF',etiqueta:'Totalmente libre de cloro',detalle:'Producto TCF: papel totalmente libre de cloro.',logo:''}
 };
