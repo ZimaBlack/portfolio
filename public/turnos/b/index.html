@@ -406,6 +406,25 @@
   .medida .btn { justify-self: start; background: var(--c); }
   .medida .btn:hover { background: #fff; color: var(--tinta); }
   @media (min-width: 900px) { .todos ul { grid-template-columns: repeat(5, 1fr); } }
+  .oferta { margin-top: 22px; background: var(--papel); border: 1px solid var(--linea); border-left: 6px solid var(--c); border-radius: var(--r); padding: 24px; }
+  .of-cab { display: grid; gap: 10px; }
+  .of-cab .lanz__et { justify-self: start; }
+  .of-cab h3 { font-size: clamp(1.3rem, 3.4vw, 1.7rem); }
+  .lugares { display: flex; align-items: center; gap: 10px; font-size: .95rem; }
+  .bolitas { display: inline-flex; gap: 6px; }
+  .bolitas i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+  .bolitas i.usado { background: var(--linea); }
+  .of-grid { margin-top: 18px; display: grid; gap: 12px; }
+  .of-grid > div { display: grid; gap: 4px; align-content: start; padding: 16px 18px; border-radius: 18px; background: var(--fondo); }
+  .of-grid small { font-size: .72rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
+  .of-grid span { color: #3a3732; font-size: .94rem; }
+  .of-monto { font-size: 1rem; }
+  .of-monto s { color: var(--suave); font-weight: 700; margin-right: 4px; }
+  .of-monto b { font-size: 1.9rem; font-weight: 900; letter-spacing: -.02em; }
+  .of-ej { margin-top: 14px; font-size: .92rem; color: var(--suave); }
+  .of-ej b { color: var(--tinta); }
+  @media (min-width: 640px) { .of-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1000px) { .of-grid { grid-template-columns: repeat(4, 1fr); } .oferta { padding: 30px 32px; } }
   @media (min-width: 900px) { .medida { grid-template-columns: 1fr auto; } }
 </style>
 </head>
@@ -575,10 +594,19 @@
       <span class="ojo">Valores publicados</span>
       <h2>Planes</h2>
       <p class="intro"><span class="dk">Alojamiento, mantenimiento y soporte, a precio fijo. El dominio queda a nombre de su salón. Valores en pesos argentinos.</span><span class="mv">Precio fijo, con alojamiento y soporte. En pesos.</span></p>
-      <div class="lanz" id="fundadores">
-        <span class="lanz__et">Fundadores · 3 lugares</span>
-        <p class="lanz__monto"><b>$150.000</b> de puesta en marcha</p>
-        <p class="lanz__txt">La mitad del precio, en cualquier plan, para los 3 primeros salones. A cambio, nos deja contar su experiencia y mostrar su página en este sitio.</p>
+      <div class="oferta" id="fundadores">
+        <div class="of-cab">
+          <span class="lanz__et">Oferta fundadores</span>
+          <h3>Los 3 primeros salones pagan la mitad para empezar.</h3>
+          <p class="lugares"><span class="bolitas" data-bolitas aria-hidden="true"></span><b><span data-quedan>3</span> de 3 lugares libres</b></p>
+        </div>
+        <div class="of-grid">
+          <div><small>Paga una sola vez</small><p class="of-monto"><s>$300.000</s> <b>$150.000</b></p><span>Es la puesta en marcha: armamos su página. En un pago o en cuotas, en cualquier plan.</span></div>
+          <div><small>Recibe</small><span>Su página de turnos con su marca; servicios, horarios y equipo cargados; su correo y su Mercado Pago conectados, y cómo usar el panel.</span></div>
+          <div><small>Después, cada mes</small><span>El abono de su plan ($50.000, $70.000 o $120.000), recién cuando su página está lista. Por 6 o 12 meses.</span></div>
+          <div><small>A cambio</small><span>Nos cuenta en pocas palabras cómo le va con el sistema y nos deja mostrar su logo y su página en este sitio.</span></div>
+        </div>
+        <p class="of-ej"><b>Ejemplo:</b> plan Estilo por 6 meses. Paga $150.000 al empezar y $70.000 por mes desde que su página está lista. Sin la oferta, la puesta en marcha es $300.000.</p>
       </div>
       <ol class="pasos3" id="vista-previa" aria-label="Cómo se contrata">
         <li><span class="pasos3__ic"><svg aria-hidden="true"><use href="#n-imagen"/></svg></span><small>Paso 1</small><b>Vea su página armada</b><span>Con su logo y unas fotos le armamos una vista previa con sus servicios. Sin costo y sin compromiso.</span></li>
@@ -598,8 +626,8 @@
           <p class="sub">Para autónomos y salones chicos.</p>
           <p class="mensual"><b>$50.000</b> <span class="suave">por mes</span></p>
           <p class="para"><b>Hasta 2 profesionales</b> · 1 sede</p>
-          <p class="chip">Puesta en marcha <b>$300.000</b></p>
-          <p class="fund">Fundadores: $150.000</p>
+          <p class="chip">Puesta en marcha <s>$300.000</s> <b>$150.000</b></p>
+          <p class="fund">Precio fundador · quedan <span data-quedan>3</span> lugares</p>
           <p class="total"></p>
           <p class="incluye">Incluye</p>
           <ul class="lista">
@@ -618,8 +646,8 @@
           <p class="sub">Para salones con equipo.</p>
           <p class="mensual"><b>$70.000</b> <span class="suave">por mes</span></p>
           <p class="para"><b>Hasta 5 profesionales</b> · 1 sede</p>
-          <p class="chip">Puesta en marcha <b>$300.000</b></p>
-          <p class="fund">Fundadores: $150.000</p>
+          <p class="chip">Puesta en marcha <s>$300.000</s> <b>$150.000</b></p>
+          <p class="fund">Precio fundador · quedan <span data-quedan>3</span> lugares</p>
           <p class="total"></p>
           <p class="incluye">Todo Esencial, y además</p>
           <ul class="lista">
@@ -636,8 +664,8 @@
           <p class="sub">Para salones grandes o con dos sedes.</p>
           <p class="mensual"><b>$120.000</b> <span class="suave">por mes</span></p>
           <p class="para"><b>Hasta 10 profesionales</b> · hasta 2 sedes</p>
-          <p class="chip">Puesta en marcha <b>$300.000</b></p>
-          <p class="fund">Fundadores: $150.000</p>
+          <p class="chip">Puesta en marcha <s>$300.000</s> <b>$150.000</b></p>
+          <p class="fund">Precio fundador · quedan <span data-quedan>3</span> lugares</p>
           <p class="total"></p>
           <p class="incluye">Todo Estilo, y además</p>
           <ul class="lista">
@@ -1178,14 +1206,18 @@
   }, { threshold: .35 }).observe(comp);
 
   // ---------- Permanencia: 6 meses, o 12 con un mes bonificado ----------
+  // Versión B: precio de fundador y lugares libres. Cambiar LUGARES_LIBRES a mano cuando entra un fundador.
+  const FUNDADOR = 150000, LUGARES = 3, LUGARES_LIBRES = 3;
+  document.querySelectorAll("[data-quedan]").forEach((e) => { e.textContent = LUGARES_LIBRES; });
+  document.querySelectorAll("[data-bolitas]").forEach((e) => { e.innerHTML = Array.from({ length: LUGARES }, (_, i) => i < LUGARES_LIBRES ? "<i></i>" : '<i class="usado"></i>').join(""); });
   const botonesMeses = document.querySelectorAll("#conmut-meses button");
   function permanencia(meses) {
     botonesMeses.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.meses === String(meses))));
     document.querySelectorAll(".plan[data-mensual]").forEach((p) => {
       const mensual = Number(p.dataset.mensual);
-      p.querySelector(".total").innerHTML = meses === 12
-        ? "12 meses, con un mes bonificado: <b>11 abonos = $" + miles(mensual * 11) + "</b>"
-        : "6 meses: <b>6 abonos = $" + miles(mensual * 6) + "</b>";
+      const n = meses === 12 ? 11 : 6;
+      p.querySelector(".total").innerHTML = "En " + meses + " meses, como fundador: $" + miles(FUNDADOR) + " + " + n + " abonos de $" + miles(mensual)
+        + " = <b>$" + miles(FUNDADOR + mensual * n) + "</b>" + (meses === 12 ? " (el último mes es bonificado)" : "");
     });
   }
   botonesMeses.forEach((b) => b.addEventListener("click", () => { permanencia(Number(b.dataset.meses)); registrar("permanencia_" + b.dataset.meses); }));
