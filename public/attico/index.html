@@ -295,6 +295,10 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
 /* en modo claro el fondo blanco de las fotos se funde con el papel: sin recuadros blancos */
 .light .hh-fan a,.light .card2 .ph,.light .gal .big,.light .gal .th button,.light .strip button.t,.light .res img,.light.fotos #stage,.light .adm td.name img{background:transparent}
 .light .hh-fan img,.light .card2 .ph img,.light .gal .big img,.light .gal .th img,.light .strip button.t img,.light .mph,.light .res img,.light .adm td.name img{mix-blend-mode:multiply}
+.sizes[hidden]{display:none}
+.spec{width:100%;border-collapse:collapse;font-size:15px}
+.spec th{width:34%;text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:10px 12px 10px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+.spec td{padding:10px 0;border-bottom:1px solid var(--line)}
 .certs{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .certs li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .certs .mk{width:64px;height:64px;display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;font-weight:700;font-size:15px}
@@ -387,6 +391,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
    <p class="note" id="ppNote"></p>
    <button class="real" id="ppPhotos" type="button" style="margin-left:0;justify-self:start">Ver fotos reales</button>
    <div class="ship-q"><label class="note" for="shPp">Calcular envío a sucursal</label><div class="row" style="flex-wrap:nowrap"><input id="shPp" type="text" inputmode="text" autocomplete="postal-code" placeholder="Código postal" maxlength="8"><button type="button" class="save" data-ship="shPp">Calcular</button></div><p class="note" id="shPpR" aria-live="polite"></p></div>
+   <div class="sizes" id="ppSpecs" hidden></div>
   </div>
  </div>
 </section>
@@ -508,6 +513,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
    <p class="note" id="cNote"></p>
    <div class="ship-q"><label class="note" for="shC">Calcular envío a sucursal</label><div class="row" style="flex-wrap:nowrap"><input id="shC" type="text" inputmode="text" autocomplete="postal-code" placeholder="Código postal" maxlength="8"><button type="button" class="save" data-ship="shC">Calcular</button></div><p class="note" id="shCR" aria-live="polite"></p></div>
   </div>
+  <div class="sizes" id="pSpecs" hidden></div>
   <div class="sizes" id="medidas">
    <h2>Tamaños y medidas</h2>
    <p class="note">Medida de la hoja según el formato estándar. La tapa es unos milímetros más grande que la hoja.</p>
@@ -557,34 +563,44 @@ const SEALS={
  ecf:{nombre:'ECF',etiqueta:'Libre de cloro elemental',detalle:'Producto ECF: papel blanqueado sin cloro elemental.',logo:''},
  tcf:{nombre:'TCF',etiqueta:'Totalmente libre de cloro',detalle:'Producto TCF: papel totalmente libre de cloro.',logo:''}
 };
-/* textos de cada producto: una línea por renglón, tal como los escribió la marca */
-const FSC_ECF='Realizado con papel y cartón con certificación FSC (garantiza la gestión forestal responsable) – Producto ECF (Libre de Cloro Elemental)';
-const CUAD=['Excelente apertura (180º)','Cinta marcapáginas','Cierre elástico en las tapas','Sobre en el interior para guardar papeles','Forrado con vinilo mate'];
-const ANI=['Excelente apertura (360º)','Cinta marcapáginas','Cierre elástico en las tapas','Sobre en el interior para guardar papeles','Forrado con vinilo mate'];
-const BIT=(papel)=>['Cuaderno artesanal','Encuadernación cosida, tapa dura','60 hojas',papel,'Excelente apertura (180º)','Esquinas metálicas','Cinta marcapágina','Elástico de cierre en las tapas','Sobre en el interior para guardar papeles','Rombo semi calado en la tapa','Forrada con vinilo negro mate (fácil de limpiar)','Realizado con papel y cartón con certificación FSC (garantiza la gestión forestal responsable)','Tamaño A5: Ancho 15 cm / Alto 21 cm / Espesor 2 cm – Peso: 425 g.','Tamaño A4: Ancho 21 cm / Alto 30 cm / Espesor 1,6 cm – Peso: 800 g.','Tamaño cuadrado: Ancho 25 cm / Alto 25 cm / Espesor 1,6 cm – Peso: 800 g.'];
+/* fichas de producto: arriba una descripción corta y lo que distingue al producto; abajo la ficha técnica ordenada.
+   Los textos salen de los que escribió la marca, sin repetir datos entre la descripción y la ficha. */
+const INCLUYE='Cinta marcapáginas, cierre elástico en las tapas y sobre interior para guardar papeles';
+const PAPEL_AH='Tono ahuesado (no cansa la vista)',PAPEL_CA='Beige clarito (no cansa la vista), papel ecológico 100% caña de azúcar';
+const CERT_ECF='FSC (papel y cartón) · ECF (libre de cloro elemental)',CERT_TCF='FSC (papel) · TCF (totalmente libre de cloro)';
+const cuad=(tipo,resumen,med,esp,peso,extra)=>({sellos:['fsc','ecf'],tipo,resumen,destacados:extra.dest||[],specs:[
+ ['Formato',med[0]],['Medidas',med[1]],['Espesor',esp],['Peso',peso],
+ ['Hojas',extra.hojas||'100 hojas de 80 g'],['Papel',PAPEL_AH],
+ ['Encuadernación',tipo==='Clásico'?'Cosida, tapa dura':'Anillada, doble alambre metálico negro'],
+ ['Apertura',tipo==='Clásico'?'180º':'360º'],['Tapa','Forrada con vinilo mate'],['Incluye',INCLUYE],
+ ...(extra.adic?[['Adicional',extra.adic]]:[]),['Certificación',CERT_ECF]]});
+const libF=(formato,med,peso,hojas,papel,tapa,cert,sellos,resumen)=>({sellos,resumen,destacados:[],specs:[
+ ['Formato',formato],['Medidas',med],['Espesor','0,5 cm'],['Peso',peso],['Hojas',hojas],['Papel',papel],
+ ['Encuadernación','Costura expuesta, tapa blanda'],['Tapa',tapa],['Detalles','Rombo calado en tapa y contratapa, cierre elástico en las tapas'],['Certificación',cert]]});
+const ESQ='Esquinas metálicas: + $ 5.000';
 const INFO={
- 'attico-clasico-a4':{sellos:['fsc','ecf'],lineas:['Cuaderno artesanal','Encuadernación cosida, tapa dura','Tamaño A4: Alto 30 cm / Ancho 21 cm / Espesor 1,6 cm – Peso: 870 g.','100 Hojas – 80 g. – Tono ahuesado (no cansa la vista)',FSC_ECF,...CUAD,'Agregar esquinas metálicas: + $ 5.000']},
- 'attico-clasico-a5':{sellos:['fsc','ecf'],lineas:['Cuaderno artesanal','Encuadernación cosida, tapa dura','Tamaño A5: Alto 21 cm / Ancho 15 cm / Espesor 1,6 cm – Peso: 435 g.','100 Hojas – 80 g. – Tono ahuesado (no cansa la vista)',FSC_ECF,...CUAD,'Agregar esquinas metálicas: + $ 5.000']},
- 'attico-clasico-a5h':{sellos:['fsc','ecf'],lineas:['Cuaderno artesanal','Encuadernación cosida, tapa dura','Tamaño A5: Alto 15 cm / Ancho 21 cm / Espesor 1,6 cm – Peso: 435 g.','100 Hojas – 80 g. – Tono ahuesado (no cansa la vista)',FSC_ECF,...CUAD]},
- 'attico-anillado-a4':{sellos:['fsc','ecf'],lineas:['Cuaderno artesanal','Encuadernación anillada, doble alambre metálico negro','Tamaño A4: Ancho 21 cm / Alto 30 cm / Espesor 1,6 cm – Peso: 650 g.','100 Hojas punteadas – 80 g. – Tono ahuesado (no cansa la vista)',FSC_ECF,...ANI,'Único, hasta agotar stock']},
- 'attico-anillado-a5':{sellos:['fsc','ecf'],lineas:['Cuaderno artesanal','Encuadernación anillada, doble alambre metálico negro','Tamaño A5: Ancho 15 cm / Alto 21 cm / Espesor 1,7 cm – Peso: 335 g.','100 Hojas – 80 g. – Tono ahuesado (no cansa la vista)',FSC_ECF,...ANI]},
- 'attico-anillado-a5h':{sellos:['fsc','ecf'],lineas:['Cuaderno artesanal','Encuadernación anillada, doble alambre metálico negro','Tamaño A5: Alto 15 cm / Ancho 21 cm / Espesor 1,7 cm – Peso: 335 g.','100 Hojas – 80 g. – Tono ahuesado (no cansa la vista)',FSC_ECF,...ANI]},
- 'libreta-a4':{sellos:['fsc','ecf'],lineas:['Libreta artesanal','Encuadernación costura expuesta','Tamaño A4: Ancho 21 cm / Alto 30 cm / Espesor 0,5 cm – Peso: 120 g.','50 Hojas lisas o punteadas – 80 g. – Tono ahuesado (no cansa la vista)','Realizada con papel con certificación FSC (garantiza la gestión forestal responsable) – Producto ECF (Libre de Cloro Elemental)','Rombo calado en tapa y contratapa','Cierre elástico en las tapas','Tapa blanda de papel perlado de 300 g. – Primera y última hoja de papel negro de 120 g.']},
- 'libreta-a5':{sellos:['fsc','ecf'],lineas:['Libreta artesanal','Encuadernación costura expuesta','Tamaño A5: Ancho 15 cm / Alto 21 cm / Espesor 0,5 cm – Peso: 120 g.','50 Hojas – 80 g. – Tono ahuesado (no cansa la vista)','Realizada con papel con certificación FSC (garantiza la gestión forestal responsable) – Producto ECF (Libre de Cloro Elemental)','Rombo calado en tapa y contratapa','Cierre elástico en las tapas','Tapa blanda de papel perlado de 300 g. – Primera y última hoja de papel negro de 120 g.']},
- 'libreta-a6':{sellos:['fsc','tcf'],lineas:['Libreta artesanal','Encuadernación costura expuesta','Tamaño A6: Ancho 10 cm / Alto 15 cm / Espesor 0,5 cm – Peso: 60 g.','50 Hojas – Beige clarito (no cansa la vista) – Papel ecológico (100% caña de azúcar)','Realizada con papel con certificación FSC (garantiza la gestión forestal responsable) – Producto TCF (Totalmente Libre de Cloro)','Rombo calado en tapa y contratapa','Cierre elástico en las tapas','Tapa blanda de papel mate liso de 300 g. – Primera y última hoja de papel de 120 g.']},
- 'krafterpack':{sellos:['fsc','tcf'],lineas:['Set de 2 libretas artesanales','Encuadernación costura expuesta','Tamaño A6: Ancho 10 cm / Alto 15 cm / Espesor 0,5 cm – Peso: 60 g.','50 Hojas lisas / 50 Hojas que podés elegir entre punteadas, rayadas y cuadriculadas – Beige clarito (no cansa la vista) – Papel ecológico (100% caña de azúcar)','Realizada con papel con certificación FSC (garantiza la gestión forestal responsable) – Producto TCF (Totalmente Libre de Cloro)','Rombo calado en tapa y contratapa','Cierre elástico en las tapas','Tapa blanda de papel mate liso o kraft de 300 g. – Primera y última hoja de papel de 120 g.']},
+ 'attico-clasico-a4':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura.',['A4 vertical','21 × 30 cm'],'1,6 cm','870 g',{adic:ESQ,dest:['Podés sumarle esquinas metálicas.']}),
+ 'attico-clasico-a5':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura.',['A5 vertical','15 × 21 cm'],'1,6 cm','435 g',{adic:ESQ,dest:['Podés sumarle esquinas metálicas.']}),
+ 'attico-clasico-a5h':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura y formato apaisado.',['A5 horizontal','21 × 15 cm'],'1,6 cm','435 g',{}),
+ 'attico-anillado-a4':cuad('Anillado','Cuaderno artesanal anillado, de tapa dura, con hojas punteadas.',['A4 vertical','21 × 30 cm'],'1,6 cm','650 g',{hojas:'100 hojas punteadas de 80 g',dest:['Edición única, hasta agotar stock.']}),
+ 'attico-anillado-a5':cuad('Anillado','Cuaderno artesanal anillado, de tapa dura.',['A5 vertical','15 × 21 cm'],'1,7 cm','335 g',{}),
+ 'attico-anillado-a5h':cuad('Anillado','Cuaderno artesanal anillado, de tapa dura y formato apaisado.',['A5 horizontal','21 × 15 cm'],'1,7 cm','335 g',{}),
+ 'libreta-a4':libF('A4 vertical','21 × 30 cm','120 g','50 hojas lisas o punteadas de 80 g',PAPEL_AH,'Papel perlado de 300 g; primera y última hoja de papel negro de 120 g',CERT_ECF.replace('papel y cartón','papel'),['fsc','ecf'],'Libreta artesanal con costura expuesta y tapa blanda.'),
+ 'libreta-a5':libF('A5 vertical','15 × 21 cm','120 g','50 hojas de 80 g',PAPEL_AH,'Papel perlado de 300 g; primera y última hoja de papel negro de 120 g',CERT_ECF.replace('papel y cartón','papel'),['fsc','ecf'],'Libreta artesanal con costura expuesta y tapa blanda.'),
+ 'libreta-a6':libF('A6 vertical','10 × 15 cm','60 g','50 hojas',PAPEL_CA,'Papel mate liso de 300 g; primera y última hoja de papel de 120 g',CERT_TCF,['fsc','tcf'],'Libreta artesanal con costura expuesta, de papel ecológico.'),
+ 'krafterpack':Object.assign(libF('A6 vertical','10 × 15 cm','60 g cada una','50 hojas lisas y 50 a elección: punteadas, rayadas o cuadriculadas',PAPEL_CA,'Papel mate liso o kraft de 300 g; primera y última hoja de papel de 120 g',CERT_TCF,['fsc','tcf'],'Set de 2 libretas artesanales con costura expuesta, de papel ecológico.'),{destacados:['Elegís el tipo de hoja de la segunda libreta.']}),
  /* listas para cuando haya fotos y se sumen a la tienda */
- 'bitacora-kraft':{sellos:['fsc'],lineas:BIT('Papel kraft – 140 g. – Superficie porosa (no apto para acuarela)')},
- 'bitacora-white':{sellos:['fsc'],lineas:BIT('Papel obra blanco – 150 g. – Superficie suave (no apto para acuarela)')},
- 'bitacora-black':{sellos:['fsc'],lineas:BIT('Papel negro – 140 g. – Superficie suave (no apto para acuarela)')}
+ ...Object.fromEntries([['kraft','Papel kraft de 140 g, superficie porosa (no apto para acuarela)'],['white','Papel obra blanco de 150 g, superficie suave (no apto para acuarela)'],['black','Papel negro de 140 g, superficie suave (no apto para acuarela)']].map(([k,p])=>['bitacora-'+k,{sellos:['fsc'],resumen:'Bitácora de dibujo artesanal, cosida y de tapa dura.',destacados:['Rombo semi calado en la tapa y esquinas metálicas.'],specs:[
+  ['Tamaños','A5: 15 × 21 cm, 2 cm, 425 g · A4: 21 × 30 cm, 1,6 cm, 800 g · Cuadrado: 25 × 25 cm, 1,6 cm, 800 g'],['Hojas','60 hojas'],['Papel',p],['Encuadernación','Cosida, tapa dura'],['Apertura','180º'],
+  ['Tapa','Forrada con vinilo negro mate (fácil de limpiar), rombo semi calado'],['Incluye','Esquinas metálicas, '+INCLUYE.charAt(0).toLowerCase()+INCLUYE.slice(1)],['Certificación','FSC (papel y cartón)']]}]))
 };
 const cardKey=st=>('attico-'+st.bind+'-'+st.format).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/-h$/,'h');
+const specRows=i=>i.specs.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
 function fichaInfo(pfx,info,lede){
- const L=document.getElementById(pfx+'Lede'),F=document.getElementById(pfx+'Feat'),W=document.getElementById(pfx+'Seals');
- const lineas=info?info.lineas:[];
- if(L){L.textContent=lede||lineas[0]||'';L.hidden=!L.textContent}
- const lista=lede?lineas:lineas.slice(1);
- F.innerHTML=lista.map(x=>`<li>${esc(x)}</li>`).join('');F.hidden=!lista.length;
+ const L=document.getElementById(pfx+'Lede'),F=document.getElementById(pfx+'Feat'),W=document.getElementById(pfx+'Seals'),T=document.getElementById(pfx+'Specs');
+ if(L){L.textContent=info?info.resumen:(lede||'');L.hidden=!L.textContent}
+ const d=info?info.destacados:[];F.innerHTML=d.map(x=>`<li>${esc(x)}</li>`).join('');F.hidden=!d.length;
+ if(T){T.innerHTML=info?`<h2>Ficha técnica</h2><table class="spec"><tbody>${specRows(info)}</tbody></table>`:'';T.hidden=!info}
  const ss=(info&&info.sellos||[]).filter(k=>SEALS[k]);
  W.innerHTML=ss.length?`<ul class="seals" aria-label="Sellos">${ss.map(k=>{const s=SEALS[k];return`<li><button type="button" class="seal" data-seal="${k}" aria-expanded="false"><span class="mk">${s.logo?`<img src="${esc(s.logo)}" alt="">`:esc(s.nombre)}</span>${esc(s.etiqueta||s.nombre)}</button></li>`}).join('')}</ul><p class="seal-d" aria-live="polite">Tocá un sello para ver qué significa.</p>`:'';
  W.hidden=!ss.length;
@@ -879,7 +895,7 @@ $('admWaSave').addEventListener('click',()=>{if(!DB)return;const n=$('admWa').va
  save($('admWaSave'),$('admWaMsg2'),'products/tienda-config',{wa:n,waMsg:$('admWaMsg').value.trim().slice(0,200),checkout:CFG.checkout,ship:CFG.ship,updated:Date.now()})});
 /* medidas */
 const SIZES={'A4':[210,297],'A5':[148,210],'A5-H':[210,148],'A6':[105,148],'A6-H':[148,105]};
-function sizes(){$('sizeRows').innerHTML=Object.entries(SIZES).map(([f,[w,h]])=>`<tr class="${f===S.format?'on':''}"><td>${f}</td><td>${w} × ${h}</td><td>${w>h?'Horizontal':'Vertical'}</td><td><span class="bar" style="width:${Math.round(w*h/(210*297)*100)}%"></span></td></tr>`).join('')}
+function sizes(){$('medidas').hidden=!!INFO[cardKey(S)];$('sizeRows').innerHTML=Object.entries(SIZES).map(([f,[w,h]])=>`<tr class="${f===S.format?'on':''}"><td>${f}</td><td>${w} × ${h}</td><td>${w>h?'Horizontal':'Vertical'}</td><td><span class="bar" style="width:${Math.round(w*h/(210*297)*100)}%"></span></td></tr>`).join('')}
 let tT;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600)};
 $('qMinus').addEventListener('click',()=>{qty=Math.max(1,qty-1);syncUI()});
 $('qPlus').addEventListener('click',()=>{qty=Math.min(99,qty+1);syncUI()});
