@@ -787,6 +787,57 @@
     </div>
   </section>
 
+  <!-- 8. Comparativa: los dos modelos, en tiempo real -->
+  <section class="oscuro" id="comparativa">
+    <div class="caja">
+      <span class="ojo">Comparativa</span>
+      <h2>Coordinar un turno, en tiempo real.</h2>
+      <p class="intro"><span class="dk">El mismo turno, coordinado por WhatsApp y planilla, o reservado con Turnos. Los dos relojes corren en tiempo real.</span><span class="mv">El mismo turno, dos caminos. Relojes en tiempo real.</span></p>
+
+      <div class="comp" id="comp">
+        <div class="comp-col">
+          <div class="insignias" role="img" aria-label="Hoy, por WhatsApp y planilla de Excel"><svg class="ico" aria-hidden="true"><use href="#i-whatsapp"/></svg><svg class="ico" aria-hidden="true"><use href="#i-excel"/></svg></div>
+          <div class="tel" aria-hidden="true"><div class="pant">
+            <div class="chatv">
+              <div class="ch-cab"><span class="av">S</span><div><b>Su salón</b><small id="ch-estado">en línea</small></div></div>
+              <div class="ch-cuerpo" id="chat"></div>
+            </div>
+            <div class="se-fue" id="se-fue">El cliente se fue</div>
+            <div class="hoja" id="hoja">
+              <div class="hj-cab"><svg class="ico" aria-hidden="true"><use href="#i-excel"/></svg><b>agenda-sabado.xlsx</b></div>
+              <table class="hj-tab">
+                <thead><tr><th></th><th>Lucía</th><th>Sofía</th></tr></thead>
+                <tbody>
+                  <tr><th>9:00</th><td>Ana</td><td>Marcos</td></tr>
+                  <tr><th>10:00</th><td>Bruno</td><td></td></tr>
+                  <tr><th>11:00</th><td id="hj-celda"></td><td>Pablo</td></tr>
+                  <tr><th>12:00</th><td>Clara</td><td>Rita</td></tr>
+                  <tr><th>13:00</th><td></td><td>Ema</td></tr>
+                </tbody>
+              </table>
+              <p class="hj-pie" id="hj-pie">Revisando la disponibilidad…</p>
+            </div>
+          </div></div>
+          <div class="medidor" aria-live="off"><div><b id="l-msg">0</b><span>mensajes</span></div><div><b id="l-t">0:00</b><span>hasta confirmar el turno</span></div></div>
+        </div>
+
+
+        <div class="comp-col con">
+          <div class="insignias" role="img" aria-label="Con Turnos"><svg class="ico" aria-hidden="true"><use href="#i-rayo"/></svg></div>
+          <div class="tel" aria-hidden="true"><div class="pant" id="comp-pant" data-ruta="#/"><img class="poster" src="../img/inicio.webp" width="390" height="800" alt="" loading="lazy">
+            <div class="chatv der">
+              <div class="ch-cab"><span class="av">S</span><div><b>Su salón</b><small id="ch-estado-app">en línea</small></div></div>
+              <div class="ch-cuerpo" id="chat-app"></div>
+            </div>
+          </div></div>
+          <div class="medidor" aria-live="off"><div><b id="r-msg">0</b><span>mensajes</span></div><div><b id="r-t">0:00</b><span>hasta confirmar el turno</span></div></div>
+        </div>
+      </div>
+      <p class="resultado" id="resultado" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- 9. Llamado final -->
   <section class="consulta" id="consulta">
     <style>
       .consulta{padding:56px 20px}.consulta form{max-width:560px;margin:0 auto;display:grid;gap:14px}
