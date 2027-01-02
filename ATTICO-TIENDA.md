@@ -4,6 +4,9 @@ La tienda se publica en GitHub Pages junto con el portfolio: `https://zimablack.
 En Pages no hay base de datos, así que lo que se guarda en el administrador dentro de Claude no aparece acá.
 Los datos que tienen que verse en la página publicada van en `public/attico/tienda.js`.
 
+## Configuración (asistente en #gestion)
+La pantalla `#gestion` tiene un asistente paso a paso para el cliente: servidor (Vercel), Gmail, Mercado Pago, Correo Argentino y guardar. Muestra el estado de cada conexión consultando `/api/estado` del servidor. Las claves no se guardan en la página: el asistente arma el texto de variables para pegar en Vercel (Settings → Environment Variables) y después se hace Redeploy. El código del servidor está en la carpeta attico-checkout del canal attico.
+
 ## Cómo cargar precios y links de Mercado Pago
 1. Abrí la tienda publicada con `#gestion` al final de la dirección (no está en el menú).
 2. Seguí la guía de esa pantalla: completá precios, links de pago de Mercado Pago, WhatsApp, zonas de envío y cashback.

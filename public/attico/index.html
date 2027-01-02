@@ -299,6 +299,18 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
 .spec{width:100%;border-collapse:collapse;font-size:15px}
 .spec th{width:34%;text-align:left;font-weight:600;color:var(--mute);font-size:13px;padding:10px 12px 10px 0;vertical-align:top;border-bottom:1px solid var(--line)}
 .spec td{padding:10px 0;border-bottom:1px solid var(--line)}
+.wiz{display:grid;gap:14px;padding:clamp(16px,3vw,28px);border:1px solid var(--line);background:var(--bg2)}
+.wiz h2{font-size:22px;margin:0}.wiz h3{font-size:19px;margin:0}
+.wiz-nav{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.wiz-nav button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px}
+.wiz-nav button[aria-current=step]{border-color:var(--ink);font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}.dot.ok{background:#2f8a4c}.dot.error{background:#c0392b}.dot.probando{background:#d4a017}
+.wiz-p{display:grid;gap:10px;max-width:720px}.wiz-p[hidden]{display:none}
+.wiz-p ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}.wiz-p p{margin:0;font-size:15px}
+.wiz-p input,.wiz-p select{width:100%;min-height:44px;padding:0 10px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:0;background:var(--bg);color:var(--ink)}
+.wiz-safe{margin:0;font-size:13px;padding:10px 12px;border-left:3px solid var(--ink);background:var(--bg)}
+.wiz-st{font-weight:600}.wiz-st.ok{color:#2f8a4c}.wiz-st.error{color:#c0392b}
+#wOut{width:100%;min-height:200px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .certs{display:grid;gap:14px;margin:0;padding:0;list-style:none}
 .certs li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
 .certs .mk{width:64px;height:64px;display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;font-weight:700;font-size:15px}
@@ -426,18 +438,94 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
  <div class="wrap adm">
   <h1>Administrar productos</h1>
   <p class="banner" id="admState">Conectando con la base de datos…</p>
-  <div class="guide" id="admGuide" hidden>
-   <h2>Cómo activar el cobro con Mercado Pago</h2>
-   <p><strong>Con un link de pago por producto</strong> (lo más simple, no hace falta servidor):</p>
-   <ol>
-    <li>En tu cuenta de Mercado Pago, entrá a la sección de <strong>Link de pago</strong> y creá un link por producto y color, con su precio.</li>
-    <li>Pegá cada link y su precio en la tabla de abajo. El stock es opcional: vacío no muestra nada y 0 muestra «Sin stock».</li>
-    <li>Completá WhatsApp, las zonas de envío y, si querés, el cashback.</li>
-    <li>Tocá <strong>Generar tienda.js</strong> y después <strong>Copiar</strong>.</li>
-    <li>En GitHub, abrí el repositorio portfolio, el archivo <strong>public/attico/tienda.js</strong>, tocá el lápiz para editarlo, reemplazá todo el texto por el que copiaste y guardá con <strong>Commit changes</strong>. En uno o dos minutos la tienda publicada muestra los precios y los botones de pago.</li>
+  <div class="wiz" id="admGuide" hidden>
+   <h2>Configurar la tienda</h2>
+   <p class="note">Te guiamos paso a paso para conectar el cobro, los envíos y los avisos por mail. Podés hacerlo en el orden que quieras; cada paso muestra si ya está conectado.</p>
+   <ol class="wiz-nav" id="wizNav">
+    <li><button type="button" data-w="0"><i data-st="servidor"></i>1. Servidor</button></li>
+    <li><button type="button" data-w="1"><i data-st="gmail"></i>2. Gmail</button></li>
+    <li><button type="button" data-w="2"><i data-st="mercadopago"></i>3. Mercado Pago</button></li>
+    <li><button type="button" data-w="3"><i data-st="correo"></i>4. Correo Argentino</button></li>
+    <li><button type="button" data-w="4"><i data-st="guardar"></i>5. Guardar</button></li>
    </ol>
-   <p>El link de pago cobra solo el producto: el envío y las esquinas metálicas se cobran aparte hasta que esté el cobro del carrito.</p>
-   <p><strong>Para cobrar todo el carrito junto</strong>, con envío incluido, hay que publicar el servidor de cobro (attico-checkout) en Vercel con tu Access Token de Mercado Pago en las variables de Vercel, y pegar su dirección en «Cobro del carrito». El Access Token nunca va en esta página ni en GitHub.</p>
+   <p class="wiz-safe">Las claves que escribas acá no se guardan en esta página ni se mandan a ningún lado: solo arman el texto que vas a pegar en Vercel, en el paso 5. No las mandes por WhatsApp ni por mail.</p>
+
+   <section class="wiz-p" data-w="0">
+    <h3>1. El servidor de la tienda</h3>
+    <p>La tienda necesita un servidor chico y gratis que guarde tus claves y hable con Mercado Pago, Correo Argentino y Gmail. Se arma una sola vez.</p>
+    <ol>
+     <li>Creá una cuenta gratis en <a href="https://vercel.com" target="_blank" rel="noopener">Vercel</a>. Podés entrar con tu cuenta de GitHub o con tu mail.</li>
+     <li>Tocá <strong>Add New</strong> y después <strong>Project</strong>, y subí la carpeta <strong>attico-checkout</strong> que te pasamos con la tienda.</li>
+     <li>Cuando termine, Vercel te muestra una dirección que termina en <strong>.vercel.app</strong>. Copiala y pegala acá abajo.</li>
+    </ol>
+    <label class="note" for="wSrv">Dirección del servidor</label>
+    <input id="wSrv" type="url" placeholder="https://tu-tienda.vercel.app" autocomplete="off">
+    <p class="wiz-st" data-st-txt="servidor"></p>
+   </section>
+
+   <section class="wiz-p" data-w="1" hidden>
+    <h3>2. Gmail, para recibir un aviso de cada venta</h3>
+    <p>Cada vez que alguien paga, la tienda te manda un mail con lo que compró. Conviene usar una cuenta de Gmail de la tienda.</p>
+    <ol>
+     <li>En tu <strong>Cuenta de Google</strong>, entrá a <strong>Seguridad</strong> y activá la <strong>Verificación en 2 pasos</strong>. Sin eso, Google no deja crear la clave del paso siguiente.</li>
+     <li>Entrá a <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noopener">Contraseñas de aplicaciones</a>, escribí un nombre como «Tienda» y creala.</li>
+     <li>Google te muestra una clave de 16 letras una sola vez. Copiala y pegala acá abajo. No es la contraseña de tu cuenta.</li>
+    </ol>
+    <p class="note">Con cuentas de trabajo o de escuela, o con la Protección avanzada de Google, esta opción puede no aparecer.</p>
+    <label class="note" for="wGu">Cuenta de Gmail que envía los avisos</label><input id="wGu" type="email" placeholder="tutienda@gmail.com" autocomplete="off">
+    <label class="note" for="wGp">Contraseña de aplicación (16 letras)</label><input id="wGp" type="password" autocomplete="off">
+    <label class="note" for="wGt">Mail donde querés recibir los avisos</label><input id="wGt" type="email" placeholder="vos@gmail.com" autocomplete="off">
+    <p class="wiz-st" data-st-txt="gmail"></p>
+   </section>
+
+   <section class="wiz-p" data-w="2" hidden>
+    <h3>3. Mercado Pago, para cobrar</h3>
+    <p>Hay dos formas. Podés empezar por la primera y sumar la segunda después.</p>
+    <p><strong>Forma simple: un link de pago por producto.</strong> En tu cuenta de Mercado Pago creá un <strong>Link de pago</strong> por producto y color, con su precio, y pegalos en la tabla de productos de más abajo. Los cuadernos con esquinas metálicas llevan un segundo link con ese precio.</p>
+    <p><strong>Forma completa: cobrar el carrito entero.</strong> El cliente paga todo junto y vos recibís el aviso por mail.</p>
+    <ol>
+     <li>Entrá a <a href="https://www.mercadopago.com.ar/developers/panel/app" target="_blank" rel="noopener">Mercado Pago Developers, Integraciones</a> con tu cuenta de Mercado Pago y creá una aplicación para la tienda.</li>
+     <li>Abrí la aplicación y, en el menú de la izquierda, tocá <strong>Credenciales</strong>.</li>
+     <li>Elegí <strong>Producción</strong> y tocá <strong>Activar ambiente de producción</strong>. Te pide el rubro y la dirección de la tienda.</li>
+     <li>Copiá el <strong>Access Token</strong> y pegalo acá abajo. Si querés probar primero sin cobros reales, usá el Access Token de prueba.</li>
+    </ol>
+    <label class="note" for="wMp">Access Token de Mercado Pago</label><input id="wMp" type="password" autocomplete="off" placeholder="APP_USR-…">
+    <p class="wiz-st" data-st-txt="mercadopago"></p>
+   </section>
+
+   <section class="wiz-p" data-w="3" hidden>
+    <h3>4. Correo Argentino, para calcular el envío</h3>
+    <p>Con esto, la tienda muestra el costo real del envío a sucursal según el código postal del cliente. Mientras tanto usa las tarifas por zona que cargues más abajo.</p>
+    <ol>
+     <li>Creá tu cuenta en <a href="https://www.correoargentino.com.ar/MiCorreo/public/" target="_blank" rel="noopener">MiCorreo</a>. Se puede con DNI o con CUIT.</li>
+     <li>Pedile a Correo Argentino las <strong>credenciales de la API de MiCorreo</strong> (un usuario y una contraseña) y tu <strong>número de cliente</strong>. Primero las de prueba y después las de producción.</li>
+     <li>Pegalos acá abajo, con el código postal desde donde despachás y tus datos de remitente.</li>
+    </ol>
+    <label class="note" for="wCe">Modo</label><select id="wCe"><option value="test">Prueba</option><option value="prod">Producción</option></select>
+    <label class="note" for="wCu">Usuario de la API</label><input id="wCu" type="text" autocomplete="off">
+    <label class="note" for="wCp">Contraseña de la API</label><input id="wCp" type="password" autocomplete="off">
+    <label class="note" for="wCc">Número de cliente</label><input id="wCc" type="text" inputmode="numeric" autocomplete="off">
+    <label class="note" for="wCo">Código postal desde donde despachás</label><input id="wCo" type="text" inputmode="numeric" maxlength="4" placeholder="5500" autocomplete="off">
+    <label class="note" for="wRn">Remitente: nombre</label><input id="wRn" type="text" autocomplete="off">
+    <label class="note" for="wRd">Remitente: dirección</label><input id="wRd" type="text" autocomplete="off">
+    <label class="note" for="wRt">Remitente: teléfono</label><input id="wRt" type="tel" autocomplete="off">
+    <p class="wiz-st" data-st-txt="correo"></p>
+   </section>
+
+   <section class="wiz-p" data-w="4" hidden>
+    <h3>5. Guardar y probar</h3>
+    <ol>
+     <li>Tocá <strong>Armar el texto para Vercel</strong> y después <strong>Copiar</strong>.</li>
+     <li>En Vercel, abrí tu proyecto y entrá a <strong>Settings</strong> y después a <strong>Environment Variables</strong>. Pegá el texto entero en el primer campo: Vercel separa cada línea. Tocá <strong>Save</strong>.</li>
+     <li>Entrá a <strong>Deployments</strong>, tocá los tres puntos del último y elegí <strong>Redeploy</strong>, para que el servidor use las claves nuevas.</li>
+     <li>Volvé acá y tocá <strong>Probar conexiones</strong>.</li>
+     <li>Para precios, links de pago, zonas de envío y la dirección del servidor, tocá <strong>Generar tienda.js</strong> al final de esta página y reemplazá ese archivo en GitHub (no lleva ninguna clave).</li>
+    </ol>
+    <div class="row" style="justify-content:flex-start;gap:10px"><button class="save" id="wEnv" type="button">Armar el texto para Vercel</button><button class="save" id="wEnvCopy" type="button" style="background:none;color:var(--ink)" disabled>Copiar</button><button class="save" id="wTest" type="button" style="background:none;color:var(--ink)">Probar conexiones</button></div>
+    <p class="msg" id="wMsg" aria-live="polite"></p>
+    <textarea id="wOut" readonly hidden aria-label="Texto para pegar en Vercel"></textarea>
+   </section>
+   <div class="row" style="justify-content:space-between"><button class="save" id="wPrev" type="button" style="background:none;color:var(--ink)">Anterior</button><button class="save" id="wNext" type="button">Siguiente</button></div>
   </div>
   <div id="admBody" hidden>
   <p class="note">Cargá el precio en pesos, el stock y el link de pago de Mercado Pago de cada producto. Solo vos y quien tenga permiso de editor pueden guardar. El link tiene que empezar con https:// y ser de mercadopago.com, mercadopago.com.ar o mpago.la.</p>
@@ -879,7 +967,7 @@ $('admCoSave').addEventListener('click',()=>{if(!DB||canAdmin!==true)return;cons
 $('admShSave').addEventListener('click',()=>{if(!DB||canAdmin!==true)return;const v=$('admSh').value.trim(),ok=v===''||coOk(v);$('admSh').classList.toggle('bad',!ok);if(!ok){$('admShMsg').textContent='La dirección tiene que empezar con https://';return}
  save($('admShSave'),$('admShMsg'),'products/tienda-config',{wa:CFG.wa,waMsg:CFG.waMsg,checkout:CFG.checkout,ship:v,updated:Date.now()})});
 function admin(soft){
- if(NODB){for(const k of['admGuide','admCb','admEsq','admExport'])$(k).hidden=false}
+ if(NODB){for(const k of['admGuide','admCb','admEsq','admExport'])$(k).hidden=false;wizInit()}
  if(!NODB&&canAdmin!==true){$('admBody').hidden=true;$('admState').textContent=canAdmin===null?'Comprobando tus permisos…':'Esta sección es solo para quien administra la tienda.';return}
  $('admBody').hidden=false;
  $('admState').textContent=NODB?'Estás en la tienda publicada: acá no se guarda nada. Completá los datos y generá tienda.js para publicarlos.':dbState;
@@ -907,6 +995,37 @@ function genTienda(){
  return '/* Ajustes de la tienda Attico, generados desde #gestion el '+new Date().toLocaleDateString('es-AR')+'.\n   Nunca pongas acá claves ni el Access Token de Mercado Pago: este archivo es público. */\nwindow.TIENDA='+JSON.stringify(T,null,1)+';\n'}
 $('admGen').addEventListener('click',()=>{const t=genTienda();if(t==null)return;$('admOut').value=t;$('admOut').hidden=false;$('admCopy').disabled=false;$('admGenMsg').textContent='Listo. Copialo y pegalo en public/attico/tienda.js.'});
 $('admCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('admOut').value);$('admGenMsg').textContent='Copiado.'}catch(e){$('admOut').select();$('admGenMsg').textContent='Seleccioné el texto: copialo con Ctrl+C o mantené apretado para copiar.'}});
+/* asistente de configuración (#gestion): guía paso a paso, estado de cada conexión y texto para Vercel */
+const WIZ={paso:0,st:{servidor:'falta',gmail:'falta',mercadopago:'falta',correo:'falta'},det:{}};
+const wizSrv=()=>{const v=$('wSrv').value.trim().replace(/\/+$/,'');return coOk(v)?v:''};
+function wizGo(n){WIZ.paso=Math.max(0,Math.min(4,n));document.querySelectorAll('.wiz-p').forEach(p=>p.hidden=+p.dataset.w!==WIZ.paso);document.querySelectorAll('#wizNav button').forEach(b=>b.setAttribute('aria-current',+b.dataset.w===WIZ.paso?'step':'false'));$('wPrev').disabled=WIZ.paso===0;$('wNext').hidden=WIZ.paso===4}
+function wizPaint(){const txt={ok:'Conectado',falta:'Falta configurar',error:'Hay un error',probando:'Probando…'};
+ document.querySelectorAll('[data-st]').forEach(i=>{const k=i.dataset.st,e=k==='guardar'?(Object.values(WIZ.st).every(x=>x==='ok')?'ok':'falta'):WIZ.st[k];i.className='dot '+e;i.title=txt[e]||''});
+ document.querySelectorAll('[data-st-txt]').forEach(p=>{const k=p.dataset.stTxt,e=WIZ.st[k];p.className='wiz-st '+e;p.textContent=e==='ok'&&WIZ.det[k]?WIZ.det[k]:(txt[e]||'')+(WIZ.det[k]?': '+WIZ.det[k]:'.')})}
+async function wizTest(){const s=wizSrv()||(coOk(CFG.checkout)?new URL(CFG.checkout).origin:'');
+ if(!s){WIZ.st.servidor='falta';WIZ.det.servidor='pegá la dirección del servidor en el paso 1';wizPaint();return}
+ for(const k in WIZ.st)WIZ.st[k]='probando';wizPaint();
+ try{const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),20000);const r=await fetch(s+'/api/estado',{signal:ctl.signal});clearTimeout(t);const j=await r.json();
+  WIZ.st.servidor='ok';WIZ.det.servidor='La tienda llega a tu servidor.';
+  for(const k of['gmail','mercadopago','correo']){const x=j[k]||{};WIZ.st[k]=['ok','falta','error'].includes(x.estado)?x.estado:'error';WIZ.det[k]=String(x.detalle||'').slice(0,200)}}
+ catch(e){for(const k in WIZ.st)WIZ.st[k]='falta';WIZ.st.servidor='error';WIZ.det={servidor:'no se pudo conectar. Revisá la dirección, que el proyecto esté publicado en Vercel y que ORIGENES_PERMITIDOS tenga la dirección de esta tienda'}}
+ wizPaint()}
+function wizEnv(){const v=id=>$(id).value.trim(),q=x=>/^[\[{]/.test(x)?"'"+x.replace(/'/g,'')+"'":x.replace(/[\r\n]+/g,' '),L=[],add=(k,x)=>{if(x!==''&&x!=null)L.push(k+'='+q(String(x)))};
+ const precios={};$('admRows').querySelectorAll('tr[data-id]').forEach(tr=>{const p=tr.querySelector('[data-f=price]').value.trim();if(p!=='')precios[tr.dataset.id]=Math.max(0,Math.round(+p))});
+ const zs=[];$('zRows').querySelectorAll('tr').forEach(tr=>{const g=k=>tr.querySelector(`[data-z="${k}"]`),from=+g('from').value,to=+g('to').value,pr=g('price').value.trim();if(Number.isInteger(from)&&Number.isInteger(to)&&pr!=='')zs.push({name:g('name').value.trim(),from,to,price:+pr,days:g('days').value.trim()})});
+ const tienda=location.origin+location.pathname;
+ L.push('# Tienda');add('STORE_URL',tienda);add('ORIGENES_PERMITIDOS',location.origin);
+ L.push('# Mercado Pago');add('MP_ACCESS_TOKEN',v('wMp'));if(Object.keys(precios).length)add('PRICES_JSON',JSON.stringify(precios));add('ESQ_PRECIO',ESQ());add('ESQ_EN',((TIENDA.esquinas||{}).en||[]).join(','));
+ L.push('# Correo Argentino');add('CA_ENTORNO',v('wCe'));add('CA_USER_TOKEN',v('wCu'));add('CA_PASSWORD_TOKEN',v('wCp'));add('CA_CUSTOMER_ID',v('wCc'));add('CA_ORIGEN_CP',v('wCo'));add('REMITENTE_NOMBRE',v('wRn'));add('REMITENTE_DIRECCION',v('wRd'));add('REMITENTE_TELEFONO',v('wRt'));if(zs.length)add('ZONAS_JSON',JSON.stringify(zs));
+ L.push('# Gmail');add('GMAIL_USUARIO',v('wGu'));add('GMAIL_CLAVE_APP',v('wGp').replace(/\s/g,''));add('AVISOS_PARA',v('wGt'));
+ return L.join('\n')+'\n'}
+$('wizNav').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b)wizGo(+b.dataset.w)});
+$('wPrev').addEventListener('click',()=>wizGo(WIZ.paso-1));$('wNext').addEventListener('click',()=>wizGo(WIZ.paso+1));
+$('wTest').addEventListener('click',wizTest);
+$('wSrv').addEventListener('change',()=>{const s=wizSrv();if(s){$('admCo').value=s+'/api/checkout';$('admSh').value=s+'/api/envio'}wizTest()});
+$('wEnv').addEventListener('click',()=>{$('wOut').value=wizEnv();$('wOut').hidden=false;$('wEnvCopy').disabled=false;$('wMsg').textContent='Listo. Copialo y pegalo en Vercel, en Environment Variables.'});
+$('wEnvCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('wOut').value);$('wMsg').textContent='Copiado.'}catch(e){$('wOut').select();$('wMsg').textContent='Seleccioné el texto: copialo con Ctrl+C o mantené apretado para copiar.'}});
+function wizInit(){if(WIZ.init)return;WIZ.init=1;const s=coOk(CFG.checkout)?new URL(CFG.checkout).origin:coOk(CFG.ship)?new URL(CFG.ship).origin:'';if(s)$('wSrv').value=s;wizGo(0);wizPaint();if(s)wizTest()}
 async function save(btn,msg,path,data){btn.disabled=true;msg.textContent='Guardando…';try{await DB.doc(path).set(data);msg.textContent='Guardado'}catch(err){msg.textContent='No se pudo guardar: hace falta ser editor de esta página.'}btn.disabled=false}
 $('admRows').addEventListener('click',e=>{const b=e.target.closest('.save');if(!b||!DB||canAdmin!==true)return;const tr=b.closest('tr'),f=k=>tr.querySelector(`[data-f="${k}"]`),msg=tr.querySelector('.msg');
  if(tr.dataset.card){save(b,msg,'products/card-'+tr.dataset.card,{tag:f('tag').value.trim().slice(0,24),updated:Date.now()});return}
