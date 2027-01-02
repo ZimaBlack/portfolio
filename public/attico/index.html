@@ -228,6 +228,8 @@ legend span{color:var(--mute);font-weight:400}
 .seg[data-o=format]{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr))}
 .seg[data-o=sheet] button{justify-content:flex-start;padding-left:14px}
 .opts .sw{gap:8px}
+.seg[data-o=corners] button{flex-direction:column;gap:2px}
+.seg button small{display:block;font-size:12px;font-weight:400;color:var(--mute)}
 .pg{width:16px;height:20px;border-radius:0;background:#efe8d8;flex:none}
 .pg.punteada{background:radial-gradient(circle,#777 0.9px,transparent 1.2px) 0 0/4px 4px #efe8d8}
 .pg.rayada{background:linear-gradient(#8a96a3 .6px,transparent .7px) 0 0/4px 4px,#efe8d8}
@@ -631,7 +633,7 @@ function syncUI(){
  $('pName').textContent=PRODUCT.title(S);
  fichaInfo('p',INFO[cardKey(S)],PRODUCT.lede);cbNote($('pCb'),curItem()&&curItem().price!=null?curItem().price+extraDe(S):null);
  {const it=curItem(),ex=extraDe(S),pr=it&&it.price!=null?it.price+ex:null;$('pPrice').innerHTML=esc(money(pr))+(it&&it.stock===0?'<small>Sin stock</small>':ex&&pr!=null?`<small>Incluye esquinas metálicas (+ ${esc(money(ex))})</small>`:'');mpBtn($('cMp'),it,ex);
- const cb=document.querySelector('[data-o="corners"] button[data-v="con"]');if(cb){const ok=esqOk(S);cb.disabled=!ok;cb.title=ok?'':'Las esquinas metálicas se ofrecen en el Clásico A4 y A5';cb.textContent=ok&&ESQ()?'Con esquinas (+ '+money(ESQ())+')':'Con esquinas'}}
+ const cb=document.querySelector('[data-o="corners"] button[data-v="con"]');if(cb){const ok=esqOk(S);cb.disabled=!ok;cb.title=ok?'':'Las esquinas metálicas se ofrecen en el Clásico A4 y A5';cb.innerHTML=ok&&ESQ()?'Con esquinas<small>+ '+esc(money(ESQ())).replace(' ','&nbsp;')+'</small>':'Con esquinas';cb.setAttribute('aria-label',ok&&ESQ()?'Con esquinas, más '+money(ESQ()):'Con esquinas')}}
  strip();sizes();
  const r=document.documentElement.style,acc=accent();r.setProperty('--acc',acc);
  const [R,G,B]=[1,3,5].map(i=>parseInt(acc.slice(i,i+2),16)/255);
