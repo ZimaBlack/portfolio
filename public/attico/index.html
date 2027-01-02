@@ -5,11 +5,21 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Attico · Cuadernos Artesanales</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <script src="tienda.js"></script>
 <script>
 /* En celular no se carga el 3D (pesa y se pone lento): se muestran las fotos. La decisión se toma una vez al abrir la página. */
 window.ATTICO_FOTOS=matchMedia('(max-width:680px)').matches||(matchMedia('(hover:none) and (pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600);
 if(window.ATTICO_FOTOS)document.documentElement.classList.add('fotos');
+/* pantalla de carga: se va cuando la portada está lista, o a los 8 segundos pase lo que pase */
+window.__ldrOff=()=>{const l=document.getElementById('ldr');if(l&&!l.classList.contains('off')){l.classList.add('off');setTimeout(()=>l.remove(),800)}};
+setTimeout(()=>window.__ldrOff(),8000);
+addEventListener('error',()=>setTimeout(()=>window.__ldrOff(),600));
+addEventListener('load',()=>{const h=location.hash.slice(1);if(window.ATTICO_FOTOS||!window.THREE||(h&&h!=='inicio'))setTimeout(()=>window.__ldrOff(),250)});
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -132,7 +142,7 @@ body.fly .top,body.fly .hh-txt,body.fly #v-inicio,body.fly .ship,body.fly footer
 .hh-fan a:hover{opacity:.85}
 .hh-fan img{width:100%;height:100%;object-fit:cover;display:block}
 /* portada en escritorio: título más ancho (menos cortes) y cuadernos más grandes */
-@media(min-width:1024px){.hhero{grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr)}.hh-txt{max-width:860px}.hh-txt h2{max-width:28ch}.hh-stage{height:clamp(480px,78vh,820px)}.hh-fan{max-width:680px}.hh-fan a{max-width:320px}}
+@media(min-width:1024px){.hhero{grid-template-columns:minmax(0,35fr) minmax(0,65fr);position:relative}.hh-txt{position:relative;z-index:2;max-width:none;padding-right:2vw}.hh-txt h2{max-width:none;font-size:clamp(34px,3.3vw,54px)}.hh-stage{height:clamp(520px,84vh,900px);z-index:1}:root:not(.fotos) .hh-stage{margin-left:-10vw}.hh-fan{max-width:760px}.hh-fan a{max-width:360px}}
 @media(max-width:680px){.fotos .stage{height:auto;aspect-ratio:1/1}.fotos .mph{object-fit:cover}}
 .home-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:0 28px}
 .home-hd h1{font-size:clamp(16px,1.4vw,20px);text-transform:uppercase;letter-spacing:.34em;font-weight:600}
@@ -334,9 +344,17 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
  .wa{right:14px;bottom:max(14px,env(safe-area-inset-bottom,0px))}
  .gal .th button{width:60px;height:60px}
 }
+/* pantalla de carga: tapa la portada hasta que el 3D o las fotos estén listos */
+.ldr{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:18px;background:var(--bg);transition:opacity .6s cubic-bezier(.4,0,.2,1),visibility .6s}
+.ldr i{width:26px;height:26px;background:#cf2f21;transform:rotate(45deg);animation:ldr 1.4s cubic-bezier(.4,0,.2,1) infinite}
+.ldr span{font-size:13px;letter-spacing:.32em;text-transform:uppercase;color:var(--mute);padding-left:.32em}
+.ldr.off{opacity:0;visibility:hidden;pointer-events:none}
+@keyframes ldr{0%,100%{transform:rotate(45deg) scale(.72);opacity:.55}50%{transform:rotate(225deg) scale(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){.ldr i{animation:none}}
 </style>
 </head>
 <body>
+<div class="ldr" id="ldr" role="status" aria-label="Cargando la tienda"><i aria-hidden="true"></i><span>Attico</span></div>
 <header class="band top" id="top" style="padding-block:0">
  <nav class="wrap">
   <a class="brand" href="#inicio" aria-label="Attico, cuadernos artesanales"><img class="lg-d" src="logo_light.png" alt="Attico" height="44"><img class="lg-l" src="logo_dark.png" alt="Attico" height="44"></a>
@@ -826,6 +844,7 @@ $('cartList').addEventListener('click',e=>{const b=e.target.closest('[data-rm]')
 /* ---------- three ---------- */
 const GLOK=!window.ATTICO_FOTOS&&(()=>{try{const c=document.createElement('canvas');return !!(c.getContext('webgl2')||c.getContext('webgl'))}catch(e){return false}})();
 if(window.ATTICO_FOTOS||!window.THREE||!GLOK){
+ if(document.readyState==='complete')setTimeout(()=>window.__ldrOff(),250);else addEventListener('load',()=>setTimeout(()=>window.__ldrOff(),250));
  // sin 3D: fotos reales en el visor y en el inicio
  document.documentElement.classList.add('fotos');
  PRODUCT.lede=PRODUCT.lede.replace(', abrilo y miralo de cerca','');$('pLede').textContent=PRODUCT.lede;
@@ -1642,7 +1661,7 @@ async function fanBuild(){if(FAN.busy||FAN.ready)return;FAN.busy=1;stage.style.o
  // si el visitante se fue de la home antes de terminar, descarto lo armado y dejo el cuaderno de la ficha como estaba
  if(!HERO.on||FAN.items.length<FSPEC().length){for(const it of FAN.items)scene.remove(it.g);FAN.items=[];window.__apply3d();return}
  const main=FAN.items[FAN.items.length-1];FAN.S0=main.sc*0.74*HSC();Object.assign(S,main.spec);window.__apply3d();
- FAN.ready=1;HERO.t=0;}
+ FAN.ready=1;HERO.t=0;requestAnimationFrame(()=>requestAnimationFrame(()=>window.__ldrOff()));}
 const _m=new T.Matrix4(),_q=new T.Quaternion(),_p=new T.Vector3(),_s=new T.Vector3(),_e=new T.Euler(0.16,0.5,-0.02),_qe=new T.Quaternion().setFromEuler(_e);
 function fanFrame(dt){
  if(!FAN.ready){fanBuild();floatG.visible=false;shadowG.visible=false;return}
