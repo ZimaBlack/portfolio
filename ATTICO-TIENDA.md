@@ -2,15 +2,24 @@
 
 La tienda se publica en GitHub Pages junto con el portfolio: `https://zimablack.github.io/portfolio/attico/`.
 En Pages no hay base de datos, así que lo que se guarda en el administrador dentro de Claude no aparece acá.
-Los datos que tienen que verse en la página publicada van en el bloque `TIENDA` del principio del script de `public/attico/index.html`.
+Los datos que tienen que verse en la página publicada van en `public/attico/tienda.js`.
 
-## Qué se carga en el bloque TIENDA
+## Cómo cargar precios y links de Mercado Pago
+1. Abrí la tienda publicada con `#gestion` al final de la dirección (no está en el menú).
+2. Seguí la guía de esa pantalla: completá precios, links de pago de Mercado Pago, WhatsApp, zonas de envío y cashback.
+3. Tocá «Generar tienda.js», copiá el texto y reemplazá todo `public/attico/tienda.js` en GitHub (lápiz → pegar → Commit changes). Pages se actualiza en uno o dos minutos.
+
+El Access Token de Mercado Pago nunca va en `tienda.js` ni en el repositorio: va solo en las variables del servidor de cobro (Vercel).
+
+## Qué tiene tienda.js
 | Campo | Para qué |
 |---|---|
 | `whatsapp` | Número con código de país, solo números. Muestra el botón flotante y el link «Preguntar el costo por WhatsApp» en el cotizador. |
 | `cobro` | Dirección de `attico-checkout/api/checkout` cuando esté publicada. Activa «Pagar todo con Mercado Pago». |
 | `envioServidor` | Dirección de `attico-checkout/api/envio`. Suma el link a la tarifa en vivo de Correo Argentino. |
 | `zonas` | Tabla de envío a sucursal por código postal. Con `price: null` la página dice que el costo todavía no está cargado. |
+| `productos` | Precio, stock y link de pago por producto y color (por su código, como `attico-clasico-a5-negro`). |
+| `etiquetas` | Etiqueta de una tarjeta del catálogo, como «Destacado». |
 | `cashback` | Regla de cashback, apagada (`activo: false`). |
 
 ## Envíos

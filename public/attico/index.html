@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Attico · Cuadernos Artesanales</title>
 <meta name="robots" content="noindex">
+<script src="tienda.js"></script>
 <script>
 /* En celular no se carga el 3D (pesa y se pone lento): se muestran las fotos. La decisión se toma una vez al abrir la página. */
 window.ATTICO_FOTOS=matchMedia('(max-width:680px)').matches||(matchMedia('(hover:none) and (pointer:coarse)').matches&&Math.min(screen.width,screen.height)<=600);
@@ -126,9 +127,9 @@ body.fly .top,body.fly .hh-txt,body.fly #v-inicio,body.fly .ship,body.fly footer
 .hh-stage>.hh-fan{position:absolute;inset:0;margin:auto;height:fit-content;padding:0 max(5vw,16px)}
 .fotos .hh-stage>.hh-fan{position:static;padding:0}
 .hh-fan{display:flex;justify-content:center;width:100%;max-width:520px;box-sizing:border-box}
-.hh-fan a{flex:1 1 0;max-width:250px;aspect-ratio:4/5;background:#fff;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.55);transition:transform .4s}
-.hh-fan a:first-child{transform:rotate(-4deg) translateX(10px)}
-.hh-fan a:last-child{transform:rotate(4deg) translateX(-10px) translateY(14px)}
+.hh-fan{gap:clamp(8px,2vw,24px)}
+.hh-fan a{flex:1 1 0;max-width:250px;aspect-ratio:4/5;background:#fff;overflow:hidden;transition:opacity .3s}
+.hh-fan a:hover{opacity:.85}
 .hh-fan img{width:100%;height:100%;object-fit:cover;display:block}
 @media(max-width:680px){.fotos .stage{height:auto;aspect-ratio:1/1}.fotos .mph{object-fit:cover}}
 .home-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;padding-block:0 28px}
@@ -173,6 +174,7 @@ body.fly .top,body.fly .hh-txt,body.fly #v-inicio,body.fly .ship,body.fly footer
 .gal .th button[aria-current=true]{border-color:var(--ink)}
 .gal .th img{width:100%;height:100%;object-fit:cover;display:block}
 .info{display:grid;gap:18px;align-content:start}
+.mp[hidden]{display:none}
 .mp{min-height:52px;padding:0 22px;border:0;background:#009ee3;color:#fff;font-weight:700;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 .mp[aria-disabled=true]{background:var(--bg2);color:var(--mute);cursor:default}
 .stock{font-size:14px;color:var(--mute);margin:0}
@@ -290,6 +292,18 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
  nav ul{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* en modo claro el fondo blanco de las fotos se funde con el papel: sin recuadros blancos */
+.light .hh-fan a,.light .card2 .ph,.light .gal .big,.light .gal .th button,.light .strip button.t,.light .res img,.light.fotos #stage,.light .adm td.name img{background:transparent}
+.light .hh-fan img,.light .card2 .ph img,.light .gal .big img,.light .gal .th img,.light .strip button.t img,.light .mph,.light .res img,.light .adm td.name img{mix-blend-mode:multiply}
+.certs{display:grid;gap:14px;margin:0;padding:0;list-style:none}
+.certs li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.certs .mk{width:64px;height:64px;display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;font-weight:700;font-size:15px}
+.certs img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:6px}
+.certs strong{display:block}
+.txt h2{font-size:clamp(22px,2.2vw,28px);margin-top:12px}
+.guide{display:grid;gap:10px;padding:16px;border:1px solid var(--line);background:var(--bg2)}
+.guide h2{font-size:20px;margin:0}.guide ol{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}.guide p{margin:0;font-size:15px}
+#admOut{width:100%;min-height:220px;font:13px/1.4 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
 .feat{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;line-height:1.45}
 .feat[hidden],.seals-w[hidden],.cb[hidden]{display:none}
 .feat li::marker{color:var(--mute)}
@@ -329,7 +343,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
 <header class="band top" id="top" style="padding-block:0">
  <nav class="wrap">
   <a class="brand" href="#inicio" aria-label="Attico, cuadernos artesanales"><img class="lg-d" src="logo_light.png" alt="Attico" height="44"><img class="lg-l" src="logo_dark.png" alt="Attico" height="44"></a>
-  <ul><li><a href="#inicio">Tienda</a></li><li><a href="#productos">Productos</a></li><li><a href="#nosotros">Sobre nosotros</a></li><li><a href="#sobre-el-producto">Sobre el producto</a></li></ul>
+  <ul><li><a href="#inicio">Tienda</a></li><li><a href="#productos">Productos</a></li><li><a href="#sobre-el-producto">Sobre el producto</a></li></ul>
   <div class="right"><button class="ico" id="bTheme" type="button" aria-label="Modo oscuro" title="Modo oscuro" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg></button><button class="cart" id="bCart" type="button" aria-label="Abrir el carrito">Carrito <b id="nCart">0</b></button></div>
  </nav>
 </header>
@@ -376,25 +390,25 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
   </div>
  </div>
 </section>
-<section class="view band" id="v-nosotros">
- <div class="wrap txt">
-  <p class="crumbs"><a href="#inicio">Tienda</a> / Sobre nosotros</p>
-  <h1>Sobre nosotros</h1>
-  <p>Attico hace cuadernos artesanales.</p>
-  <p class="banner">Este texto queda para que lo completes con la historia de la marca.</p>
- </div>
-</section>
 <section class="view band" id="v-sobre">
  <div class="wrap txt">
   <p class="crumbs"><a href="#inicio">Tienda</a> / Sobre el producto</p>
   <h1>Sobre el producto</h1>
+  <p>Cuadernos y libretas artesanales, hechos a mano en Mendoza.</p>
   <ul>
-   <li>Cuadernos Attico de tapa dura forrada con vinilo mate en negro o rojo, con un rombo hundido al frente y elástico al tono.</li>
-   <li>Papel y cartón con certificación FSC, papel de tono ahuesado que no cansa la vista y productos libres de cloro (ECF o TCF según el papel).</li>
-   <li>Línea Clásico, cosida y con lomo recto, y línea Anillado, con doble aro metálico.</li>
-   <li>Tamaños A4, A5, A5-H, A6 y A6-H. El A6 vertical lleva una solapa con muesca en V en lugar del rombo.</li>
-   <li>Hojas lisas, rayadas, punteadas o cuadriculadas, y esquineros metálicos opcionales.</li>
-   <li>Libretas cosidas A4 y A6 en negro o roja, y el pack Krafterpack A6.</li>
+   <li><strong>Attico Clásico:</strong> encuadernación cosida y tapa dura forrada con vinilo mate, en negro o rojo. Se abre a 180º.</li>
+   <li><strong>Attico Anillado:</strong> doble alambre metálico negro y tapa dura forrada con vinilo mate. Se abre a 360º.</li>
+   <li><strong>Libretas:</strong> costura expuesta, tapa blanda y rombo calado en tapa y contratapa.</li>
+   <li><strong>Krafterpack:</strong> set de 2 libretas A6 de papel de caña de azúcar.</li>
+   <li>Cinta marcapáginas, cierre elástico y sobre interior para guardar papeles en los cuadernos. Esquinas metálicas opcionales.</li>
+   <li>Papel de 80 g de tono ahuesado, que no cansa la vista.</li>
+  </ul>
+  <h2>Materiales certificados</h2>
+  <p>Compramos el papel y el cartón con certificación, así que cada cuaderno se fabrica con materiales certificados.</p>
+  <ul class="certs">
+   <li><img src="sellos/fsc.png" alt="FSC"><span><strong>FSC</strong>Papel y cartón con certificación FSC, que garantiza la gestión forestal responsable. En todos los productos.</span></li>
+   <li><span class="mk">ECF</span><span><strong>ECF · Libre de Cloro Elemental</strong>El papel ahuesado de los cuadernos Attico y de las libretas A4 y A5 se blanquea sin cloro elemental.</span></li>
+   <li><span class="mk">TCF</span><span><strong>TCF · Totalmente Libre de Cloro</strong>El papel ecológico de caña de azúcar de la libreta A6 y el Krafterpack es totalmente libre de cloro.</span></li>
   </ul>
   <p><a href="#productos">Ver los productos</a></p>
  </div>
@@ -403,6 +417,19 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
  <div class="wrap adm">
   <h1>Administrar productos</h1>
   <p class="banner" id="admState">Conectando con la base de datos…</p>
+  <div class="guide" id="admGuide" hidden>
+   <h2>Cómo activar el cobro con Mercado Pago</h2>
+   <p><strong>Con un link de pago por producto</strong> (lo más simple, no hace falta servidor):</p>
+   <ol>
+    <li>En tu cuenta de Mercado Pago, entrá a la sección de <strong>Link de pago</strong> y creá un link por producto y color, con su precio.</li>
+    <li>Pegá cada link y su precio en la tabla de abajo. El stock es opcional: vacío no muestra nada y 0 muestra «Sin stock».</li>
+    <li>Completá WhatsApp, las zonas de envío y, si querés, el cashback.</li>
+    <li>Tocá <strong>Generar tienda.js</strong> y después <strong>Copiar</strong>.</li>
+    <li>En GitHub, abrí el repositorio portfolio, el archivo <strong>public/attico/tienda.js</strong>, tocá el lápiz para editarlo, reemplazá todo el texto por el que copiaste y guardá con <strong>Commit changes</strong>. En uno o dos minutos la tienda publicada muestra los precios y los botones de pago.</li>
+   </ol>
+   <p>El link de pago cobra solo el producto: el envío y las esquinas metálicas se cobran aparte hasta que esté el cobro del carrito.</p>
+   <p><strong>Para cobrar todo el carrito junto</strong>, con envío incluido, hay que publicar el servidor de cobro (attico-checkout) en Vercel con tu Access Token de Mercado Pago en las variables de Vercel, y pegar su dirección en «Cobro del carrito». El Access Token nunca va en esta página ni en GitHub.</p>
+  </div>
   <div id="admBody" hidden>
   <p class="note">Cargá el precio en pesos, el stock y el link de pago de Mercado Pago de cada producto. Solo vos y quien tenga permiso de editor pueden guardar. El link tiene que empezar con https:// y ser de mercadopago.com, mercadopago.com.ar o mpago.la.</p>
   <fieldset style="display:grid;gap:10px;max-width:640px"><legend style="font-size:18px">Botón de WhatsApp</legend>
@@ -427,7 +454,16 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
    <div class="scroll"><table><thead><tr><th>Zona</th><th style="width:110px">CP desde</th><th style="width:110px">CP hasta</th><th style="width:130px">Precio ($)</th><th style="width:110px">Días</th><th></th></tr></thead><tbody id="zRows"></tbody></table></div>
    <div class="row" style="justify-content:flex-start"><button class="save" id="zAdd" type="button" style="background:none;color:var(--ink)">Agregar zona</button><button class="save" id="zSave" type="button">Guardar zonas</button><span class="msg" id="zMsg"></span></div>
   </fieldset>
+  <fieldset id="admCb" hidden style="display:grid;gap:10px;max-width:640px"><legend style="font-size:18px">Cashback</legend>
+   <label class="note" style="display:flex;gap:10px;align-items:center"><input type="checkbox" id="cbOn" style="width:20px;min-height:20px"> Activar: el cliente ve cuánto descuento suma para su próxima compra</label>
+   <div class="row" style="justify-content:flex-start;gap:10px"><label class="note">Porcentaje <input id="cbPct" class="sm" type="number" min="1" max="50" inputmode="numeric"></label><label class="note">Compra mínima ($) <input id="cbMin" class="sm" type="number" min="0" inputmode="numeric"></label><label class="note">Válido por (días) <input id="cbDays" class="sm" type="number" min="0" inputmode="numeric"></label></div>
+   <p class="note">Por ahora la tienda solo muestra el aviso. Para entregar y canjear los cupones hace falta sumar esa parte al servidor de cobro.</p>
+  </fieldset>
   <div class="scroll"><table><thead><tr><th>Producto</th><th style="width:130px">Precio ($)</th><th style="width:100px">Stock</th><th>Link de Mercado Pago / Etiqueta</th><th></th></tr></thead><tbody id="admRows"></tbody></table></div>
+  <div id="admExport" hidden style="display:grid;gap:10px">
+   <div class="row" style="justify-content:flex-start;gap:10px"><button class="save" id="admGen" type="button">Generar tienda.js</button><button class="save" id="admCopy" type="button" style="background:none;color:var(--ink)" disabled>Copiar</button><span class="msg" id="admGenMsg"></span></div>
+   <textarea id="admOut" readonly aria-label="Contenido de tienda.js para pegar en GitHub" hidden></textarea>
+  </div>
   </div>
  </div>
 </section>
@@ -482,7 +518,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
 <section class="band ship" id="envios">
  <div class="wrap"><p>Envíos a todo el país,<span>a sucursal</span></p></div>
 </section>
-<footer class="band"><span>Attico · cuadernos artesanales</span><span>Prototipo de tienda</span></footer>
+<footer class="band"><span>Attico · cuadernos artesanales hechos a mano en Mendoza</span><span><a href="#sobre-el-producto">Sobre el producto</a></span></footer>
 </main>
 <aside class="drawer" id="drawer" aria-label="Carrito">
  <header><h2>Tu carrito</h2><button class="x" id="bClose" type="button" aria-label="Cerrar el carrito">✕</button></header>
@@ -513,27 +549,8 @@ if(!window.ATTICO_FOTOS)document.write('<script src="three-attico.min.js"><\/scr
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- producto: variantes por datos ---------- */
-/* ---------- AJUSTES DE LA TIENDA ----------
-   Todo lo que se puede cambiar sin tocar el resto del código.
-   En GitHub Pages no hay base de datos: lo que se carga en el administrador de Claude no llega acá,
-   así que los datos que tienen que verse en la página publicada van en este bloque. */
-const TIENDA={
- whatsapp:'',            // número con código de país, solo números (ej. 5492615551234). Vacío = sin botón
- whatsappMensaje:'Hola, tengo una consulta sobre los cuadernos Attico',
- cobro:'',               // dirección del servidor de cobro (attico-checkout/api/checkout). Vacío = un link de pago por producto
- envioServidor:'',       // dirección del servidor de envíos (attico-checkout/api/envio). Vacío = solo la tabla de abajo
- /* Envío a sucursal de Correo Argentino por código postal (los 4 números). Se usa la primera fila que coincide.
-    price en pesos; null = todavía sin precio (la página dice que el costo se confirma antes de pagar). */
- zonas:[
-  {name:'Mendoza',from:5500,to:5699,price:null,days:'1 a 3'},
-  {name:'Cuyo',from:5400,to:5799,price:null,days:'2 a 4'},
-  {name:'Resto del país',from:1000,to:9999,price:null,days:'3 a 7'}
- ],
- /* Cashback: el cliente recibe un porcentaje de lo que compra como descuento para su próxima compra.
-    Apagado: no se muestra nada. Para que funcione de verdad hace falta que el servidor de cobro
-    genere el cupón cuando Mercado Pago aprueba el pago (ver ATTICO-TIENDA.md en la raíz del repositorio). */
- cashback:{activo:false,porcentaje:10,minimo:30000,validezDias:60}
-};
+/* ---------- AJUSTES DE LA TIENDA: están en tienda.js (se reemplaza desde #gestion) ---------- */
+const TIENDA=Object.assign({whatsapp:'',whatsappMensaje:'',cobro:'',envioServidor:'',zonas:[],productos:{},etiquetas:{},cashback:{activo:false,porcentaje:10,minimo:0,validezDias:0}},window.TIENDA||{});
 /* sellos de los productos. logo: ruta a un archivo oficial (por ejemplo 'sellos/fsc.svg'); vacío = se muestra la sigla */
 const SEALS={
  fsc:{nombre:'FSC',etiqueta:'Certificación FSC',detalle:'Papel y cartón con certificación FSC, que garantiza la gestión forestal responsable.',logo:'sellos/fsc.png'},
@@ -661,9 +678,12 @@ CARDS.push({id:'libreta-a4',name:'Libreta A4',line:'Libretas',size:'A4',kind:'Li
 const TAGS={},CFG={wa:TIENDA.whatsapp,waMsg:TIENDA.whatsappMensaje,checkout:TIENDA.cobro,ship:TIENDA.envioServidor};let ZONES=TIENDA.zonas.map(z=>({...z}));
 const NOPH={'attico-anillado-a4-negro':'attico-anillado-a5-negro'}; // variantes sin foto propia en Drive
 const img=id=>'fotos/'+(NOPH[id]||id)+'.jpg';
-const money=p=>p==null?'$ 00.000':'$ '+Number(p).toLocaleString('es-AR');
+const money=p=>p==null?'Precio a consultar':'$ '+Number(p).toLocaleString('es-AR');
 const byId=id=>CATALOG.find(i=>i.id===id);
 const cardOf=id=>CARDS.find(c=>c.id===id);
+/* precios, stock, links de pago y etiquetas cargados en tienda.js */
+for(const [id,d] of Object.entries(TIENDA.productos||{})){const it=byId(id);if(!it||!d)continue;if(typeof d.precio==='number'&&d.precio>=0)it.price=d.precio;if(Number.isInteger(d.stock)&&d.stock>=0)it.stock=d.stock;if(typeof d.mp==='string'&&d.mp)it.mp=d.mp}
+for(const [id,t] of Object.entries(TIENDA.etiquetas||{}))if(typeof t==='string')TAGS[id]=t.slice(0,24);
 const colorName=v=>v.color==null?'':(v.card.startsWith('libreta')&&v.color==='Rojo'?'Roja':v.color);
 const curItem=()=>CATALOG.find(i=>i.st&&i.st.bind===S.bind&&i.st.format===S.format&&i.st.color===S.color);
 // fotos reales: solo las de la combinación exacta que se está mirando (línea, tamaño y color), nunca de otro modelo
@@ -700,7 +720,7 @@ $('mClose').addEventListener('click',closePhotos);
 addEventListener('keydown',e=>{if($('modal').hidden)return;if(e.key==='Escape')closePhotos();else if(e.key==='ArrowRight')go(mIdx+1);else if(e.key==='ArrowLeft')go(mIdx-1)});
 /* buscador del panel 3D: lleva a la tarjeta */
 const cardHay=c=>fold(c.name+' '+c.kind+' '+c.line+' '+c.variants.map(v=>colorName(byId(v))).join(' '));
-function cardPrice(c){const ps=c.variants.map(v=>byId(v).price).filter(p=>p!=null);if(!ps.length)return'$ 00.000';const m=Math.min(...ps);return(ps.length<c.variants.length||Math.max(...ps)!==m?'Desde ':'')+money(m)}
+function cardPrice(c){const ps=c.variants.map(v=>byId(v).price).filter(p=>p!=null);if(!ps.length)return'Consultar';const m=Math.min(...ps);return(ps.length<c.variants.length||Math.max(...ps)!==m?'Desde ':'')+money(m)}
 function find(){
  const w=fold($('q').value.trim()).split(/\s+/).filter(Boolean),hit=CARDS.filter(c=>w.every(x=>cardHay(c).includes(x)));
  $('res').innerHTML=hit.length?hit.map(c=>`<li><button type="button" data-id="${esc(c.id)}"><img src="${esc(img(c.variants[0]))}" alt="" loading="lazy"><span><strong>${esc(c.name)}</strong><small>${esc(c.kind)}</small></span><em>${esc(cardPrice(c))}</em></button></li>`).join(''):'<li class="none">No hay productos con esas palabras.</li>';
@@ -714,8 +734,10 @@ $('res').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!
 const mpOk=u=>{try{const x=new URL(u);return x.protocol==='https:'&&/(^|\.)(mercadopago\.com(\.ar)?|mpago\.la|mpago\.li)$/.test(x.hostname)?x.href:null}catch(e){return null}};
 function mpBtn(a,it){const u=it&&mpOk(it.mp),out=it&&it.stock===0;
  if(u&&!out){a.href=u;a.target='_blank';a.rel='noopener';a.setAttribute('aria-disabled','false');a.textContent='Comprar con Mercado Pago'}
- else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent=out?'Sin stock':'Pago con Mercado Pago a cargar'}
- const n=a.id==='cMp'?$('cNote'):$('ppNote');if(n)n.textContent=u?'Te lleva a Mercado Pago para pagar este producto.':'El link de pago de este producto todavía no se cargó en el administrador.'}
+ else{const w=String(CFG.wa||'').replace(/\D/g,'');
+  if(!out&&w.length>=8){a.href='https://wa.me/'+w+'?text='+encodeURIComponent('Hola, quiero comprar '+(it?it.name:'un cuaderno Attico')+'.');a.target='_blank';a.rel='noopener';a.setAttribute('aria-disabled','false');a.textContent='Comprar por WhatsApp'}
+  else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent=out?'Sin stock':'Pronto a la venta online'}}
+ const n=a.id==='cMp'?$('cNote'):$('ppNote');if(n)n.textContent=u&&!out?'Te lleva a Mercado Pago para pagar este producto.':''}
 function addCart(id,q,s){const k=id+JSON.stringify(s||{}),f=cart.find(i=>i.id+JSON.stringify(i.s||{})===k);f?f.q+=q:cart.push({id,q,s:s||null});syncUI();toast('Agregado al carrito')}
 /* filtros de la columna lateral */
 const TAX=[['line','Línea',['Attico Clásico','Attico Anillado','Libretas','Krafterpack']],['size','Tamaño',['A4','A5','A5-H','A6','A6-H']],['color','Color',['Negro','Rojo']]];
@@ -749,7 +771,7 @@ $('gTh').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)
 $('gBig').addEventListener('click',()=>openPhotos(pv,ppI));$('ppPhotos').addEventListener('click',()=>openPhotos(pv,0));
 $('ppMinus').addEventListener('click',()=>{ppQ=Math.max(1,ppQ-1);$('ppQ').textContent=ppQ});$('ppPlus').addEventListener('click',()=>{ppQ=Math.min(99,ppQ+1);$('ppQ').textContent=ppQ});
 $('ppAdd').addEventListener('click',()=>{addCart(pv.id,ppQ,null);ppQ=1;$('ppQ').textContent=1});
-const VIEWS={inicio:'inicio',productos:'inicio',nosotros:'nosotros','sobre-el-producto':'sobre',gestion:'admin'};
+const VIEWS={inicio:'inicio',productos:'inicio',nosotros:'sobre','sobre-el-producto':'sobre',gestion:'admin'};
 function route(){
  const h=location.hash.slice(1),c=cardOf(h),it=byId(h);let v='inicio';const H=window.__heroState||null;
  const st=c&&c.three?{bind:c.name.includes('Anillado')?'Anillado':'Clásico',format:c.size}:it&&it.st?it.st:null;
@@ -784,11 +806,11 @@ const coOk=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:null}c
 function payAll(){const a=$('payAll'),u=coOk(CFG.checkout),ok=u&&cart.length;
  if(ok){const c=b64c(cart.map(i=>[i.id,i.q]));a.href=u+(u.includes('?')?'&':'?')+'c='+c;a.target='_blank';a.rel='noopener';a.setAttribute('aria-disabled','false')}
  else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
- $('payNote').textContent=u?'Te lleva a Mercado Pago para pagar todo el carrito junto.':'El cobro del carrito completo se activa cuando cargues el servidor de cobro en el administrador. Mientras tanto, cada producto tiene su propio link.'}
+ $('payNote').textContent=u?'Te lleva a Mercado Pago para pagar todo el carrito junto.':'Pagá cada producto desde su ficha.';a.hidden=!u}
 /* WhatsApp flotante */
 function wa(){const n=String(CFG.wa||'').replace(/\D/g,''),b=$('wa');if(n.length>=8&&n.length<=15){b.href='https://wa.me/'+n+(CFG.waMsg?'?text='+encodeURIComponent(CFG.waMsg):'');b.hidden=false}else b.hidden=true}
 /* datos de la tienda, guardados en la base del artifact */
-let DB=null,dbState='Conectando con la base de datos…';
+let DB=null,NODB=false,dbState='Conectando con la base de datos…';
 function mergeDoc(id,d){if(!d)return;
  if(id==='tienda-config'){for(const k of['wa','waMsg','checkout','ship'])if(typeof d[k]==='string'&&d[k])CFG[k]=d[k];return}
  if(id==='tienda-envios'){const zs=Array.isArray(d.zones)?d.zones.filter(z=>z&&Number.isInteger(z.from)&&Number.isInteger(z.to)).slice(0,60):[];if(zs.length)ZONES=zs;return}
@@ -799,7 +821,7 @@ function refresh(){syncUI();wa();payAll();const v=document.body.dataset.view;if(
  await new Promise(r=>setTimeout(r,0));
  const t=setTimeout(()=>{if(!DB){dbState='No se pudo abrir la base de datos: abrí la página desde Claude con tu cuenta para cargar precios.';refresh()}},10000);
  const db=window.claude&&window.claude.use?await window.claude.use('db'):null;
- if(!db){clearTimeout(t);dbState='La base de datos no está disponible en esta vista: abrí la página desde Claude con tu cuenta para cargar precios.';refresh();return}
+ if(!db){clearTimeout(t);NODB=true;dbState='La base de datos no está disponible en esta vista: abrí la página desde Claude con tu cuenta para cargar precios.';refresh();return}
  DB=db;db.collection('products').onSnapshot(q=>{clearTimeout(t);q.docs.forEach(d=>mergeDoc(d.id,d.data()));dbState='Conectado. Los cambios se guardan para todos los que ven la tienda.';refresh()},e=>{clearTimeout(t);dbState='No se pudieron leer los datos guardados.';refresh()});
 }catch(e){dbState='La base de datos no está disponible.';refresh()}})();
 let admBuilt=false,canAdmin=null;
@@ -818,16 +840,33 @@ $('admCoSave').addEventListener('click',()=>{if(!DB||canAdmin!==true)return;cons
 $('admShSave').addEventListener('click',()=>{if(!DB||canAdmin!==true)return;const v=$('admSh').value.trim(),ok=v===''||coOk(v);$('admSh').classList.toggle('bad',!ok);if(!ok){$('admShMsg').textContent='La dirección tiene que empezar con https://';return}
  save($('admShSave'),$('admShMsg'),'products/tienda-config',{wa:CFG.wa,waMsg:CFG.waMsg,checkout:CFG.checkout,ship:v,updated:Date.now()})});
 function admin(soft){
- if(canAdmin!==true){$('admBody').hidden=true;$('admState').textContent=canAdmin===null?'Comprobando tus permisos…':'Esta sección es solo para quien administra la tienda.';return}
+ if(NODB){for(const k of['admGuide','admCb','admExport'])$(k).hidden=false}
+ if(!NODB&&canAdmin!==true){$('admBody').hidden=true;$('admState').textContent=canAdmin===null?'Comprobando tus permisos…':'Esta sección es solo para quien administra la tienda.';return}
  $('admBody').hidden=false;
- $('admState').textContent=dbState;
+ $('admState').textContent=NODB?'Estás en la tienda publicada: acá no se guarda nada. Completá los datos y generá tienda.js para publicarlos.':dbState;
  if(soft&&admBuilt&&document.activeElement&&document.activeElement.closest('.adm'))return;
  admBuilt=true;const dis=DB?'':'disabled';
  $('admWa').value=CFG.wa;$('admWaMsg').value=CFG.waMsg;$('admWaSave').disabled=!DB;$('admCo').value=CFG.checkout;$('admCoSave').disabled=!DB;$('admSh').value=CFG.ship;$('admShSave').disabled=!DB;$('zSave').disabled=!DB;
  $('zRows').innerHTML=ZONES.map(zRow).join('');
+ const cb=TIENDA.cashback||{};$('cbOn').checked=!!cb.activo;$('cbPct').value=cb.porcentaje??'';$('cbMin').value=cb.minimo??'';$('cbDays').value=cb.validezDias??'';
  $('admRows').innerHTML=CARDS.map(c=>`<tr class="grp" data-card="${esc(c.id)}"><td colspan="3"><strong>${esc(c.name)}</strong></td><td><input type="text" maxlength="24" data-f="tag" aria-label="Etiqueta de ${esc(c.name)}" value="${esc(TAGS[c.id]||'')}" placeholder="Etiqueta, por ejemplo Oferta o Destacado"></td><td><button class="save" type="button" ${dis}>Guardar</button><div class="msg"></div></td></tr>`+
   c.variants.map(byId).map(i=>`<tr data-id="${esc(i.id)}"><td class="name"><img src="${esc(img(i.id))}" alt="">${esc(i.color?colorName(i):i.name)}</td><td><input type="number" min="0" step="1" inputmode="numeric" data-f="price" aria-label="Precio de ${esc(i.name)}" value="${i.price==null?'':esc(i.price)}" placeholder="—"></td><td><input type="number" min="0" step="1" inputmode="numeric" data-f="stock" aria-label="Stock de ${esc(i.name)}" value="${i.stock==null?'':esc(i.stock)}" placeholder="—"></td><td><input type="url" data-f="mp" aria-label="Link de Mercado Pago de ${esc(i.name)}" value="${esc(i.mp||'')}" placeholder="https://mpago.la/…"></td><td><button class="save" type="button" ${dis}>Guardar</button><div class="msg"></div></td></tr>`).join('')).join('');
+ admNoSave();
 }
+function admNoSave(){if(!NODB)return;document.querySelectorAll('#admRows .save,#admWaSave,#admCoSave,#admShSave,#zSave').forEach(b=>b.hidden=true)}
+function genTienda(){
+ const n=v=>{v=String(v).trim();return v===''?null:Math.max(0,Math.round(+v))},zs=[],productos={},etiquetas={};let bad='';
+ $('zRows').querySelectorAll('tr').forEach(tr=>{const g=k=>tr.querySelector(`[data-z="${k}"]`),from=+g('from').value,to=+g('to').value,price=n(g('price').value);if(!(Number.isInteger(from)&&Number.isInteger(to)&&from>=1000&&to<=9999&&from<=to)){bad='Revisá los rangos de código postal de las zonas.';return}zs.push({name:g('name').value.trim().slice(0,40),from,to,price,days:g('days').value.trim().slice(0,10)})});
+ $('admRows').querySelectorAll('tr').forEach(tr=>{const f=k=>tr.querySelector(`[data-f="${k}"]`);if(tr.dataset.card){const t=f('tag').value.trim().slice(0,24);if(t)etiquetas[tr.dataset.card]=t;return}
+  const mpv=f('mp').value.trim();if(mpv&&!mpOk(mpv)){bad='Hay un link de pago que no es de Mercado Pago: tiene que empezar con https:// y ser de mercadopago.com.ar o mpago.la.';f('mp').classList.add('bad');return}f('mp').classList.remove('bad');
+  const d={precio:n(f('price').value),stock:n(f('stock').value),mp:mpv};if(d.precio!=null||d.stock!=null||d.mp)productos[tr.dataset.id]=d});
+ if(bad){$('admGenMsg').textContent=bad;return null}
+ const co=$('admCo').value.trim(),sh=$('admSh').value.trim();
+ const T={whatsapp:$('admWa').value.replace(/\D/g,''),whatsappMensaje:$('admWaMsg').value.trim().slice(0,200),cobro:coOk(co)?co:'',envioServidor:coOk(sh)?sh:'',zonas:zs,productos,etiquetas,
+  cashback:{activo:$('cbOn').checked,porcentaje:n($('cbPct').value)||0,minimo:n($('cbMin').value)||0,validezDias:n($('cbDays').value)||0}};
+ return '/* Ajustes de la tienda Attico, generados desde #gestion el '+new Date().toLocaleDateString('es-AR')+'.\n   Nunca pongas acá claves ni el Access Token de Mercado Pago: este archivo es público. */\nwindow.TIENDA='+JSON.stringify(T,null,1)+';\n'}
+$('admGen').addEventListener('click',()=>{const t=genTienda();if(t==null)return;$('admOut').value=t;$('admOut').hidden=false;$('admCopy').disabled=false;$('admGenMsg').textContent='Listo. Copialo y pegalo en public/attico/tienda.js.'});
+$('admCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('admOut').value);$('admGenMsg').textContent='Copiado.'}catch(e){$('admOut').select();$('admGenMsg').textContent='Seleccioné el texto: copialo con Ctrl+C o mantené apretado para copiar.'}});
 async function save(btn,msg,path,data){btn.disabled=true;msg.textContent='Guardando…';try{await DB.doc(path).set(data);msg.textContent='Guardado'}catch(err){msg.textContent='No se pudo guardar: hace falta ser editor de esta página.'}btn.disabled=false}
 $('admRows').addEventListener('click',e=>{const b=e.target.closest('.save');if(!b||!DB||canAdmin!==true)return;const tr=b.closest('tr'),f=k=>tr.querySelector(`[data-f="${k}"]`),msg=tr.querySelector('.msg');
  if(tr.dataset.card){save(b,msg,'products/card-'+tr.dataset.card,{tag:f('tag').value.trim().slice(0,24),updated:Date.now()});return}
