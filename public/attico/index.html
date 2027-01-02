@@ -390,9 +390,10 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
 .pt textarea{min-height:180px;padding:10px 12px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
 .pt input.bad{border-color:#d0342c;box-shadow:inset 0 0 0 1px #d0342c}
 .pt .err{font-style:normal;font-size:13px;color:#d0342c}.pt .err:empty{display:none}
-.pre{display:flex;align-items:center;border:1px solid var(--line);background:var(--bg)}
+.pre{display:flex;align-items:center;border:1px solid var(--line);background:var(--bg);min-height:46px}
+#ptProd{display:grid;gap:18px}
 .pre i{font-style:normal;padding:0 10px;color:var(--mute);font-size:15px}
-.pt .pre input{border:0;min-width:0}
+.pt .pre input{border:0;min-width:0;min-height:44px}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .row1{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
@@ -1289,7 +1290,7 @@ for(const ev of['input','change'])$('v-admin').addEventListener(ev,e=>{const t=e
 /* configuración */
 const stTxt={ok:'Conectado',falta:'Falta configurar',error:'Hay un error',probando:'Probando…'};
 const cSt=k=>k==='whatsapp'?(waOk(ED&&ED.wa)?'ok':'falta'):k==='claves'?(['servidor','gmail','mercadopago','correo'].every(x=>WIZ.st[x]==='ok')?'ok':'falta'):WIZ.st[k];
-function rConfig(){$('ptConf').innerHTML=CONF.map(([k,t,d,s])=>{const e=cSt(k);return`<li><a href="#portal/configuracion/${s}"><i class="dot ${e}" data-st="${k}"></i><div><strong>${esc(t)}</strong><small>${esc(d)}</small></div><em class="${e}">${esc(k==='whatsapp'&&e==='ok'?'Listo':k==='claves'&&e==='ok'?'Todo conectado':stTxt[e]||'')}</em></a></li>`}).join('')}
+function rConfig(){$('ptConf').innerHTML=CONF.map(([k,t,d,s],i)=>{const e=cSt(k);return`<li><a href="#portal/configuracion/${s}"><i class="dot ${e}" data-st="${k}"></i><div><strong>${i+1}. ${esc(t)}</strong><small>${esc(d)}</small></div><em class="${e}">${esc(k==='whatsapp'&&e==='ok'?'Listo':k==='claves'&&e==='ok'?'Todo conectado':stTxt[e]||'')}</em></a></li>`}).join('')}
 function rConf(k){document.querySelectorAll('.wiz-p[data-c]').forEach(p=>p.hidden=p.dataset.c!==k);const i=CONF.findIndex(c=>c[0]===k),n=CONF[i+1];
  $('ptNext').innerHTML=n?`Siguiente: <a href="#portal/configuracion/${n[3]}">${esc(n[1])} →</a>`:'<a href="#portal/configuracion">Volver a Configuración</a>';
  if(k==='whatsapp'){$('ptWa').value=ED.wa;$('ptWaMsg').value=ED.waMsg}if(k==='servidor'&&ED.srv&&!$('wSrv').value)$('wSrv').value=ED.srv}
