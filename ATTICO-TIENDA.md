@@ -4,13 +4,18 @@ La tienda se publica en GitHub Pages junto con el portfolio: `https://zimablack.
 En Pages no hay base de datos, así que lo que se guarda en el administrador dentro de Claude no aparece acá.
 Los datos que tienen que verse en la página publicada van en `public/attico/tienda.js`.
 
-## Configuración (asistente en #gestion)
-La pantalla `#gestion` tiene un asistente paso a paso para el cliente: servidor (Vercel), Gmail, Mercado Pago, Correo Argentino y guardar. Muestra el estado de cada conexión consultando `/api/estado` del servidor. Las claves no se guardan en la página: el asistente arma el texto de variables para pegar en Vercel (Settings → Environment Variables) y después se hace Redeploy. El código del servidor está en la carpeta attico-checkout del canal attico.
+## Portal de gestión (#portal)
+El portal se abre con `#portal` al final de la dirección, o con la carpeta `/portal/` (`https://zimablack.github.io/portfolio/attico/portal/`), que lleva ahí. No está en el menú de la tienda. La dirección vieja `#gestion` redirige a `#portal`.
 
-## Cómo cargar precios y links de Mercado Pago
-1. Abrí la tienda publicada con `#gestion` al final de la dirección (no está en el menú).
-2. Seguí la guía de esa pantalla: completá precios, links de pago de Mercado Pago, WhatsApp, zonas de envío y cashback.
-3. Tocá «Generar tienda.js», copiá el texto y reemplazá todo `public/attico/tienda.js` en GitHub (lápiz → pegar → Commit changes). Pages se actualiza en uno o dos minutos.
+Tiene un menú propio (barra lateral en la computadora, barra de abajo en el celular):
+- **Inicio**: qué falta para vender online (precios, cobro, envío, aviso por mail, WhatsApp), con un acceso a cada cosa.
+- **Productos**: lista con buscador y filtros (sin precio, sin link de pago, ocultos). Cada producto tiene su pantalla: mostrarlo u ocultarlo, etiqueta, y por color el precio, el stock y el link de pago (y el link con esquinas en los Clásico A4 y A5). Abajo de la lista, el precio de las esquinas metálicas.
+- **Envíos**: tarifas por zona de código postal y un probador de códigos postales.
+- **Cashback**: apagado por defecto, con un ejemplo de cómo lo vería el cliente.
+- **Configuración**: una pantalla por servicio (servidor, Mercado Pago, Correo Argentino, Gmail, WhatsApp y guardar las claves), con el estado de cada conexión, que consulta `/api/estado` del servidor. Las claves no se guardan en la página: se arma el texto de variables para pegar en Vercel (Settings → Environment Variables) y después se hace Redeploy. El código del servidor está en la carpeta attico-checkout del canal attico.
+- **Publicar cambios**: baja el archivo `tienda.js` nuevo para subirlo a `public/attico` en GitHub (Add file → Upload files → Commit changes). Pages se actualiza en uno o dos minutos.
+
+Lo que se edita queda como borrador en el navegador (localStorage, sin ninguna clave) hasta publicarlo. Mientras tanto, la tienda abierta en ese navegador muestra los cambios con un aviso abajo.
 
 El Access Token de Mercado Pago nunca va en `tienda.js` ni en el repositorio: va solo en las variables del servidor de cobro (Vercel).
 
@@ -23,6 +28,7 @@ El Access Token de Mercado Pago nunca va en `tienda.js` ni en el repositorio: va
 | `zonas` | Tabla de envío a sucursal por código postal. Con `price: null` la página dice que el costo todavía no está cargado. |
 | `productos` | Precio, stock y link de pago por producto y color (por su código, como `attico-clasico-a5-negro`). |
 | `etiquetas` | Etiqueta de una tarjeta del catálogo, como «Destacado». |
+| `ocultos` | Productos (tarjetas) que no se muestran en el catálogo ni en el buscador. |
 | `cashback` | Regla de cashback, apagada (`activo: false`). |
 
 ## Envíos
