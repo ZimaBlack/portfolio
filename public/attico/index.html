@@ -313,11 +313,15 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
 .feat li::marker{color:var(--mute)}
 .seals-w{display:grid;gap:8px}
 .seals{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
-.seal{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 4px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink)}
-.seal[aria-expanded=true]{border-color:var(--ink)}
-.seal .mk{display:grid;place-items:center;width:34px;height:34px;border:1.5px solid currentColor;border-radius:50%;font-size:10px;font-weight:700;letter-spacing:.03em}
-.seal img{width:34px;height:34px;object-fit:contain;display:block;background:#fff;border-radius:4px}
+.seals li{position:relative}
+.seal{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;background:none;cursor:pointer;color:var(--ink)}
+.seal .mk{display:grid;place-items:center;width:44px;height:44px;border:1.5px solid currentColor;border-radius:50%;font-size:10px;font-weight:700;letter-spacing:.03em}
+.seal img{width:44px;height:44px;object-fit:contain;display:block;background:#fff;border-radius:4px}
 .seal .mk:has(img){border:0;border-radius:4px}
+.seal-tip{display:none;position:absolute;left:0;bottom:calc(100% + 8px);z-index:5;width:max-content;max-width:min(260px,70vw);padding:8px 12px;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4}
+.seal-tip strong{display:block;font-weight:600}
+.seals li:last-child:not(:first-child) .seal-tip{left:auto;right:0}
+.seal[aria-expanded=true]+.seal-tip{display:block;animation:vfade .2s ease both}
 .seal-d{margin:0;font-size:13px;color:var(--mute)}
 .cb{margin:0;font-size:14px;padding:10px 12px;border:1px dashed var(--line)}
 .tax-t{display:none}
@@ -611,7 +615,7 @@ function fichaInfo(pfx,info,lede){
  const d=info?info.destacados:[];F.innerHTML=d.map(x=>`<li>${esc(x)}</li>`).join('');F.hidden=!d.length;
  if(T){T.innerHTML=info?`<h2>Ficha técnica</h2><table class="spec"><tbody>${specRows(info)}</tbody></table>`:'';T.hidden=!info}
  const ss=(info&&info.sellos||[]).filter(k=>SEALS[k]);
- W.innerHTML=ss.length?`<ul class="seals" aria-label="Sellos">${ss.map(k=>{const s=SEALS[k];return`<li><button type="button" class="seal" data-seal="${k}" aria-expanded="false"><span class="mk">${s.logo?`<img src="${esc(s.logo)}" alt="">`:esc(s.nombre)}</span>${esc(s.etiqueta||s.nombre)}</button></li>`}).join('')}</ul><p class="seal-d" aria-live="polite">Tocá un sello para ver qué significa.</p>`:'';
+ W.innerHTML=ss.length?`<ul class="seals" aria-label="Sellos">${ss.map(k=>{const s=SEALS[k];return`<li><button type="button" class="seal" data-seal="${k}" aria-expanded="false" aria-label="${esc(s.etiqueta||s.nombre)}" aria-describedby="${pfx}tip-${k}"><span class="mk">${s.logo?`<img src="${esc(s.logo)}" alt="">`:esc(s.nombre)}</span></button><span class="seal-tip" id="${pfx}tip-${k}" role="tooltip"><strong>${esc(s.etiqueta||s.nombre)}</strong>${esc(s.detalle)}</span></li>`}).join('')}</ul><p class="seal-d" aria-live="polite">Tocá un sello para ver qué significa.</p>`:'';
  W.hidden=!ss.length;
 }
 function cbNote(el,monto,esCarrito){
@@ -811,7 +815,8 @@ function route(){
  document.querySelectorAll('nav ul a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(h||'inicio')||(v==='inicio'&&h==='inicio')?'page':'false'));
 }
 addEventListener('hashchange',route);
-document.addEventListener('click',e=>{const b=e.target.closest('.seal');if(!b)return;const w=b.closest('.seals-w'),on=b.getAttribute('aria-expanded')!=='true';w.querySelectorAll('.seal').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',on);w.querySelector('.seal-d').textContent=on?SEALS[b.dataset.seal].detalle:'Tocá un sello para ver qué significa.'});
+document.addEventListener('click',e=>{const b=e.target.closest('.seal');document.querySelectorAll('.seal[aria-expanded=true]').forEach(x=>{if(x!==b)x.setAttribute('aria-expanded','false')});if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.seal[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'))});
 /* envíos: tabla por zona de código postal, cargada en el administrador */
 function cpNum(v){const m=String(v).toUpperCase().replace(/\s/g,'').match(/\d{4}/);return m?+m[0]:null}
 function quote(id){const out=$(id+'R'),cp=cpNum($(id).value);
