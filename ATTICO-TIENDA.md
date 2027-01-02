@@ -4,18 +4,12 @@ La tienda se publica en GitHub Pages junto con el portfolio: `https://zimablack.
 En Pages no hay base de datos, así que lo que se guarda en el administrador dentro de Claude no aparece acá.
 Los datos que tienen que verse en la página publicada van en `public/attico/tienda.js`.
 
-## Portal de gestión (#portal)
-El portal se abre con `#portal` al final de la dirección, o con la carpeta `/portal/` (`https://zimablack.github.io/portfolio/attico/portal/`), que lleva ahí. No está en el menú de la tienda. La dirección vieja `#gestion` redirige a `#portal`.
+## Portal de gestión (fuera de la tienda)
+La tienda publicada no tiene el portal: no hay botón, ni `#portal`, ni `#gestion`. El portal vive en el servidor de la tienda (el proyecto attico-checkout en Vercel), en `https://TU-PROYECTO.vercel.app/portal`, y solo se ve después de escribir la contraseña. El servidor valida la contraseña y abre una sesión de 12 horas (cookie firmada, solo del servidor). «Olvidé mi contraseña» manda un link de 20 minutos al mail de avisos (`AVISOS_PARA`). El archivo del portal es `attico-checkout/portal/portal.html`.
 
-Tiene un menú propio (barra lateral en la computadora, barra de abajo en el celular):
-- **Inicio**: qué falta para vender online (precios, cobro, envío, aviso por mail, WhatsApp), con un acceso a cada cosa.
-- **Productos**: lista con buscador y filtros (sin precio, sin link de pago, ocultos). Cada producto tiene su pantalla: mostrarlo u ocultarlo, etiqueta, y por color el precio, el stock y el link de pago (y el link con esquinas en los Clásico A4 y A5). Abajo de la lista, el precio de las esquinas metálicas.
-- **Envíos**: tarifas por zona de código postal y un probador de códigos postales.
-- **Cashback**: apagado por defecto, con un ejemplo de cómo lo vería el cliente.
-- **Configuración**: una pantalla por servicio (servidor, Mercado Pago, Correo Argentino, Gmail, WhatsApp y guardar las claves), con el estado de cada conexión, que consulta `/api/estado` del servidor. Las claves no se guardan en la página: se arma el texto de variables para pegar en Vercel (Settings → Environment Variables) y después se hace Redeploy. El código del servidor está en la carpeta attico-checkout del canal attico.
-- **Publicar cambios**: baja el archivo `tienda.js` nuevo para subirlo a `public/attico` en GitHub (Add file → Upload files → Commit changes). Pages se actualiza en uno o dos minutos.
+Variables del portal en Vercel: `PORTAL_CLAVE` (la contraseña, 8 caracteres o más), `PORTAL_SECRETO` (texto al azar; la pantalla del portal sugiere uno la primera vez) y `STORE_URL` (la dirección de la tienda). Para cambiar la contraseña se cambia `PORTAL_CLAVE` y se hace Redeploy: se cierran todas las sesiones.
 
-Lo que se edita queda como borrador en el navegador (localStorage, sin ninguna clave) hasta publicarlo. Mientras tanto, la tienda abierta en ese navegador muestra los cambios con un aviso abajo.
+Secciones: Inicio (qué falta para vender), Productos (buscador, filtros y una pantalla por producto: mostrar u ocultar, etiqueta, precio, stock y link de pago por color), Envíos (zonas y probador de código postal), Cashback (apagado), Configuración (servidor, Mercado Pago, Correo Argentino, Gmail, WhatsApp y guardar las claves, con el estado de cada uno) y Publicar cambios (baja el `tienda.js` nuevo para subirlo a `public/attico` en GitHub: Add file → Upload files → Commit changes).
 
 El Access Token de Mercado Pago nunca va en `tienda.js` ni en el repositorio: va solo en las variables del servidor de cobro (Vercel).
 

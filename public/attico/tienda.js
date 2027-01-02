@@ -1,5 +1,5 @@
 /* Ajustes de la tienda Attico.
-   Este archivo se puede reemplazar entero con el que arma el portal de la tienda (#portal), en «Publicar cambios».
+   Este archivo se puede reemplazar entero con el que arma el portal de gestión (en el servidor, /portal), en «Publicar cambios».
    Nunca pongas acá claves ni el Access Token de Mercado Pago: este archivo es público. */
 window.TIENDA={
  whatsapp:'',            // número con código de país, solo números (ej. 5492615551234). Vacío = sin botón
