@@ -464,6 +464,10 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
    <div class="row" style="justify-content:flex-start;gap:10px"><label class="note">Porcentaje <input id="cbPct" class="sm" type="number" min="1" max="50" inputmode="numeric"></label><label class="note">Compra mínima ($) <input id="cbMin" class="sm" type="number" min="0" inputmode="numeric"></label><label class="note">Válido por (días) <input id="cbDays" class="sm" type="number" min="0" inputmode="numeric"></label></div>
    <p class="note">Por ahora la tienda solo muestra el aviso. Para entregar y canjear los cupones hace falta sumar esa parte al servidor de cobro.</p>
   </fieldset>
+  <fieldset id="admEsq" hidden style="display:grid;gap:10px;max-width:640px"><legend style="font-size:18px">Esquinas metálicas</legend>
+   <label class="note">Precio que se suma al cuaderno ($) <input id="esqPrecio" class="sm" type="number" min="0" inputmode="numeric"></label>
+   <p class="note">Se ofrecen en el Clásico A4 y A5. Con los links de pago por producto, cargá un segundo link con el precio con esquinas en esos cuadernos.</p>
+  </fieldset>
   <div class="scroll"><table><thead><tr><th>Producto</th><th style="width:130px">Precio ($)</th><th style="width:100px">Stock</th><th>Link de Mercado Pago / Etiqueta</th><th></th></tr></thead><tbody id="admRows"></tbody></table></div>
   <div id="admExport" hidden style="display:grid;gap:10px">
    <div class="row" style="justify-content:flex-start;gap:10px"><button class="save" id="admGen" type="button">Generar tienda.js</button><button class="save" id="admCopy" type="button" style="background:none;color:var(--ink)" disabled>Copiar</button><span class="msg" id="admGenMsg"></span></div>
@@ -556,7 +560,12 @@ const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- producto: variantes por datos ---------- */
 /* ---------- AJUSTES DE LA TIENDA: están en tienda.js (se reemplaza desde #gestion) ---------- */
-const TIENDA=Object.assign({whatsapp:'',whatsappMensaje:'',cobro:'',envioServidor:'',zonas:[],productos:{},etiquetas:{},cashback:{activo:false,porcentaje:10,minimo:0,validezDias:0}},window.TIENDA||{});
+const TIENDA=Object.assign({whatsapp:'',whatsappMensaje:'',cobro:'',envioServidor:'',zonas:[],productos:{},etiquetas:{},esquinas:{precio:5000,en:['attico-clasico-a4','attico-clasico-a5']},cashback:{activo:false,porcentaje:10,minimo:0,validezDias:0}},window.TIENDA||{});
+/* esquinas metálicas: suman su precio en la ficha y en el carrito, solo en los cuadernos que las ofrecen */
+const ESQ=()=>Math.max(0,Number((TIENDA.esquinas||{}).precio)||0);
+const esqOk=st=>((TIENDA.esquinas||{}).en||[]).includes(cardKey(st));
+const extraDe=s=>s&&s.corners==='con'&&s.format&&esqOk(s)?ESQ():0;
+const precioLinea=l=>{const c=byId(l.id);return c&&c.price!=null?c.price+extraDe(l.s):null};
 /* sellos de los productos. logo: ruta a un archivo oficial (por ejemplo 'sellos/fsc.svg'); vacío = se muestra la sigla */
 const SEALS={
  fsc:{nombre:'FSC',etiqueta:'Certificación FSC',detalle:'Papel y cartón con certificación FSC, que garantiza la gestión forestal responsable.',logo:'sellos/fsc.png'},
@@ -577,10 +586,10 @@ const cuad=(tipo,resumen,med,esp,peso,extra)=>({sellos:['fsc','ecf'],tipo,resume
 const libF=(formato,med,peso,hojas,papel,tapa,cert,sellos,resumen)=>({sellos,resumen,destacados:[],specs:[
  ['Formato',formato],['Medidas',med],['Espesor','0,5 cm'],['Peso',peso],['Hojas',hojas],['Papel',papel],
  ['Encuadernación','Costura expuesta, tapa blanda'],['Tapa',tapa],['Detalles','Rombo calado en tapa y contratapa, cierre elástico en las tapas'],['Certificación',cert]]});
-const ESQ='Esquinas metálicas: + $ 5.000';
+const ESQ_TXT='Esquinas metálicas: + $ 5.000';
 const INFO={
- 'attico-clasico-a4':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura.',['A4 vertical','21 × 30 cm'],'1,6 cm','870 g',{adic:ESQ,dest:['Podés sumarle esquinas metálicas.']}),
- 'attico-clasico-a5':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura.',['A5 vertical','15 × 21 cm'],'1,6 cm','435 g',{adic:ESQ,dest:['Podés sumarle esquinas metálicas.']}),
+ 'attico-clasico-a4':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura.',['A4 vertical','21 × 30 cm'],'1,6 cm','870 g',{adic:ESQ_TXT,dest:['Podés sumarle esquinas metálicas.']}),
+ 'attico-clasico-a5':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura.',['A5 vertical','15 × 21 cm'],'1,6 cm','435 g',{adic:ESQ_TXT,dest:['Podés sumarle esquinas metálicas.']}),
  'attico-clasico-a5h':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura y formato apaisado.',['A5 horizontal','21 × 15 cm'],'1,6 cm','435 g',{}),
  'attico-anillado-a4':cuad('Anillado','Cuaderno artesanal anillado, de tapa dura, con hojas punteadas.',['A4 vertical','21 × 30 cm'],'1,6 cm','650 g',{hojas:'100 hojas punteadas de 80 g',dest:['Edición única, hasta agotar stock.']}),
  'attico-anillado-a5':cuad('Anillado','Cuaderno artesanal anillado, de tapa dura.',['A5 vertical','15 × 21 cm'],'1,7 cm','335 g',{}),
@@ -648,7 +657,7 @@ $('opts').innerHTML=PRODUCT.options.map(o=>o.kind==='color'
  ?`<fieldset><legend>${esc(o.label)} <span id="n-${o.id}"></span></legend><div class="sw" data-o="${o.id}">${o.values.map(([v,n,h])=>`<button type="button" data-v="${esc(v)}" aria-label="${esc(n)}" title="${esc(n)}"><i style="background:${esc(h)}"></i></button>`).join('')}</div></fieldset>`
  :`<fieldset><legend>${esc(o.label)}</legend><div class="seg" data-o="${o.id}"${o.cols?` style="grid-auto-flow:row;grid-template-columns:repeat(${o.cols},minmax(0,1fr))"`:''}>${o.values.map(([v,n])=>`<button type="button" data-v="${esc(v)}">${o.icon?`<span class="${o.icon} ${esc(v)}"></span>`:''}${esc(n)}</button>`).join('')}</div></fieldset>`).join('');
 $('opts').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;set(b.parentElement.dataset.o,b.dataset.v)});
-function set(k,v){const prev=S[k];S[k]=v;const av=PRODUCT.avail(S);let full=false;if(!av.includes(S.color)){S.color=av[0];full=true}syncUI();if(window.__apply3d&&prev!==v)window.__apply3d(full?undefined:k)}
+function set(k,v){const prev=S[k];S[k]=v;const av=PRODUCT.avail(S);let full=false;if(!av.includes(S.color)){S.color=av[0];full=true}if(S.corners==='con'&&!esqOk(S)){S.corners='sin';full=true}syncUI();if(window.__apply3d&&prev!==v)window.__apply3d(full?undefined:k)}
 
 function summary(st){return `${PRODUCT.code(st)}, hojas ${label('sheet',st.sheet).toLowerCase()}${st.corners==='con'?', con esquineros':''}`}
 function accent(){return S.color==='Rojo'?'#df0f1c':light?'#141414':'#ece7dc'}
@@ -660,8 +669,9 @@ function syncUI(){
   if(o.kind==='color')$('n-'+o.id).textContent=label(o.id,S[o.id]);
  }
  $('pName').textContent=PRODUCT.title(S);
- fichaInfo('p',INFO[cardKey(S)],PRODUCT.lede);cbNote($('pCb'),curItem()&&curItem().price);
- {const it=curItem();$('pPrice').innerHTML=esc(money(it&&it.price))+(it&&it.stock===0?'<small>Sin stock</small>':'');mpBtn($('cMp'),it);}
+ fichaInfo('p',INFO[cardKey(S)],PRODUCT.lede);cbNote($('pCb'),curItem()&&curItem().price!=null?curItem().price+extraDe(S):null);
+ {const it=curItem(),ex=extraDe(S),pr=it&&it.price!=null?it.price+ex:null;$('pPrice').innerHTML=esc(money(pr))+(it&&it.stock===0?'<small>Sin stock</small>':ex&&pr!=null?`<small>Incluye esquinas metálicas (+ ${esc(money(ex))})</small>`:'');mpBtn($('cMp'),it,ex);
+ const cb=document.querySelector('[data-o="corners"] button[data-v="con"]');if(cb){const ok=esqOk(S);cb.disabled=!ok;cb.title=ok?'':'Las esquinas metálicas se ofrecen en el Clásico A4 y A5';cb.textContent=ok&&ESQ()?'Con esquineros (+ '+money(ESQ())+')':'Con esquineros'}}
  strip();sizes();
  const r=document.documentElement.style,acc=accent();r.setProperty('--acc',acc);
  const [R,G,B]=[1,3,5].map(i=>parseInt(acc.slice(i,i+2),16)/255);
@@ -669,9 +679,9 @@ function syncUI(){
  $('sum').textContent='Tu cuaderno: '+summary(S)+'.';
  $('qN').textContent=qty;
  $('nCart').textContent=cart.reduce((a,i)=>a+i.q,0);
- cbNote($('cartCb'),cart.reduce((a,i)=>{const c=byId(i.id);return c&&c.price!=null?a+c.price*i.q:a},0),true);
+ cbNote($('cartCb'),cart.reduce((a,i)=>{const p=precioLinea(i);return p!=null?a+p*i.q:a},0),true);
  if(typeof payAll==='function'&&typeof CFG!=='undefined')try{payAll()}catch(e){}
- $('cartList').innerHTML=cart.length?cart.map((it,i)=>{const c=byId(it.id);if(!c)return'';const u=mpOk(c.mp);return`<li><img class="thumb" src="${esc(img(c.id))}" alt="" style="object-fit:cover;background:#fff"><span><strong>${esc(c.name)} × ${it.q}</strong>${it.s?esc('Hojas '+label('sheet',it.s.sheet).toLowerCase()+(it.s.corners==='con'?', con esquineros':'')):''}<br>${esc(money(c.price))}${u?` · <a class="pay" href="${esc(u)}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`:''}</span><button class="x" type="button" data-rm="${i}" aria-label="Quitar">✕</button></li>`}).join(''):'<li class="empty" style="display:block;border:0">Todavía no agregaste nada.</li>';
+ $('cartList').innerHTML=cart.length?cart.map((it,i)=>{const c=byId(it.id);if(!c)return'';const u=mpOk(extraDe(it.s)?c.mpEsq:c.mp);return`<li><img class="thumb" src="${esc(img(c.id))}" alt="" style="object-fit:cover;background:#fff"><span><strong>${esc(c.name)} × ${it.q}</strong>${it.s?esc('Hojas '+label('sheet',it.s.sheet).toLowerCase()+(it.s.corners==='con'?', con esquineros':'')):''}<br>${esc(money(precioLinea(it)))}${u?` · <a class="pay" href="${esc(u)}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`:''}</span><button class="x" type="button" data-rm="${i}" aria-label="Quitar">✕</button></li>`}).join(''):'<li class="empty" style="display:block;border:0">Todavía no agregaste nada.</li>';
 }
 /* ---------- catálogo de la carpeta de Drive ----------
    Variantes (CATALOG): cada color de cada producto, con precio, stock y link de Mercado Pago propios.
@@ -698,7 +708,7 @@ const money=p=>p==null?'Precio a consultar':'$ '+Number(p).toLocaleString('es-AR
 const byId=id=>CATALOG.find(i=>i.id===id);
 const cardOf=id=>CARDS.find(c=>c.id===id);
 /* precios, stock, links de pago y etiquetas cargados en tienda.js */
-for(const [id,d] of Object.entries(TIENDA.productos||{})){const it=byId(id);if(!it||!d)continue;if(typeof d.precio==='number'&&d.precio>=0)it.price=d.precio;if(Number.isInteger(d.stock)&&d.stock>=0)it.stock=d.stock;if(typeof d.mp==='string'&&d.mp)it.mp=d.mp}
+for(const [id,d] of Object.entries(TIENDA.productos||{})){const it=byId(id);if(!it||!d)continue;if(typeof d.precio==='number'&&d.precio>=0)it.price=d.precio;if(Number.isInteger(d.stock)&&d.stock>=0)it.stock=d.stock;if(typeof d.mp==='string'&&d.mp)it.mp=d.mp;if(typeof d.mpEsq==='string'&&d.mpEsq)it.mpEsq=d.mpEsq}
 for(const [id,t] of Object.entries(TIENDA.etiquetas||{}))if(typeof t==='string')TAGS[id]=t.slice(0,24);
 const colorName=v=>v.color==null?'':(v.card.startsWith('libreta')&&v.color==='Rojo'?'Roja':v.color);
 const curItem=()=>CATALOG.find(i=>i.st&&i.st.bind===S.bind&&i.st.format===S.format&&i.st.color===S.color);
@@ -748,10 +758,10 @@ document.addEventListener('click',e=>{if(!e.target.closest('.find'))$('res').hid
 $('res').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;$('res').hidden=true;$('q').value='';location.hash=b.dataset.id});
 /* ---------- tienda: rutas, catálogo, fichas, carrito y administrador ---------- */
 const mpOk=u=>{try{const x=new URL(u);return x.protocol==='https:'&&/(^|\.)(mercadopago\.com(\.ar)?|mpago\.la|mpago\.li)$/.test(x.hostname)?x.href:null}catch(e){return null}};
-function mpBtn(a,it){const u=it&&mpOk(it.mp),out=it&&it.stock===0;
+function mpBtn(a,it,ex){const u=it&&mpOk(ex?it.mpEsq:it.mp),out=it&&it.stock===0;
  if(u&&!out){a.href=u;a.target='_blank';a.rel='noopener';a.setAttribute('aria-disabled','false');a.textContent='Comprar con Mercado Pago'}
  else{const w=String(CFG.wa||'').replace(/\D/g,'');
-  if(!out&&w.length>=8){a.href='https://wa.me/'+w+'?text='+encodeURIComponent('Hola, quiero comprar '+(it?it.name:'un cuaderno Attico')+'.');a.target='_blank';a.rel='noopener';a.setAttribute('aria-disabled','false');a.textContent='Comprar por WhatsApp'}
+  if(!out&&w.length>=8){a.href='https://wa.me/'+w+'?text='+encodeURIComponent('Hola, quiero comprar '+(it?it.name:'un cuaderno Attico')+(ex?' con esquinas metálicas':'')+'.');a.target='_blank';a.rel='noopener';a.setAttribute('aria-disabled','false');a.textContent='Comprar por WhatsApp'}
   else{a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent=out?'Sin stock':'Pronto a la venta online'}}
  const n=a.id==='cMp'?$('cNote'):$('ppNote');if(n)n.textContent=u&&!out?'Te lleva a Mercado Pago para pagar este producto.':''}
 function addCart(id,q,s){const k=id+JSON.stringify(s||{}),f=cart.find(i=>i.id+JSON.stringify(i.s||{})===k);f?f.q+=q:cart.push({id,q,s:s||null});syncUI();toast('Agregado al carrito')}
@@ -791,7 +801,7 @@ const VIEWS={inicio:'inicio',productos:'inicio',nosotros:'sobre','sobre-el-produ
 function route(){
  const h=location.hash.slice(1),c=cardOf(h),it=byId(h);let v='inicio';const H=window.__heroState||null;
  const st=c&&c.three?{bind:c.name.includes('Anillado')?'Anillado':'Clásico',format:c.size}:it&&it.st?it.st:null;
- if(h==='attico'||st){v='attico';if(st){if(H&&H.on)H.keep=1;const t={...st};if(!t.color)t.color=PRODUCT.avail({...S,...t}).includes(S.color)?S.color:PRODUCT.avail({...S,...t})[0];const ch=['bind','format','color'].some(k=>S[k]!==t[k]);Object.assign(S,t);syncUI();if(ch&&window.__apply3d)window.__apply3d()}document.title=PRODUCT.title(S)+' · Attico'}
+ if(h==='attico'||st){v='attico';if(st){if(H&&H.on)H.keep=1;const t={...st};if(!t.color)t.color=PRODUCT.avail({...S,...t}).includes(S.color)?S.color:PRODUCT.avail({...S,...t})[0];if(S.corners==='con'&&!esqOk({...S,...t}))t.corners='sin';const ch=['bind','format','color','corners'].some(k=>t[k]!==undefined&&S[k]!==t[k]);Object.assign(S,t);syncUI();if(ch&&window.__apply3d)window.__apply3d()}document.title=PRODUCT.title(S)+' · Attico'}
  else if(c||it){v='prod';ppI=0;ppQ=1;prodPage(c||cardOf(it.card),it?it.id:null)}
  else if(VIEWS[h]){v=VIEWS[h];if(v==='inicio')home();if(v==='admin')admin();document.title={inicio:'Attico · Cuadernos Artesanales',nosotros:'Sobre nosotros · Attico',sobre:'Sobre el producto · Attico',admin:'Administrar · Attico'}[v]}
  else{home();document.title='Attico · Cuadernos Artesanales'}
@@ -812,15 +822,23 @@ function quote(id){const out=$(id+'R'),cp=cpNum($(id).value);
  else{out.textContent=`Enviamos a sucursal de Correo Argentino${z&&z.name?` (${z.name})`:''}. El costo de envío al código postal ${cp} todavía no está cargado en la tienda.`;
   const n=String(CFG.wa||'').replace(/\D/g,'');if(!su&&n.length>=8){const w=document.createElement('a');w.href='https://wa.me/'+n+'?text='+encodeURIComponent(`Hola, ¿cuánto sale el envío al código postal ${cp}?`);w.target='_blank';w.rel='noopener';w.textContent='Preguntar el costo por WhatsApp';out.append(document.createElement('br'),w)}}
  if(su){let it=id==='shK'?cart.map(i=>[i.id,i.q]):id==='shPp'?(typeof pv!=='undefined'&&pv?[[pv.id,1]]:[]):(()=>{const c=curItem();return c?[[c.id,1]]:[]})();
-  const a=document.createElement('a');a.href=su+(su.includes('?')?'&':'?')+'cp='+cp+'&f=html'+(it.length?'&c='+b64c(it):'');a.target='_blank';a.rel='noopener';a.textContent='Ver la tarifa en vivo de Correo Argentino';
-  out.append(document.createElement('br'),a)}}
+  /* tarifa en vivo desde el servidor de envíos (attico-checkout/api/envio); si no responde, queda la tabla de zonas */
+  const base=su+(su.includes('?')?'&':'?')+'cp='+cp+(it.length?'&c='+b64c(it):''),tabla=out.textContent,n=++quoteN[id]||(quoteN[id]=1);
+  out.textContent='Consultando la tarifa de Correo Argentino…';
+  const ctl=typeof AbortController==='function'?new AbortController():null,tm=setTimeout(()=>ctl&&ctl.abort(),9000);
+  fetch(base,{signal:ctl?ctl.signal:undefined,headers:{Accept:'application/json'}}).then(r=>r.json().then(j=>({ok:r.ok,j}))).then(({ok,j})=>{if(quoteN[id]!==n)return;
+   const ops=ok&&j&&Array.isArray(j.opciones)?j.opciones.filter(o=>o&&Number(o.precio)>=0):[];
+   if(ops.length)out.textContent=ops.map(o=>`${o.nombre}: ${money(Number(o.precio))}${o.dias?` (${o.dias} días hábiles)`:''}`).join(' · ')+(j.fuente==='correo'?'. Tarifa de Correo Argentino.':'.');
+   else out.textContent=tabla}).catch(()=>{if(quoteN[id]!==n)return;out.textContent=tabla;
+   const a=document.createElement('a');a.href=base+'&f=html';a.target='_blank';a.rel='noopener';a.textContent='Ver la tarifa en vivo de Correo Argentino';out.append(document.createElement('br'),a)}).finally(()=>clearTimeout(tm))}}
+const quoteN={};
 function b64c(a){return btoa(unescape(encodeURIComponent(JSON.stringify(a)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ship]');if(b)quote(b.dataset.ship)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches&&e.target.matches('.ship-q input'))quote(e.target.id)});
 /* pagar todo el carrito con el servidor de cobro, si está cargado */
 const coOk=u=>{try{const x=new URL(u);return x.protocol==='https:'?x.href:null}catch(e){return null}};
 function payAll(){const a=$('payAll'),u=coOk(CFG.checkout),ok=u&&cart.length;
- if(ok){const c=b64c(cart.map(i=>[i.id,i.q]));a.href=u+(u.includes('?')?'&':'?')+'c='+c;a.target='_blank';a.rel='noopener';a.setAttribute('aria-disabled','false')}
+ if(ok){const c=b64c(cart.map(i=>extraDe(i.s)?[i.id,i.q,'esq']:[i.id,i.q]));a.href=u+(u.includes('?')?'&':'?')+'c='+c;a.target='_blank';a.rel='noopener';a.setAttribute('aria-disabled','false')}
  else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
  $('payNote').textContent=u?'Te lleva a Mercado Pago para pagar todo el carrito junto.':'Pagá cada producto desde su ficha.';a.hidden=!u}
 /* WhatsApp flotante */
@@ -856,7 +874,7 @@ $('admCoSave').addEventListener('click',()=>{if(!DB||canAdmin!==true)return;cons
 $('admShSave').addEventListener('click',()=>{if(!DB||canAdmin!==true)return;const v=$('admSh').value.trim(),ok=v===''||coOk(v);$('admSh').classList.toggle('bad',!ok);if(!ok){$('admShMsg').textContent='La dirección tiene que empezar con https://';return}
  save($('admShSave'),$('admShMsg'),'products/tienda-config',{wa:CFG.wa,waMsg:CFG.waMsg,checkout:CFG.checkout,ship:v,updated:Date.now()})});
 function admin(soft){
- if(NODB){for(const k of['admGuide','admCb','admExport'])$(k).hidden=false}
+ if(NODB){for(const k of['admGuide','admCb','admEsq','admExport'])$(k).hidden=false}
  if(!NODB&&canAdmin!==true){$('admBody').hidden=true;$('admState').textContent=canAdmin===null?'Comprobando tus permisos…':'Esta sección es solo para quien administra la tienda.';return}
  $('admBody').hidden=false;
  $('admState').textContent=NODB?'Estás en la tienda publicada: acá no se guarda nada. Completá los datos y generá tienda.js para publicarlos.':dbState;
@@ -864,9 +882,9 @@ function admin(soft){
  admBuilt=true;const dis=DB?'':'disabled';
  $('admWa').value=CFG.wa;$('admWaMsg').value=CFG.waMsg;$('admWaSave').disabled=!DB;$('admCo').value=CFG.checkout;$('admCoSave').disabled=!DB;$('admSh').value=CFG.ship;$('admShSave').disabled=!DB;$('zSave').disabled=!DB;
  $('zRows').innerHTML=ZONES.map(zRow).join('');
- const cb=TIENDA.cashback||{};$('cbOn').checked=!!cb.activo;$('cbPct').value=cb.porcentaje??'';$('cbMin').value=cb.minimo??'';$('cbDays').value=cb.validezDias??'';
+ $('esqPrecio').value=ESQ();const cb=TIENDA.cashback||{};$('cbOn').checked=!!cb.activo;$('cbPct').value=cb.porcentaje??'';$('cbMin').value=cb.minimo??'';$('cbDays').value=cb.validezDias??'';
  $('admRows').innerHTML=CARDS.map(c=>`<tr class="grp" data-card="${esc(c.id)}"><td colspan="3"><strong>${esc(c.name)}</strong></td><td><input type="text" maxlength="24" data-f="tag" aria-label="Etiqueta de ${esc(c.name)}" value="${esc(TAGS[c.id]||'')}" placeholder="Etiqueta, por ejemplo Oferta o Destacado"></td><td><button class="save" type="button" ${dis}>Guardar</button><div class="msg"></div></td></tr>`+
-  c.variants.map(byId).map(i=>`<tr data-id="${esc(i.id)}"><td class="name"><img src="${esc(img(i.id))}" alt="">${esc(i.color?colorName(i):i.name)}</td><td><input type="number" min="0" step="1" inputmode="numeric" data-f="price" aria-label="Precio de ${esc(i.name)}" value="${i.price==null?'':esc(i.price)}" placeholder="—"></td><td><input type="number" min="0" step="1" inputmode="numeric" data-f="stock" aria-label="Stock de ${esc(i.name)}" value="${i.stock==null?'':esc(i.stock)}" placeholder="—"></td><td><input type="url" data-f="mp" aria-label="Link de Mercado Pago de ${esc(i.name)}" value="${esc(i.mp||'')}" placeholder="https://mpago.la/…"></td><td><button class="save" type="button" ${dis}>Guardar</button><div class="msg"></div></td></tr>`).join('')).join('');
+  c.variants.map(byId).map(i=>`<tr data-id="${esc(i.id)}"><td class="name"><img src="${esc(img(i.id))}" alt="">${esc(i.color?colorName(i):i.name)}</td><td><input type="number" min="0" step="1" inputmode="numeric" data-f="price" aria-label="Precio de ${esc(i.name)}" value="${i.price==null?'':esc(i.price)}" placeholder="—"></td><td><input type="number" min="0" step="1" inputmode="numeric" data-f="stock" aria-label="Stock de ${esc(i.name)}" value="${i.stock==null?'':esc(i.stock)}" placeholder="—"></td><td><input type="url" data-f="mp" aria-label="Link de Mercado Pago de ${esc(i.name)}" value="${esc(i.mp||'')}" placeholder="https://mpago.la/…">${i.st&&esqOk(i.st)?`<input type="url" data-f="mpEsq" style="margin-top:6px" aria-label="Link de Mercado Pago de ${esc(i.name)} con esquinas" value="${esc(i.mpEsq||'')}" placeholder="Link con esquinas metálicas">`:''}</td><td><button class="save" type="button" ${dis}>Guardar</button><div class="msg"></div></td></tr>`).join('')).join('');
  admNoSave();
 }
 function admNoSave(){if(!NODB)return;document.querySelectorAll('#admRows .save,#admWaSave,#admCoSave,#admShSave,#zSave').forEach(b=>b.hidden=true)}
@@ -875,10 +893,11 @@ function genTienda(){
  $('zRows').querySelectorAll('tr').forEach(tr=>{const g=k=>tr.querySelector(`[data-z="${k}"]`),from=+g('from').value,to=+g('to').value,price=n(g('price').value);if(!(Number.isInteger(from)&&Number.isInteger(to)&&from>=1000&&to<=9999&&from<=to)){bad='Revisá los rangos de código postal de las zonas.';return}zs.push({name:g('name').value.trim().slice(0,40),from,to,price,days:g('days').value.trim().slice(0,10)})});
  $('admRows').querySelectorAll('tr').forEach(tr=>{const f=k=>tr.querySelector(`[data-f="${k}"]`);if(tr.dataset.card){const t=f('tag').value.trim().slice(0,24);if(t)etiquetas[tr.dataset.card]=t;return}
   const mpv=f('mp').value.trim();if(mpv&&!mpOk(mpv)){bad='Hay un link de pago que no es de Mercado Pago: tiene que empezar con https:// y ser de mercadopago.com.ar o mpago.la.';f('mp').classList.add('bad');return}f('mp').classList.remove('bad');
-  const d={precio:n(f('price').value),stock:n(f('stock').value),mp:mpv};if(d.precio!=null||d.stock!=null||d.mp)productos[tr.dataset.id]=d});
+  const me=f('mpEsq')?f('mpEsq').value.trim():'';if(me&&!mpOk(me)){bad='Hay un link de pago con esquinas que no es de Mercado Pago.';return}
+  const d={precio:n(f('price').value),stock:n(f('stock').value),mp:mpv};if(me)d.mpEsq=me;if(d.precio!=null||d.stock!=null||d.mp||me)productos[tr.dataset.id]=d});
  if(bad){$('admGenMsg').textContent=bad;return null}
  const co=$('admCo').value.trim(),sh=$('admSh').value.trim();
- const T={whatsapp:$('admWa').value.replace(/\D/g,''),whatsappMensaje:$('admWaMsg').value.trim().slice(0,200),cobro:coOk(co)?co:'',envioServidor:coOk(sh)?sh:'',zonas:zs,productos,etiquetas,
+ const T={whatsapp:$('admWa').value.replace(/\D/g,''),whatsappMensaje:$('admWaMsg').value.trim().slice(0,200),cobro:coOk(co)?co:'',envioServidor:coOk(sh)?sh:'',zonas:zs,productos,etiquetas,esquinas:{precio:n($('esqPrecio').value)??ESQ(),en:(TIENDA.esquinas||{}).en||[]},
   cashback:{activo:$('cbOn').checked,porcentaje:n($('cbPct').value)||0,minimo:n($('cbMin').value)||0,validezDias:n($('cbDays').value)||0}};
  return '/* Ajustes de la tienda Attico, generados desde #gestion el '+new Date().toLocaleDateString('es-AR')+'.\n   Nunca pongas acá claves ni el Access Token de Mercado Pago: este archivo es público. */\nwindow.TIENDA='+JSON.stringify(T,null,1)+';\n'}
 $('admGen').addEventListener('click',()=>{const t=genTienda();if(t==null)return;$('admOut').value=t;$('admOut').hidden=false;$('admCopy').disabled=false;$('admGenMsg').textContent='Listo. Copialo y pegalo en public/attico/tienda.js.'});
@@ -899,7 +918,7 @@ function sizes(){$('medidas').hidden=!!INFO[cardKey(S)];$('sizeRows').innerHTML=
 let tT;const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600)};
 $('qMinus').addEventListener('click',()=>{qty=Math.max(1,qty-1);syncUI()});
 $('qPlus').addEventListener('click',()=>{qty=Math.min(99,qty+1);syncUI()});
-$('cta').addEventListener('click',()=>{const it=curItem();if(!it)return;addCart(it.id,qty,{sheet:S.sheet,corners:S.corners});qty=1;syncUI()});
+$('cta').addEventListener('click',()=>{const it=curItem();if(!it)return;addCart(it.id,qty,{sheet:S.sheet,corners:esqOk(S)?S.corners:'sin',bind:S.bind,format:S.format});qty=1;syncUI()});
 $('bCart').addEventListener('click',()=>$('drawer').classList.add('on'));
 function theme(){document.documentElement.classList.toggle('light',!!light);if(window.__theme3d)window.__theme3d(light);$('bTheme').setAttribute('aria-pressed',!light);syncUI()}
 $('bTheme').addEventListener('click',()=>{light=light?0:1;theme()});

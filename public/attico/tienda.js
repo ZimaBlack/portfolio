@@ -17,6 +17,8 @@ window.TIENDA={
     Ejemplo: 'attico-clasico-a5-negro':{precio:35000,stock:null,mp:'https://mpago.la/xxxx'} */
  /* precios finales de la planilla precios-attico.xlsx (2/1/2027); faltan los links de pago */
  productos:{"attico-clasico-a4-negro": {"precio": 52000, "stock": null, "mp": ""}, "attico-clasico-a4-rojo": {"precio": 52000, "stock": null, "mp": ""}, "attico-clasico-a5-negro": {"precio": 39000, "stock": null, "mp": ""}, "attico-clasico-a5-rojo": {"precio": 39000, "stock": null, "mp": ""}, "attico-clasico-a5h-negro": {"precio": 39000, "stock": null, "mp": ""}, "attico-clasico-a5h-rojo": {"precio": 39000, "stock": null, "mp": ""}, "attico-anillado-a4-negro": {"precio": 38000, "stock": null, "mp": ""}, "attico-anillado-a4-rojo": {"precio": 38000, "stock": null, "mp": ""}, "attico-anillado-a5-negro": {"precio": 32000, "stock": null, "mp": ""}, "attico-anillado-a5-rojo": {"precio": 32000, "stock": null, "mp": ""}, "attico-anillado-a5h-negro": {"precio": 32000, "stock": null, "mp": ""}, "attico-anillado-a5h-rojo": {"precio": 32000, "stock": null, "mp": ""}, "libreta-a4-negro": {"precio": 20000, "stock": null, "mp": ""}, "libreta-a4-roja": {"precio": 20000, "stock": null, "mp": ""}, "libreta-a6-negro": {"precio": 9500, "stock": null, "mp": ""}, "libreta-a6-roja": {"precio": 9500, "stock": null, "mp": ""}, "krafterpack-a6": {"precio": 17500, "stock": null, "mp": ""}},
+ /* esquinas metálicas: precio que se suma y cuadernos que las ofrecen */
+ esquinas:{precio:5000,en:['attico-clasico-a4','attico-clasico-a5']},
  /* etiqueta de una tarjeta del catálogo, por ejemplo 'attico-clasico-a5':'Destacado' */
  etiquetas:{},
  /* Cashback: el cliente recibe un porcentaje de lo que compra como descuento para su próxima compra.
