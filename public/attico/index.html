@@ -819,11 +819,11 @@ function mergeDoc(id,d){if(!d)return;
 function refresh(){syncUI();wa();payAll();const v=document.body.dataset.view;if(v==='inicio')home();else if(v==='prod'&&pc)prodPage(pc,pv.id);else if(v==='admin')admin(true)}
 (async()=>{try{
  await new Promise(r=>setTimeout(r,0));
- const t=setTimeout(()=>{if(!DB){dbState='No se pudo abrir la base de datos: abrí la página desde Claude con tu cuenta para cargar precios.';refresh()}},10000);
+ const t=setTimeout(()=>{if(!DB){NODB=true;dbState='No se pudo abrir la base de datos: abrí la página desde Claude con tu cuenta para cargar precios.';refresh()}},10000);
  const db=window.claude&&window.claude.use?await window.claude.use('db'):null;
  if(!db){clearTimeout(t);NODB=true;dbState='La base de datos no está disponible en esta vista: abrí la página desde Claude con tu cuenta para cargar precios.';refresh();return}
  DB=db;db.collection('products').onSnapshot(q=>{clearTimeout(t);q.docs.forEach(d=>mergeDoc(d.id,d.data()));dbState='Conectado. Los cambios se guardan para todos los que ven la tienda.';refresh()},e=>{clearTimeout(t);dbState='No se pudieron leer los datos guardados.';refresh()});
-}catch(e){dbState='La base de datos no está disponible.';refresh()}})();
+}catch(e){NODB=true;dbState='La base de datos no está disponible.';refresh()}})();
 let admBuilt=false,canAdmin=null;
 (async()=>{try{await new Promise(r=>setTimeout(r,0));const u=window.claude&&window.claude.use?await window.claude.use('user'):null;canAdmin=u?((await u.canEdit())===true||(await u.isOwner())===true):false}catch(e){canAdmin=false}if(document.body.dataset.view==='admin')admin()})();
 function zRow(z){return`<tr><td><input class="sm" data-z="name" maxlength="40" value="${esc(z.name||'')}" aria-label="Nombre de la zona"></td><td><input class="sm" data-z="from" type="number" min="1000" max="9999" value="${z.from??''}" aria-label="Código postal desde"></td><td><input class="sm" data-z="to" type="number" min="1000" max="9999" value="${z.to??''}" aria-label="Código postal hasta"></td><td><input class="sm" data-z="price" type="number" min="0" value="${z.price??''}" placeholder="—" aria-label="Precio"></td><td><input class="sm" data-z="days" maxlength="10" value="${esc(z.days||'')}" placeholder="—" aria-label="Días"></td><td><button type="button" class="x" data-zrm aria-label="Quitar zona">✕</button></td></tr>`}
