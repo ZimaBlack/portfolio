@@ -290,6 +290,38 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
  nav ul{display:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.feat{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;line-height:1.45}
+.feat[hidden],.seals-w[hidden],.cb[hidden]{display:none}
+.feat li::marker{color:var(--mute)}
+.seals-w{display:grid;gap:8px}
+.seals{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.seal{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 14px 4px 4px;border:1px solid var(--line);background:none;cursor:pointer;font-size:14px;font-weight:500;color:var(--ink)}
+.seal[aria-expanded=true]{border-color:var(--ink)}
+.seal .mk{display:grid;place-items:center;width:34px;height:34px;border:1.5px solid currentColor;border-radius:50%;font-size:10px;font-weight:700;letter-spacing:.03em}
+.seal img{width:34px;height:34px;object-fit:contain;display:block}
+.seal-d{margin:0;font-size:13px;color:var(--mute)}
+.cb{margin:0;font-size:14px;padding:10px 12px;border:1px dashed var(--line)}
+.tax-t{display:none}
+@media(max-width:960px){
+ .tax{grid-template-columns:minmax(0,1fr)!important}
+ .tax-t{display:inline-flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;padding:0 14px;border:1px solid var(--line);background:none;cursor:pointer;font-weight:600}
+ .tax-t::after{content:"+";font-weight:400;font-size:20px}
+ .tax-t[aria-expanded=true]::after{content:"−"}
+ #tax{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+ .tax:not(.open) #tax{display:none}
+ .tax>p{order:-1}
+}
+@media(max-width:560px){
+ .cat{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+ .card2{gap:8px}
+ .card2 .meta{flex-direction:column;align-items:flex-start;gap:2px;padding-top:8px}
+ .card2 strong{font-size:14px}
+ .card2 b{font-size:13px}
+ .home-hd h1{letter-spacing:.2em}
+ .drawer{padding:16px max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) 16px}
+ .wa{right:14px;bottom:max(14px,env(safe-area-inset-bottom,0px))}
+ .gal .th button{width:60px;height:60px}
+}
 </style>
 </head>
 <body>
@@ -317,7 +349,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
    <div class="find"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="hq" type="search" placeholder="Buscar por nombre, tamaño o color" aria-label="Buscar productos" autocomplete="off"></div>
   </div>
   <div class="shop">
-   <aside class="tax" aria-label="Filtros"><p class="crumbs">Productos · <span id="nRes"></span></p><div id="tax"></div></aside>
+   <aside class="tax" id="taxBox" aria-label="Filtros"><p class="crumbs">Productos · <span id="nRes"></span></p><button type="button" class="tax-t" id="taxT" aria-expanded="false" aria-controls="tax">Filtrar por línea, tamaño y color</button><div id="tax"></div></aside>
    <div class="cat" id="cat"></div>
   </div>
  </div>
@@ -329,6 +361,10 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
    <p class="crumbs"><a href="#inicio">Tienda</a> / <span id="ppKind"></span></p>
    <h1 id="ppName"></h1>
    <p class="pricebig" id="ppPrice"></p>
+   <p class="lede" id="ppLede"></p>
+   <ul class="feat" id="ppFeat" hidden></ul>
+   <div class="seals-w" id="ppSeals" hidden></div>
+   <p class="cb" id="ppCb" hidden></p>
    <fieldset id="ppVar"></fieldset>
    <p class="stock" id="ppStock"></p>
    <div class="buyrow"><div class="qty"><button type="button" id="ppMinus" aria-label="Uno menos">−</button><span id="ppQ">1</span><button type="button" id="ppPlus" aria-label="Uno más">+</button></div><button class="cta" id="ppAdd" type="button">Agregar al carrito</button></div>
@@ -352,7 +388,8 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
   <p class="crumbs"><a href="#inicio">Tienda</a> / Sobre el producto</p>
   <h1>Sobre el producto</h1>
   <ul>
-   <li>Cuadernos Attico de tapa dura de símil cuero en negro o rojo, con un rombo hundido al frente y elástico al tono.</li>
+   <li>Cuadernos Attico de tapa dura forrada con vinilo mate en negro o rojo, con un rombo hundido al frente y elástico al tono.</li>
+   <li>Papel y cartón con certificación FSC, papel de tono ahuesado que no cansa la vista y productos libres de cloro (ECF o TCF según el papel).</li>
    <li>Línea Clásico, cosida y con lomo recto, y línea Anillado, con doble aro metálico.</li>
    <li>Tamaños A4, A5, A5-H, A6 y A6-H. El A6 vertical lleva una solapa con muesca en V en lugar del rombo.</li>
    <li>Hojas lisas, rayadas, punteadas o cuadriculadas, y esquineros metálicos opcionales.</li>
@@ -420,9 +457,12 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
   <h1 id="pName"></h1>
   <p class="pricebig" id="pPrice"></p>
   <p class="lede" id="pLede"></p>
+  <ul class="feat" id="pFeat" hidden></ul>
+  <div class="seals-w" id="pSeals" hidden></div>
   <div id="opts" style="display:grid;gap:22px"></div>
   <div class="buy">
    <p class="sum" id="sum"></p>
+   <p class="cb" id="pCb" hidden></p>
    <div class="buyrow">
     <div class="qty"><button type="button" id="qMinus" aria-label="Uno menos">−</button><span id="qN">1</span><button type="button" id="qPlus" aria-label="Uno más">+</button></div>
     <button class="cta" id="cta" type="button">Agregar al carrito</button>
@@ -448,6 +488,7 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
  <ul id="cartList"></ul>
  <a class="mp" id="payAll" aria-disabled="true" style="margin-top:12px">Pagar todo con Mercado Pago</a>
  <div class="ship-q"><label class="note" for="shK">Calcular envío a sucursal</label><div class="row" style="flex-wrap:nowrap"><input id="shK" type="text" inputmode="text" autocomplete="postal-code" placeholder="Código postal" maxlength="8"><button type="button" class="save" data-ship="shK">Calcular</button></div><p class="note" id="shKR" aria-live="polite"></p></div>
+ <p class="cb" id="cartCb" hidden style="margin-top:12px"></p>
  <p class="note" id="payNote"></p>
 </aside>
 <div class="scrim" id="scrim" aria-hidden="true"></div>
@@ -471,9 +512,77 @@ if(!window.ATTICO_FOTOS)document.write('<script src="three-attico.min.js"><\/scr
 const $=id=>document.getElementById(id);
 const esc=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- producto: variantes por datos ---------- */
+/* ---------- AJUSTES DE LA TIENDA ----------
+   Todo lo que se puede cambiar sin tocar el resto del código.
+   En GitHub Pages no hay base de datos: lo que se carga en el administrador de Claude no llega acá,
+   así que los datos que tienen que verse en la página publicada van en este bloque. */
+const TIENDA={
+ whatsapp:'',            // número con código de país, solo números (ej. 5492615551234). Vacío = sin botón
+ whatsappMensaje:'Hola, tengo una consulta sobre los cuadernos Attico',
+ cobro:'',               // dirección del servidor de cobro (attico-checkout/api/checkout). Vacío = un link de pago por producto
+ envioServidor:'',       // dirección del servidor de envíos (attico-checkout/api/envio). Vacío = solo la tabla de abajo
+ /* Envío a sucursal de Correo Argentino por código postal (los 4 números). Se usa la primera fila que coincide.
+    price en pesos; null = todavía sin precio (la página dice que el costo se confirma antes de pagar). */
+ zonas:[
+  {name:'Mendoza',from:5500,to:5699,price:null,days:'1 a 3'},
+  {name:'Cuyo',from:5400,to:5799,price:null,days:'2 a 4'},
+  {name:'Resto del país',from:1000,to:9999,price:null,days:'3 a 7'}
+ ],
+ /* Cashback: el cliente recibe un porcentaje de lo que compra como descuento para su próxima compra.
+    Apagado: no se muestra nada. Para que funcione de verdad hace falta que el servidor de cobro
+    genere el cupón cuando Mercado Pago aprueba el pago (ver ATTICO-TIENDA.md en la raíz del repositorio). */
+ cashback:{activo:false,porcentaje:10,minimo:30000,validezDias:60}
+};
+/* sellos de los productos. logo: ruta a un archivo oficial (por ejemplo 'sellos/fsc.svg'); vacío = se muestra la sigla */
+const SEALS={
+ fsc:{nombre:'FSC',etiqueta:'Certificación FSC',detalle:'Papel y cartón con certificación FSC, que garantiza la gestión forestal responsable.',logo:''},
+ ecf:{nombre:'ECF',etiqueta:'Libre de cloro elemental',detalle:'Producto ECF: papel blanqueado sin cloro elemental.',logo:''},
+ tcf:{nombre:'TCF',etiqueta:'Totalmente libre de cloro',detalle:'Producto TCF: papel totalmente libre de cloro.',logo:''}
+};
+/* textos de cada producto: una línea por renglón, tal como los escribió la marca */
+const FSC_ECF='Realizado con papel y cartón con certificación FSC (garantiza la gestión forestal responsable) – Producto ECF (Libre de Cloro Elemental)';
+const CUAD=['Excelente apertura (180º)','Cinta marcapáginas','Cierre elástico en las tapas','Sobre en el interior para guardar papeles','Forrado con vinilo mate'];
+const ANI=['Excelente apertura (360º)','Cinta marcapáginas','Cierre elástico en las tapas','Sobre en el interior para guardar papeles','Forrado con vinilo mate'];
+const BIT=(papel)=>['Cuaderno artesanal','Encuadernación cosida, tapa dura','60 hojas',papel,'Excelente apertura (180º)','Esquinas metálicas','Cinta marcapágina','Elástico de cierre en las tapas','Sobre en el interior para guardar papeles','Rombo semi calado en la tapa','Forrada con vinilo negro mate (fácil de limpiar)','Realizado con papel y cartón con certificación FSC (garantiza la gestión forestal responsable)','Tamaño A5: Ancho 15 cm / Alto 21 cm / Espesor 2 cm – Peso: 425 g.','Tamaño A4: Ancho 21 cm / Alto 30 cm / Espesor 1,6 cm – Peso: 800 g.','Tamaño cuadrado: Ancho 25 cm / Alto 25 cm / Espesor 1,6 cm – Peso: 800 g.'];
+const INFO={
+ 'attico-clasico-a4':{sellos:['fsc','ecf'],lineas:['Cuaderno artesanal','Encuadernación cosida, tapa dura','Tamaño A4: Alto 30 cm / Ancho 21 cm / Espesor 1,6 cm – Peso: 870 g.','100 Hojas – 80 g. – Tono ahuesado (no cansa la vista)',FSC_ECF,...CUAD,'Agregar esquinas metálicas: + $ 5.000']},
+ 'attico-clasico-a5':{sellos:['fsc','ecf'],lineas:['Cuaderno artesanal','Encuadernación cosida, tapa dura','Tamaño A5: Alto 21 cm / Ancho 15 cm / Espesor 1,6 cm – Peso: 435 g.','100 Hojas – 80 g. – Tono ahuesado (no cansa la vista)',FSC_ECF,...CUAD,'Agregar esquinas metálicas: + $ 5.000']},
+ 'attico-clasico-a5h':{sellos:['fsc','ecf'],lineas:['Cuaderno artesanal','Encuadernación cosida, tapa dura','Tamaño A5: Alto 15 cm / Ancho 21 cm / Espesor 1,6 cm – Peso: 435 g.','100 Hojas – 80 g. – Tono ahuesado (no cansa la vista)',FSC_ECF,...CUAD]},
+ 'attico-anillado-a4':{sellos:['fsc','ecf'],lineas:['Cuaderno artesanal','Encuadernación anillada, doble alambre metálico negro','Tamaño A4: Ancho 21 cm / Alto 30 cm / Espesor 1,6 cm – Peso: 650 g.','100 Hojas punteadas – 80 g. – Tono ahuesado (no cansa la vista)',FSC_ECF,...ANI,'Único, hasta agotar stock']},
+ 'attico-anillado-a5':{sellos:['fsc','ecf'],lineas:['Cuaderno artesanal','Encuadernación anillada, doble alambre metálico negro','Tamaño A5: Ancho 15 cm / Alto 21 cm / Espesor 1,7 cm – Peso: 335 g.','100 Hojas – 80 g. – Tono ahuesado (no cansa la vista)',FSC_ECF,...ANI]},
+ 'attico-anillado-a5h':{sellos:['fsc','ecf'],lineas:['Cuaderno artesanal','Encuadernación anillada, doble alambre metálico negro','Tamaño A5: Alto 15 cm / Ancho 21 cm / Espesor 1,7 cm – Peso: 335 g.','100 Hojas – 80 g. – Tono ahuesado (no cansa la vista)',FSC_ECF,...ANI]},
+ 'libreta-a4':{sellos:['fsc','ecf'],lineas:['Libreta artesanal','Encuadernación costura expuesta','Tamaño A4: Ancho 21 cm / Alto 30 cm / Espesor 0,5 cm – Peso: 120 g.','50 Hojas lisas o punteadas – 80 g. – Tono ahuesado (no cansa la vista)','Realizada con papel con certificación FSC (garantiza la gestión forestal responsable) – Producto ECF (Libre de Cloro Elemental)','Rombo calado en tapa y contratapa','Cierre elástico en las tapas','Tapa blanda de papel perlado de 300 g. – Primera y última hoja de papel negro de 120 g.']},
+ 'libreta-a5':{sellos:['fsc','ecf'],lineas:['Libreta artesanal','Encuadernación costura expuesta','Tamaño A5: Ancho 15 cm / Alto 21 cm / Espesor 0,5 cm – Peso: 120 g.','50 Hojas – 80 g. – Tono ahuesado (no cansa la vista)','Realizada con papel con certificación FSC (garantiza la gestión forestal responsable) – Producto ECF (Libre de Cloro Elemental)','Rombo calado en tapa y contratapa','Cierre elástico en las tapas','Tapa blanda de papel perlado de 300 g. – Primera y última hoja de papel negro de 120 g.']},
+ 'libreta-a6':{sellos:['fsc','tcf'],lineas:['Libreta artesanal','Encuadernación costura expuesta','Tamaño A6: Ancho 10 cm / Alto 15 cm / Espesor 0,5 cm – Peso: 60 g.','50 Hojas – Beige clarito (no cansa la vista) – Papel ecológico (100% caña de azúcar)','Realizada con papel con certificación FSC (garantiza la gestión forestal responsable) – Producto TCF (Totalmente Libre de Cloro)','Rombo calado en tapa y contratapa','Cierre elástico en las tapas','Tapa blanda de papel mate liso de 300 g. – Primera y última hoja de papel de 120 g.']},
+ 'krafterpack':{sellos:['fsc','tcf'],lineas:['Set de 2 libretas artesanales','Encuadernación costura expuesta','Tamaño A6: Ancho 10 cm / Alto 15 cm / Espesor 0,5 cm – Peso: 60 g.','50 Hojas lisas / 50 Hojas que podés elegir entre punteadas, rayadas y cuadriculadas – Beige clarito (no cansa la vista) – Papel ecológico (100% caña de azúcar)','Realizada con papel con certificación FSC (garantiza la gestión forestal responsable) – Producto TCF (Totalmente Libre de Cloro)','Rombo calado en tapa y contratapa','Cierre elástico en las tapas','Tapa blanda de papel mate liso o kraft de 300 g. – Primera y última hoja de papel de 120 g.']},
+ /* listas para cuando haya fotos y se sumen a la tienda */
+ 'bitacora-kraft':{sellos:['fsc'],lineas:BIT('Papel kraft – 140 g. – Superficie porosa (no apto para acuarela)')},
+ 'bitacora-white':{sellos:['fsc'],lineas:BIT('Papel obra blanco – 150 g. – Superficie suave (no apto para acuarela)')},
+ 'bitacora-black':{sellos:['fsc'],lineas:BIT('Papel negro – 140 g. – Superficie suave (no apto para acuarela)')}
+};
+const cardKey=st=>('attico-'+st.bind+'-'+st.format).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/-h$/,'h');
+function fichaInfo(pfx,info,lede){
+ const L=document.getElementById(pfx+'Lede'),F=document.getElementById(pfx+'Feat'),W=document.getElementById(pfx+'Seals');
+ const lineas=info?info.lineas:[];
+ if(L){L.textContent=lede||lineas[0]||'';L.hidden=!L.textContent}
+ const lista=lede?lineas:lineas.slice(1);
+ F.innerHTML=lista.map(x=>`<li>${esc(x)}</li>`).join('');F.hidden=!lista.length;
+ const ss=(info&&info.sellos||[]).filter(k=>SEALS[k]);
+ W.innerHTML=ss.length?`<ul class="seals" aria-label="Sellos">${ss.map(k=>{const s=SEALS[k];return`<li><button type="button" class="seal" data-seal="${k}" aria-expanded="false"><span class="mk">${s.logo?`<img src="${esc(s.logo)}" alt="">`:esc(s.nombre)}</span>${esc(s.etiqueta||s.nombre)}</button></li>`}).join('')}</ul><p class="seal-d" aria-live="polite">Tocá un sello para ver qué significa.</p>`:'';
+ W.hidden=!ss.length;
+}
+function cbNote(el,monto,esCarrito){
+ const c=TIENDA.cashback;if(!el)return;
+ if(!c||!c.activo||!(c.porcentaje>0)){el.hidden=true;return}
+ const min=c.minimo>0?c.minimo:0,pesos=n=>'$ '+Math.round(n).toLocaleString('es-AR');
+ if(esCarrito&&!monto){el.hidden=true;return}
+ el.textContent=monto&&monto>=min?`Con esta compra sumás ${pesos(monto*c.porcentaje/100)} de descuento para tu próxima compra (${c.porcentaje}%).`
+  :`Cashback: comprando desde ${pesos(min)} te devolvemos el ${c.porcentaje}% como descuento para tu próxima compra${c.validezDias?`, válido por ${c.validezDias} días`:''}.`;
+ el.hidden=false;
+}
 const PRODUCT={
  brand:'Attico',
- lede:'Tapa dura de símil cuero con lomo recto, un rombo hundido al tono y guardas de color. Elegí la línea, el formato y el color, abrilo y miralo de cerca.',
+ lede:'Tapa dura forrada con vinilo mate, con un rombo hundido al tono. Elegí la línea, el formato y el color, abrilo y miralo de cerca.',
  price:null,
  options:[
   {id:'bind',label:'Línea',kind:'seg',values:[['Clásico','Clásico'],['Anillado','Anillado']]},
@@ -517,6 +626,7 @@ function syncUI(){
   if(o.kind==='color')$('n-'+o.id).textContent=label(o.id,S[o.id]);
  }
  $('pName').textContent=PRODUCT.title(S);
+ fichaInfo('p',INFO[cardKey(S)],PRODUCT.lede);cbNote($('pCb'),curItem()&&curItem().price);
  {const it=curItem();$('pPrice').innerHTML=esc(money(it&&it.price))+(it&&it.stock===0?'<small>Sin stock</small>':'');mpBtn($('cMp'),it);}
  strip();sizes();
  const r=document.documentElement.style,acc=accent();r.setProperty('--acc',acc);
@@ -525,6 +635,7 @@ function syncUI(){
  $('sum').textContent='Tu cuaderno: '+summary(S)+'.';
  $('qN').textContent=qty;
  $('nCart').textContent=cart.reduce((a,i)=>a+i.q,0);
+ cbNote($('cartCb'),cart.reduce((a,i)=>{const c=byId(i.id);return c&&c.price!=null?a+c.price*i.q:a},0),true);
  if(typeof payAll==='function'&&typeof CFG!=='undefined')try{payAll()}catch(e){}
  $('cartList').innerHTML=cart.length?cart.map((it,i)=>{const c=byId(it.id);if(!c)return'';const u=mpOk(c.mp);return`<li><img class="thumb" src="${esc(img(c.id))}" alt="" style="object-fit:cover;background:#fff"><span><strong>${esc(c.name)} × ${it.q}</strong>${it.s?esc('Hojas '+label('sheet',it.s.sheet).toLowerCase()+(it.s.corners==='con'?', con esquineros':'')):''}<br>${esc(money(c.price))}${u?` · <a class="pay" href="${esc(u)}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`:''}</span><button class="x" type="button" data-rm="${i}" aria-label="Quitar">✕</button></li>`}).join(''):'<li class="empty" style="display:block;border:0">Todavía no agregaste nada.</li>';
 }
@@ -546,7 +657,7 @@ CATALOG.push(lib('A4','Negro',['libreta-detalle-solapa']),lib('A4','Rojo',['libr
 CARDS.push({id:'libreta-a4',name:'Libreta A4',line:'Libretas',size:'A4',kind:'Libreta cosida',variants:['libreta-a4-negro','libreta-a4-roja']},
  {id:'libreta-a6',name:'Libreta A6',line:'Libretas',size:'A6',kind:'Libreta cosida',variants:['libreta-a6-negro','libreta-a6-roja']},
  {id:'krafterpack',name:'Krafterpack A6',line:'Krafterpack',size:'A6',kind:'Pack de libretas kraft',variants:['krafterpack-a6']});
-const TAGS={},CFG={wa:'',waMsg:'',checkout:'',ship:''};let ZONES=[];
+const TAGS={},CFG={wa:TIENDA.whatsapp,waMsg:TIENDA.whatsappMensaje,checkout:TIENDA.cobro,ship:TIENDA.envioServidor};let ZONES=TIENDA.zonas.map(z=>({...z}));
 const NOPH={'attico-anillado-a4-negro':'attico-anillado-a5-negro'}; // variantes sin foto propia en Drive
 const img=id=>'fotos/'+(NOPH[id]||id)+'.jpg';
 const money=p=>p==null?'$ 00.000':'$ '+Number(p).toLocaleString('es-AR');
@@ -610,6 +721,7 @@ const TAX=[['line','Línea',['Attico Clásico','Attico Anillado','Libretas','Kra
 const FIL={line:new Set(),size:new Set(),color:new Set()};
 const count=(k,v)=>CARDS.filter(c=>k==='color'?c.variants.some(x=>byId(x).color===v):c[k]===v).length;
 function side(){$('tax').innerHTML=TAX.map(([k,t,vals])=>`<fieldset><legend>${esc(t)}</legend>${vals.map(v=>`<label><input type="checkbox" data-k="${k}" value="${esc(v)}" ${FIL[k].has(v)?'checked':''}><span>${esc(k==='color'&&v==='Rojo'?'Rojo / Roja':v)}</span><small>${count(k,v)}</small></label>`).join('')}</fieldset>`).join('')+`<button type="button" id="taxClear" class="clear" ${[...Object.values(FIL)].some(x=>x.size)?'':'hidden'}>Quitar filtros</button>`}
+$('taxT').addEventListener('click',()=>{const o=!$('taxBox').classList.contains('open');$('taxBox').classList.toggle('open',o);$('taxT').setAttribute('aria-expanded',o)});
 $('tax').addEventListener('change',e=>{const i=e.target.closest('input[data-k]');if(!i)return;i.checked?FIL[i.dataset.k].add(i.value):FIL[i.dataset.k].delete(i.value);home()});
 $('tax').addEventListener('click',e=>{if(e.target.id==='taxClear'){for(const k in FIL)FIL[k].clear();home()}});
 function home(){
@@ -629,6 +741,7 @@ function prodPage(c,vid){pc=c;pv=byId(vid&&c.variants.includes(vid)?vid:(pv&&c.v
  $('ppStock').textContent=it.stock==null?'':it.stock===0?'Sin stock':`${it.stock} en stock`;$('ppQ').textContent=ppQ;$('ppAdd').disabled=it.stock===0;
  $('gImg').src=img(ph[ppI]);$('gImg').alt=it.name;
  $('gTh').innerHTML=ph.map((p,k)=>`<button type="button" data-k="${k}" aria-current="${k===ppI}" aria-label="Foto ${k+1}"><img src="${esc(img(p))}" alt="" loading="lazy"></button>`).join('');
+ fichaInfo('pp',INFO[c.id],'');cbNote($('ppCb'),it.price);
  mpBtn($('ppMp'),it);document.title=c.name+' · Attico'}
 $('ppVar').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){ppI=0;prodPage(pc,b.dataset.v)}});
 $('gTh').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b){ppI=+b.dataset.k;prodPage(pc,pv.id)}});
@@ -649,12 +762,16 @@ function route(){
  document.querySelectorAll('nav ul a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+(h||'inicio')||(v==='inicio'&&h==='inicio')?'page':'false'));
 }
 addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const b=e.target.closest('.seal');if(!b)return;const w=b.closest('.seals-w'),on=b.getAttribute('aria-expanded')!=='true';w.querySelectorAll('.seal').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',on);w.querySelector('.seal-d').textContent=on?SEALS[b.dataset.seal].detalle:'Tocá un sello para ver qué significa.'});
 /* envíos: tabla por zona de código postal, cargada en el administrador */
 function cpNum(v){const m=String(v).toUpperCase().replace(/\s/g,'').match(/\d{4}/);return m?+m[0]:null}
 function quote(id){const out=$(id+'R'),cp=cpNum($(id).value);
  if(cp==null){out.textContent='Escribí un código postal de 4 números, o el CPA (por ejemplo M5500).';return}
- const z=ZONES.find(z=>cp>=z.from&&cp<=z.to),su=coOk(CFG.ship);
- out.textContent=!z||z.price==null?`Para el código postal ${cp} todavía no hay tarifa cargada.${su?'':' Consultanos y te pasamos el costo.'}`:`Envío a sucursal (${z.name||'tu zona'}): ${money(z.price)}${z.days?`, llega en ${z.days} días hábiles aprox.`:''}`;
+ const z=ZONES.find(z=>cp>=z.from&&cp<=z.to&&z.price!=null)||ZONES.find(z=>cp>=z.from&&cp<=z.to),su=coOk(CFG.ship);
+ if(cp<1000||cp>9999){out.textContent='Ese código postal no existe en Argentina. Revisá los 4 números.';return}
+ if(z&&z.price!=null)out.textContent=`Envío a sucursal de Correo Argentino (${z.name||'tu zona'}): ${money(z.price)}${z.days?`. Llega en ${z.days} días hábiles aprox.`:''}`;
+ else{out.textContent=`Enviamos a sucursal de Correo Argentino${z&&z.name?` (${z.name})`:''}. El costo de envío al código postal ${cp} todavía no está cargado en la tienda.`;
+  const n=String(CFG.wa||'').replace(/\D/g,'');if(!su&&n.length>=8){const w=document.createElement('a');w.href='https://wa.me/'+n+'?text='+encodeURIComponent(`Hola, ¿cuánto sale el envío al código postal ${cp}?`);w.target='_blank';w.rel='noopener';w.textContent='Preguntar el costo por WhatsApp';out.append(document.createElement('br'),w)}}
  if(su){let it=id==='shK'?cart.map(i=>[i.id,i.q]):id==='shPp'?(typeof pv!=='undefined'&&pv?[[pv.id,1]]:[]):(()=>{const c=curItem();return c?[[c.id,1]]:[]})();
   const a=document.createElement('a');a.href=su+(su.includes('?')?'&':'?')+'cp='+cp+'&f=html'+(it.length?'&c='+b64c(it):'');a.target='_blank';a.rel='noopener';a.textContent='Ver la tarifa en vivo de Correo Argentino';
   out.append(document.createElement('br'),a)}}
@@ -672,8 +789,8 @@ function wa(){const n=String(CFG.wa||'').replace(/\D/g,''),b=$('wa');if(n.length
 /* datos de la tienda, guardados en la base del artifact */
 let DB=null,dbState='Conectando con la base de datos…';
 function mergeDoc(id,d){if(!d)return;
- if(id==='tienda-config'){CFG.wa=typeof d.wa==='string'?d.wa:'';CFG.waMsg=typeof d.waMsg==='string'?d.waMsg:'';CFG.checkout=typeof d.checkout==='string'?d.checkout:'';CFG.ship=typeof d.ship==='string'?d.ship:'';return}
- if(id==='tienda-envios'){ZONES=Array.isArray(d.zones)?d.zones.filter(z=>z&&Number.isInteger(z.from)&&Number.isInteger(z.to)).slice(0,60):[];return}
+ if(id==='tienda-config'){for(const k of['wa','waMsg','checkout','ship'])if(typeof d[k]==='string'&&d[k])CFG[k]=d[k];return}
+ if(id==='tienda-envios'){const zs=Array.isArray(d.zones)?d.zones.filter(z=>z&&Number.isInteger(z.from)&&Number.isInteger(z.to)).slice(0,60):[];if(zs.length)ZONES=zs;return}
  if(id.startsWith('card-')){const t=typeof d.tag==='string'?d.tag.slice(0,24):'';TAGS[id.slice(5)]=t;return}
  const it=byId(id);if(!it)return;it.price=typeof d.price==='number'&&d.price>=0?d.price:null;it.stock=Number.isInteger(d.stock)&&d.stock>=0?d.stock:null;it.mp=typeof d.mp==='string'?d.mp:null}
 function refresh(){syncUI();wa();payAll();const v=document.body.dataset.view;if(v==='inicio')home();else if(v==='prod'&&pc)prodPage(pc,pv.id);else if(v==='admin')admin(true)}
