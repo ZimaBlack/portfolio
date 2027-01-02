@@ -2,18 +2,121 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Turnos para profesionales · ZMA BLK</title>
-<meta name="claude:search" content="Página de venta de una agenda de turnos online para profesionales que atienden solos, con un solo plan de abono mensual fijo. Se lee como una página de pago: a un lado qué incluye el servicio y cómo funciona, al otro el resumen del plan con el precio y el botón para suscribirse. Diseño en blanco y negro, tipográfico, sin capturas.">
-<meta name="description" content="Agenda de turnos online para profesionales que atienden solos. Un link propio para reservar, recordatorios automáticos y un abono fijo de $40.000 por mes.">
-<meta property="og:title" content="Turnos para profesionales que atienden solos">
-<meta property="og:description" content="Sus clientes reservan solos. Un abono fijo de $40.000 por mes.">
+<title>Turnos para profesionales y autónomos: agenda de turnos online · ZMA BLK</title>
+<meta name="claude:search" content="Página de venta de una agenda de turnos online para profesionales y autónomos, con un solo plan de abono mensual fijo. Se lee como una página de pago: a un lado qué es el servicio, cómo funciona y qué incluye, al otro el resumen del plan con el precio y el botón para suscribirse. Diseño en blanco y negro, tipográfico, sin capturas.">
+<meta name="description" content="Agenda de turnos online para profesionales y autónomos de Mendoza y de toda Argentina. Sus clientes reservan solos desde su link, con recordatorios por correo. Abono fijo de $40.000 por mes, sin comisión por turno.">
+<meta property="og:title" content="Turnos para profesionales y autónomos">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zimablack.github.io/portfolio/turnos/profesionales/">
+<meta property="og:locale" content="es_AR">
+<link rel="canonical" href="https://zimablack.github.io/portfolio/turnos/profesionales/">
+<meta property="og:description" content="Agenda de turnos online: sus clientes reservan solos. Abono fijo de $40.000 por mes.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Service",
+   "name": "Turnos para profesionales y autónomos",
+   "serviceType": "Agenda de turnos online",
+   "description": "Agenda de turnos online para profesionales y autónomos que atienden solos: link propio de reservas, recordatorios por correo y panel desde el celular.",
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "Mendoza"
+    },
+    {
+     "@type": "Country",
+     "name": "Argentina"
+    }
+   ],
+   "provider": {
+    "@type": "Organization",
+    "name": "ZMA BLK",
+    "url": "https://zimablack.github.io/portfolio/"
+   },
+   "offers": {
+    "@type": "Offer",
+    "price": "40000",
+    "priceCurrency": "ARS",
+    "priceSpecification": {
+     "@type": "UnitPriceSpecification",
+     "price": "40000",
+     "priceCurrency": "ARS",
+     "unitText": "mes"
+    }
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "¿Para quién es esta agenda de turnos?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Para profesionales y autónomos que atienden solos con turno previo: estética, uñas, cejas y pestañas, masajes, psicología, nutrición, kinesiología, podología, entrenamiento personal o clases particulares, entre otros."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cómo se paga?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Con una suscripción mensual de Mercado Pago. El cobro es automático cada mes y el primero se hace cuando su agenda está lista."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Hay permanencia mínima?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. El abono es mes a mes y puede darse de baja cuando quiera, desde su cuenta de Mercado Pago."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Cobran comisión por turno?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Los turnos no tienen límite ni comisión. Si usa la seña, Mercado Pago cobra su propia comisión sobre ese pago."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Mis clientes tienen que crear una cuenta?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Abren su link, eligen servicio, día y hora, y dejan su nombre y su correo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Puedo cambiar mis servicios y horarios?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Sí, desde el panel y cuando quiera, sin costo."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "¿Qué pasa con mis datos si me doy de baja?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Son suyos. Le entregamos la lista de clientes y turnos en una planilla."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
 <style>
   :root { --bg: #fff; --ink: #0c0c0c; --gris: #5d5d5d; --linea: #dedede; --suave: #f4f4f4; --ancho: 1180px; }
   * { box-sizing: border-box; min-width: 0; }
@@ -61,16 +164,12 @@
   .pasos h3 { margin-bottom: 4px; }
   .pasos p { color: var(--gris); }
 
-  .dos { display: grid; gap: 28px; margin-top: 24px; }
-  .dos h3 { margin-bottom: 10px; }
-  .check, .cruz { list-style: none; padding: 0; display: grid; gap: 10px; }
-  .check li, .cruz li { position: relative; padding-left: 28px; }
+  .check { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .check li { position: relative; padding-left: 28px; }
   .check li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 12px; height: 7px; border-left: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: rotate(-45deg); }
-  .cruz li { color: var(--gris); }
-  .cruz li::before, .cruz li::after { content: ""; position: absolute; left: 2px; top: .75em; width: 13px; height: 2px; background: var(--gris); transform: rotate(45deg); }
-  .cruz li::after { transform: rotate(-45deg); }
-  .cruz a { color: var(--ink); }
 
+  .lista-inc { margin-top: 22px; }
+  @media (min-width: 700px) { .lista-inc { grid-template-columns: 1fr 1fr; column-gap: 40px; } }
   .faq { margin-top: 18px; }
   .faq details { border-bottom: 1px solid var(--linea); }
   .faq summary { list-style: none; cursor: pointer; padding: 16px 36px 16px 0; font-weight: 700; position: relative; }
@@ -119,7 +218,6 @@
     .pago .caja { grid-template-columns: minmax(0, 1fr) 400px; grid-template-areas: "intro res" "resto res"; column-gap: 72px; row-gap: 0; align-items: start; }
     .intro { grid-area: intro; } .resto { grid-area: resto; } .resumen { grid-area: res; }
     .resumen { position: sticky; top: 92px; }
-    .dos { grid-template-columns: 1fr 1fr; gap: 40px; }
     .cierre .caja { grid-template-columns: 1fr auto; }
     .barra { display: none; }
     footer { padding-bottom: 28px; }
@@ -131,7 +229,7 @@
 
 <header>
   <div class="caja">
-    <a class="marca" href="#" aria-label="ZMA BLK · Turnos para profesionales">
+    <a class="marca" href="#" aria-label="ZMA BLK · Turnos para profesionales y autónomos">
     <svg class="logo" viewBox="180 222 465 338" aria-hidden="true" focusable="false">
       <g transform="matrix(1.195951,0,0,1.195951,-80.778466,40.428012)">
     <g transform="matrix(3.279186,0,0,3.279186,-436.684048,-361.096768)"><path class="l" style="--i:0" d="M204.068,168.182L217.968,168.182L201.668,195.632L229.718,195.632L229.718,188.382L214.968,188.382L231.518,160.632L204.068,160.632L204.068,168.182Z"/></g>
@@ -143,7 +241,7 @@
     <g transform="matrix(0.606555,0,0,1,220.952616,21.037369)"><rect class="bar" x="334.629" y="380.843" width="74.922" height="25.822"/></g>
   </g>
     </svg>
-      <span>Turnos para profesionales</span></a>
+      <span>Turnos para profesionales y autónomos</span></a>
     <a class="btn sec chico" href="#resumen" data-evento="cabecera">Suscribirme</a>
   </div>
 </header>
@@ -152,11 +250,11 @@
   <section class="pago">
     <div class="caja">
       <div class="intro">
-        <p class="gris">Agenda online para quien atiende solo</p>
-        <h1 style="margin-top:12px">Sus clientes reservan solos. Usted paga un abono fijo.</h1>
-        <p class="sub">Un link con su nombre donde sus clientes o pacientes eligen el servicio, el día y la hora. La reserva queda en su agenda y les llegan los recordatorios sin que usted escriba un mensaje.</p>
+        <p class="gris">Turnos para profesionales y autónomos</p>
+        <h1 style="margin-top:12px">Agenda de turnos online: sus clientes reservan solos.</h1>
+        <p class="sub">Un sistema de turnos online para profesionales independientes y autónomos de Mendoza y de toda Argentina. Sus clientes o pacientes entran a su link, eligen el servicio, el día y la hora, y la reserva queda en su agenda con el recordatorio enviado. Un abono fijo por mes, sin comisión por turno.</p>
         <ul class="rubros" aria-label="Para quién es">
-          <li>Manicura</li><li>Cejas y pestañas</li><li>Masajes</li><li>Estética</li><li>Psicología</li><li>Nutrición</li><li>Kinesiología</li><li>Clases particulares</li>
+          <li>Manicura y uñas</li><li>Cejas y pestañas</li><li>Masajes</li><li>Estética</li><li>Psicología</li><li>Nutrición</li><li>Kinesiología</li><li>Podología</li><li>Entrenamiento personal</li><li>Clases particulares</li>
         </ul>
       </div>
 
@@ -183,44 +281,32 @@
 
       <div class="resto">
         <div class="bloque">
-          <h2>Cómo funciona</h2>
+          <h2>Cómo funciona la agenda online</h2>
           <ol class="pasos">
             <li><b>1</b><div><h3>Se suscribe</h3><p>Nos escribe, le pedimos su nombre, sus servicios y sus horarios, y activa el abono mensual.</p></div></li>
             <li><b>2</b><div><h3>Le dejamos la agenda lista</h3><p>Cargamos sus servicios con su duración y precio, sus días de atención y sus datos de contacto.</p></div></li>
-            <li><b>3</b><div><h3>Comparte su link</h3><p>Lo pone en su Instagram, en su WhatsApp o en su tarjeta. Desde ahí, cada turno se reserva solo.</p></div></li>
+            <li><b>3</b><div><h3>Comparte su link</h3><p>Lo pone en su Instagram, en su WhatsApp o en su tarjeta. Desde ahí, sus clientes sacan turno online a cualquier hora.</p></div></li>
           </ol>
         </div>
 
         <div class="bloque">
-          <h2>Qué incluye y qué no</h2>
-          <div class="dos">
-            <div>
-              <h3>Incluye</h3>
-              <ul class="check">
-                <li>Página de reservas con su nombre y su link propio</li>
-                <li>Agenda para un profesional, con turnos sin límite</li>
-                <li>Confirmación y recordatorio por correo a cada cliente</li>
-                <li>Aviso cuando alguien reserva, cambia o cancela</li>
-                <li>Seña opcional con su propia cuenta de Mercado Pago</li>
-                <li>Panel desde el celular para mover turnos y bloquear días</li>
-                <li>Alojamiento, actualizaciones y soporte por WhatsApp</li>
-              </ul>
-            </div>
-            <div>
-              <h3>No incluye</h3>
-              <ul class="cruz">
-                <li>Agenda para varios profesionales o un equipo. Para eso están los <a href="../">planes para salones</a>.</li>
-                <li>Diseño a medida, fotos o textos redactados</li>
-                <li>Historia clínica ni fichas de salud</li>
-                <li>Recordatorios automáticos por WhatsApp</li>
-              </ul>
-            </div>
-          </div>
+          <h2>Qué incluye el sistema de turnos</h2>
+          <p>Todo lo necesario para recibir reservas online y ordenar su agenda, en un solo plan.</p>
+          <ul class="check lista-inc">
+            <li>Página de reservas online con su nombre y su link propio</li>
+            <li>Agenda para un profesional, con turnos sin límite</li>
+            <li>Confirmación y recordatorio por correo a cada cliente</li>
+            <li>Aviso cuando alguien reserva, cambia o cancela un turno</li>
+            <li>Seña opcional con su propia cuenta de Mercado Pago</li>
+            <li>Panel desde el celular para mover turnos y bloquear días</li>
+            <li>Alojamiento, actualizaciones y soporte por WhatsApp</li>
+          </ul>
         </div>
 
         <div class="bloque">
-          <h2>Preguntas</h2>
+          <h2>Preguntas frecuentes sobre los turnos online</h2>
           <div class="faq">
+            <details name="faq"><summary>¿Para quién es esta agenda de turnos?</summary><p>Para profesionales y autónomos que atienden solos con turno previo: estética, uñas, cejas y pestañas, masajes, psicología, nutrición, kinesiología, podología, entrenamiento personal o clases particulares, entre otros.</p></details>
             <details name="faq"><summary>¿Cómo se paga?</summary><p>Con una suscripción mensual de Mercado Pago. El cobro es automático cada mes y el primero se hace cuando su agenda está lista.</p></details>
             <details name="faq"><summary>¿Hay permanencia mínima?</summary><p>No. El abono es mes a mes y puede darse de baja cuando quiera, desde su cuenta de Mercado Pago.</p></details>
             <details name="faq"><summary>¿Cobran comisión por turno?</summary><p>No. Los turnos no tienen límite ni comisión. Si usa la seña, Mercado Pago cobra su propia comisión sobre ese pago.</p></details>
@@ -237,7 +323,7 @@
   <section class="cierre" id="cierre">
     <div class="caja">
       <div>
-        <h2>Menos mensajes para coordinar. Más tiempo para atender.</h2>
+        <h2>Turnos online sin mensajes de por medio.</h2>
         <p>Díganos a qué se dedica y le dejamos su agenda lista.</p>
       </div>
       <a class="btn" href="#" data-pagar data-evento="cierre_suscribirme">Suscribirme por $40.000 al mes</a>
@@ -247,7 +333,7 @@
 
 <footer>
   <div class="caja">
-    <span>© ZMA BLK · Mendoza, Argentina · Turnos para profesionales</span>
+    <span>© ZMA BLK · Mendoza, Argentina · Turnos para profesionales y autónomos</span>
     <span>WhatsApp y Mercado Pago son marcas de sus respectivos titulares, mencionadas solo para identificar herramientas de uso habitual.</span>
   </div>
 </footer>
