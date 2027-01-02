@@ -384,6 +384,15 @@
     .barra { display: none; }
     footer { padding-bottom: 36px; }
   }
+
+  /* Lo que paga: una vez y cada mes */
+  .pagos-2 { display: grid; gap: 12px; }
+  .pagos-2 p { display: grid; gap: 2px; padding: 14px 16px; border-radius: 18px; background: var(--fondo); }
+  .pagos-2 small { font-size: .72rem; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+  .pagos-2 b { font-size: 1.8rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.1; }
+  .pagos-2 span { color: var(--suave); font-size: .92rem; }
+  @media (min-width: 640px) { .pagos-2 { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) { .lanz { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -466,7 +475,7 @@
           <a class="btn c" href="#planes" data-evento="hero_planes">Ver planes</a>
           <a class="btn sec" href="#sistema" data-evento="hero_sistema">Ver el sistema</a>
         </div>
-        <p class="condicion"><span class="dk">Para equipos y profesionales autónomos. Alojamiento incluido y dominio a nombre de su salón.</span><span class="mv">Para equipos y autónomos. Alojamiento incluido.</span></p>
+        <p class="condicion"><span class="dk">Desde $50.000 por mes, más $250.000 una sola vez para armar su página. Alojamiento incluido y dominio a nombre de su salón.</span><span class="mv">Desde $50.000 por mes + $250.000 una sola vez.</span></p>
       </div>
       <div class="escena" aria-hidden="true">
         <div class="tel"><div class="pant" id="hero-pant" data-ruta="#/"><img class="poster" src="img/inicio.webp" width="390" height="800" alt="" fetchpriority="high"></div></div>
@@ -553,14 +562,17 @@
       <h2>Planes</h2>
       <p class="intro"><span class="dk">Alojamiento, mantenimiento y soporte, a precio fijo. El dominio queda a nombre de su salón. Valores en pesos argentinos.</span><span class="mv">Precio fijo, con alojamiento y soporte. En pesos.</span></p>
       <div class="lanz">
-        <span class="lanz__et">Lanzamiento</span>
-        <p class="lanz__monto"><b>$250.000</b> de puesta en marcha</p>
-        <p class="lanz__txt">Para los primeros 10 salones que contraten por 6 o 12 meses, en cualquier plan. En un pago o en cuotas.</p>
+        <span class="lanz__et">Lo que paga</span>
+        <div class="pagos-2">
+          <p><small>Una sola vez, al empezar</small><b>$250.000</b><span>Puesta en marcha: armamos su página. Igual en los tres planes, en un pago o en cuotas.</span></p>
+          <p><small>Cada mes, desde que su página está lista</small><b>$50.000 a $120.000</b><span>El abono del plan que elija, por 6 o 12 meses.</span></p>
+        </div>
+        <p class="lanz__txt">Precio de lanzamiento para los primeros 10 salones. Después, la puesta en marcha pasa a $300.000 en Esencial y $380.000 en Estilo y Full.</p>
       </div>
       <ol class="pasos3" aria-label="Cómo se contrata">
-        <li><span class="pasos3__ic"><svg aria-hidden="true"><use href="#n-plan"/></svg></span><small>Paso 1</small><b>Elige su plan</b><span>Esencial, Estilo o Full, por 6 o 12 meses.</span></li>
-        <li><span class="pasos3__ic"><svg aria-hidden="true"><use href="#n-cobros"/></svg></span><small>Paso 2</small><b>Paga la puesta en marcha</b><span>En un pago o en cuotas. Con eso reserva su lugar.</span></li>
-        <li><span class="pasos3__ic"><svg aria-hidden="true"><use href="#n-imagen"/></svg></span><small>Paso 3</small><b>Armamos su página</b><span>Cuando está lista, activa la suscripción: el abono empieza recién ahí.</span></li>
+        <li><span class="pasos3__ic"><svg aria-hidden="true"><use href="#n-plan"/></svg></span><small>Paso 1</small><b>Elige su plan</b><span>Esencial $50.000, Estilo $70.000 o Full $120.000 por mes, por 6 o 12 meses.</span></li>
+        <li><span class="pasos3__ic"><svg aria-hidden="true"><use href="#n-cobros"/></svg></span><small>Paso 2</small><b>Paga la puesta en marcha</b><span>$250.000, en un pago o en cuotas. Con eso reserva su lugar.</span></li>
+        <li><span class="pasos3__ic"><svg aria-hidden="true"><use href="#n-imagen"/></svg></span><small>Paso 3</small><b>Armamos su página</b><span>Cuando está lista, activa la suscripción: el primer abono se cobra recién ahí.</span></li>
       </ol>
       <p class="nota-contratar">El dominio queda a nombre del salón: mientras armamos la página, le pasamos los pasos para registrarlo. En 12 meses se pagan 11 abonos: el mes bonificado es el último.</p>
 
@@ -574,8 +586,8 @@
           <h3>Esencial</h3>
           <p class="sub">Para empezar con lo justo.</p>
           <p class="mensual"><b>$50.000</b> <span class="suave">por mes</span></p>
-          <p class="chip">Puesta en marcha <s>$300.000</s> <b>$250.000</b></p>
-          <p class="fund">Para los primeros 10 que contraten por 6 o 12 meses</p>
+          <p class="chip">+ <b>$250.000</b> una sola vez, al empezar</p>
+          <p class="fund">Precio de lanzamiento, para los primeros 10</p>
           <a class="pm-pago" href="#" data-puesta="esencial" target="_blank" rel="noopener" data-evento="puesta_esencial" hidden>Pagar la puesta en marcha</a>
           <p class="total"></p>
           <p class="incluye">Incluye</p>
@@ -593,8 +605,8 @@
           <p class="sub">Para que se vea como su salón.</p>
           <p class="premium">Funciones premium</p>
           <p class="mensual"><b>$70.000</b> <span class="suave">por mes</span></p>
-          <p class="chip">Puesta en marcha <s>$380.000</s> <b>$250.000</b></p>
-          <p class="fund">Para los primeros 10 que contraten por 6 o 12 meses</p>
+          <p class="chip">+ <b>$250.000</b> una sola vez, al empezar</p>
+          <p class="fund">Precio de lanzamiento, para los primeros 10</p>
           <a class="pm-pago" href="#" data-puesta="estilo" target="_blank" rel="noopener" data-evento="puesta_estilo" hidden>Pagar la puesta en marcha</a>
           <p class="total"></p>
           <p class="incluye">Todo Esencial, y además</p>
@@ -611,8 +623,8 @@
           <p class="sub">Para despreocuparse.</p>
           <p class="premium">Funciones premium</p>
           <p class="mensual"><b>$120.000</b> <span class="suave">por mes</span></p>
-          <p class="chip">Puesta en marcha <s>$380.000</s> <b>$250.000</b></p>
-          <p class="fund">Para los primeros 10 que contraten por 6 o 12 meses</p>
+          <p class="chip">+ <b>$250.000</b> una sola vez, al empezar</p>
+          <p class="fund">Precio de lanzamiento, para los primeros 10</p>
           <a class="pm-pago" href="#" data-puesta="full" target="_blank" rel="noopener" data-evento="puesta_full" hidden>Pagar la puesta en marcha</a>
           <p class="total"></p>
           <p class="incluye">Todo Estilo, y además</p>
@@ -696,6 +708,7 @@
         <details data-g="cuentas" name="faq" hidden><summary>¿Cómo ingresamos nosotros al sistema?</summary><p>Cada persona del equipo tiene su usuario, con permisos según su rol, y puede entrar con su contraseña o con Google. Como medida de seguridad adicional, se puede activar un código de verificación al ingresar.</p></details>
         <details data-g="cuentas" name="faq" hidden><summary>¿Quién conecta el correo y Mercado Pago?</summary><p>Se conectan con las cuentas del salón durante la puesta en marcha, y las pruebas se hacen en ese momento. Nosotros no tocamos su correo ni su dinero: los cobros van directo a su cuenta de Mercado Pago.</p></details>
         <details data-g="cuentas" name="faq" hidden><summary>¿Qué pasa con mis datos si dejo el servicio?</summary><p>Son del salón. Al finalizar se entrega la lista de clientes en una planilla de Excel.</p></details>
+        <details data-g="costos" name="faq" hidden><summary>¿Cuánto pago en total?</summary><p>Una sola vez, $250.000 de puesta en marcha. Después, el abono de su plan cada mes, desde que su página está lista: Esencial $50.000, Estilo $70.000 o Full $120.000. Por ejemplo, Estilo por 6 meses: $250.000 + 6 abonos de $70.000 = $670.000. El dominio se paga aparte, en NIC Argentina.</p></details>
         <details data-g="costos" name="faq" hidden><summary>¿Qué incluye el abono mensual?</summary><p>El alojamiento, las actualizaciones del sistema y la atención por WhatsApp o correo. El plan Full suma la base de clientes, la venta de productos, el control semanal, la base de datos custodiada y el soporte prioritario.</p></details>
         <details data-g="costos" name="faq" hidden><summary>¿Por qué hay una permanencia mínima?</summary><p>El abono cubre el alojamiento y el mantenimiento desde el primer día, y la puesta en marcha lleva trabajo previo. La permanencia mínima, de 6 meses o de 12 meses con el último mes bonificado, permite sostener ese servicio. Cumplida, el servicio continúa mes a mes.</p></details>
         <details data-g="costos" name="faq" hidden><summary>¿El dominio está incluido?</summary><p>No: el dominio (por ejemplo susalon.com.ar) queda a nombre del salón, para que siempre sea suyo. Se registra en NIC Argentina con la clave fiscal del titular y se paga directamente allí. Lo guiamos para elegir el nombre y registrarlo, y si ya tiene uno lo conectamos.</p></details>
@@ -1190,14 +1203,15 @@
   }, { threshold: .35 }).observe(comp);
 
   // ---------- Permanencia: 6 meses, o 12 con un mes bonificado ----------
+  const PUESTA = 250000;                        // puesta en marcha de lanzamiento, igual en los tres planes
   const botonesMeses = document.querySelectorAll("#conmut-meses button");
   function permanencia(meses) {
     botonesMeses.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.meses === String(meses))));
     document.querySelectorAll(".plan[data-mensual]").forEach((p) => {
       const mensual = Number(p.dataset.mensual);
-      p.querySelector(".total").innerHTML = meses === 12
-        ? "12 meses, con un mes bonificado: <b>11 abonos = $" + miles(mensual * 11) + "</b>"
-        : "6 meses: <b>6 abonos = $" + miles(mensual * 6) + "</b>";
+      const n = meses === 12 ? 11 : 6;
+      p.querySelector(".total").innerHTML = "Total en " + meses + " meses: $" + miles(PUESTA) + " + " + n + " abonos de $" + miles(mensual)
+        + " = <b>$" + miles(PUESTA + mensual * n) + "</b>" + (meses === 12 ? " (el último mes es bonificado)" : "");
     });
   }
   botonesMeses.forEach((b) => b.addEventListener("click", () => { permanencia(Number(b.dataset.meses)); registrar("permanencia_" + b.dataset.meses); }));
