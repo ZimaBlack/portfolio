@@ -217,9 +217,17 @@ legend span{color:var(--mute);font-weight:400}
 .sw label i{background:conic-gradient(#e5332a,#f2c230,#3cb371,#2d8ce6,#8a3fe0,#e5157a,#e5332a)}
 .sw label.on i{background:var(--pick)}
 .sw input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer;border:0;padding:0}
-.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;background:var(--bg2);border-radius:0;padding:5px}
-.seg button{min-height:44px;border:0;border-radius:0;background:none;cursor:pointer;font-size:15px;font-weight:500;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:8px;padding:0 6px}
-.seg button[aria-pressed=true]{background:var(--on);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.opts{display:grid;gap:20px;border-top:1px solid var(--line);padding-top:20px}
+.opts legend{justify-content:space-between;align-items:baseline;font-size:14px;letter-spacing:.02em}
+.opts legend span{font-size:14px;text-align:right}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:0;background:none}
+.seg button{min-height:46px;border:1px solid var(--line);border-radius:0;background:var(--bg);cursor:pointer;font-size:15px;font-weight:500;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 8px;line-height:1.2;text-align:center;transition:border-color .15s,box-shadow .15s}
+.seg button:hover:not(:disabled){border-color:var(--mute)}
+.seg button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.seg button:disabled{color:var(--mute);opacity:.55;cursor:not-allowed}
+.seg[data-o=format]{grid-auto-flow:row;grid-template-columns:repeat(5,minmax(0,1fr))}
+.seg[data-o=sheet] button{justify-content:flex-start;padding-left:14px}
+.opts .sw{gap:8px}
 .pg{width:16px;height:20px;border-radius:0;background:#efe8d8;flex:none}
 .pg.punteada{background:radial-gradient(circle,#777 0.9px,transparent 1.2px) 0 0/4px 4px #efe8d8}
 .pg.rayada{background:linear-gradient(#8a96a3 .6px,transparent .7px) 0 0/4px 4px,#efe8d8}
@@ -438,7 +446,6 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
   <p class="mph-no" id="mphNo" hidden></p>
   <div class="fxw" hidden><button id="bFx" class="fxb" type="button" aria-expanded="false" aria-controls="fx">Ajustes de imagen</button>
    <div class="fx" id="fx" hidden><div id="fxPre" class="fxpre" aria-label="Estilos"></div><p class="fxh">Capas</p><div id="fxLay" class="fxg"></div><p class="fxh">Imagen</p><div id="fxList"></div><button id="fxReset" type="button">Restablecer</button></div></div>
-  <p class="pghint" id="pgHint" hidden>Hacé click en la hoja de la derecha para pasarla</p>
   <div class="tools">
    <button id="bPrev" type="button" disabled></button>
    <button id="bOpen" type="button"></button>
@@ -459,9 +466,8 @@ footer{color:var(--mute);font-size:13px;display:flex;justify-content:space-betwe
   <p class="lede" id="pLede"></p>
   <ul class="feat" id="pFeat" hidden></ul>
   <div class="seals-w" id="pSeals" hidden></div>
-  <div id="opts" style="display:grid;gap:22px"></div>
+  <div id="opts" class="opts"></div>
   <div class="buy">
-   <p class="sum" id="sum"></p>
    <p class="cb" id="pCb" hidden></p>
    <div class="buyrow">
     <div class="qty"><button type="button" id="qMinus" aria-label="Uno menos">−</button><span id="qN">1</span><button type="button" id="qPlus" aria-label="Uno más">+</button></div>
@@ -542,8 +548,8 @@ const libF=(formato,med,peso,hojas,papel,tapa,cert,sellos,resumen)=>({sellos,res
  ['Encuadernación','Costura expuesta, tapa blanda'],['Tapa',tapa],['Detalles','Rombo calado en tapa y contratapa, cierre elástico en las tapas'],['Certificación',cert]]});
 const ESQ_TXT='Esquinas metálicas: + $ 5.000';
 const INFO={
- 'attico-clasico-a4':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura.',['A4 vertical','21 × 30 cm'],'1,6 cm','870 g',{adic:ESQ_TXT,dest:['Podés sumarle esquinas metálicas.']}),
- 'attico-clasico-a5':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura.',['A5 vertical','15 × 21 cm'],'1,6 cm','435 g',{adic:ESQ_TXT,dest:['Podés sumarle esquinas metálicas.']}),
+ 'attico-clasico-a4':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura.',['A4 vertical','21 × 30 cm'],'1,6 cm','870 g',{adic:ESQ_TXT}),
+ 'attico-clasico-a5':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura.',['A5 vertical','15 × 21 cm'],'1,6 cm','435 g',{adic:ESQ_TXT}),
  'attico-clasico-a5h':cuad('Clásico','Cuaderno artesanal cosido a mano, de tapa dura y formato apaisado.',['A5 horizontal','21 × 15 cm'],'1,6 cm','435 g',{}),
  'attico-anillado-a4':cuad('Anillado','Cuaderno artesanal anillado, de tapa dura, con hojas punteadas.',['A4 vertical','21 × 30 cm'],'1,6 cm','650 g',{hojas:'100 hojas punteadas de 80 g',dest:['Edición única, hasta agotar stock.']}),
  'attico-anillado-a5':cuad('Anillado','Cuaderno artesanal anillado, de tapa dura.',['A5 vertical','15 × 21 cm'],'1,7 cm','335 g',{}),
@@ -565,7 +571,7 @@ function fichaInfo(pfx,info,lede){
  const d=info?info.destacados:[];F.innerHTML=d.map(x=>`<li>${esc(x)}</li>`).join('');F.hidden=!d.length;
  if(T){T.innerHTML=info?`<h2>Ficha técnica</h2><table class="spec"><tbody>${specRows(info)}</tbody></table>`:'';T.hidden=!info}
  const ss=(info&&info.sellos||[]).filter(k=>SEALS[k]);
- W.innerHTML=ss.length?`<ul class="seals" aria-label="Sellos">${ss.map(k=>{const s=SEALS[k];return`<li><button type="button" class="seal" data-seal="${k}" aria-expanded="false" aria-label="${esc(s.etiqueta||s.nombre)}" aria-describedby="${pfx}tip-${k}"><span class="mk">${s.logo?`<img src="${esc(s.logo)}" alt="">`:esc(s.nombre)}</span></button><span class="seal-tip" id="${pfx}tip-${k}" role="tooltip"><strong>${esc(s.etiqueta||s.nombre)}</strong>${esc(s.detalle)}</span></li>`}).join('')}</ul><p class="seal-d" aria-live="polite">Tocá un sello para ver qué significa.</p>`:'';
+ W.innerHTML=ss.length?`<ul class="seals" aria-label="Sellos">${ss.map(k=>{const s=SEALS[k];return`<li><button type="button" class="seal" data-seal="${k}" aria-expanded="false" aria-label="${esc(s.etiqueta||s.nombre)}" aria-describedby="${pfx}tip-${k}"><span class="mk">${s.logo?`<img src="${esc(s.logo)}" alt="">`:esc(s.nombre)}</span></button><span class="seal-tip" id="${pfx}tip-${k}" role="tooltip"><strong>${esc(s.etiqueta||s.nombre)}</strong>${esc(s.detalle)}</span></li>`}).join('')}</ul>`:'';
  W.hidden=!ss.length;
 }
 function cbNote(el,monto,esCarrito){
@@ -579,14 +585,14 @@ function cbNote(el,monto,esCarrito){
 }
 const PRODUCT={
  brand:'Attico',
- lede:'Tapa dura forrada con vinilo mate, con un rombo hundido al tono. Elegí la línea, el formato y el color, abrilo y miralo de cerca.',
+ lede:'Tapa dura forrada con vinilo mate, con un rombo hundido al tono.',
  price:null,
  options:[
   {id:'bind',label:'Línea',kind:'seg',values:[['Clásico','Clásico'],['Anillado','Anillado']]},
   {id:'format',label:'Formato',kind:'seg',values:[['A4','A4'],['A5','A5'],['A5-H','A5-H'],['A6','A6'],['A6-H','A6-H']]},
   {id:'color',label:'Color',kind:'color',values:[['Negro','Negro','#232324'],['Rojo','Rojo','#ad1f2b']]},
   {id:'sheet',label:'Hojas',kind:'seg',icon:'pg',cols:2,values:[['lisa','Lisas'],['rayada','Rayadas'],['punteada','Punteadas'],['cuadriculada','Cuadriculadas']]},
-  {id:'corners',label:'Esquineros',kind:'seg',values:[['sin','Sin esquineros'],['con','Con esquineros']]}
+  {id:'corners',label:'Esquinas metálicas',kind:'seg',values:[['sin','Sin esquinas'],['con','Con esquinas']]}
  ],
  /* colores que existen en cada línea y formato (según los productos de la carpeta) */
  avail:st=>['Negro','Rojo'],
@@ -609,33 +615,32 @@ const hexOf=c=>opt('color').values.find(x=>x[0]===c)[2];
 $('pName').textContent=PRODUCT.name;$('pLede').textContent=PRODUCT.lede;
 $('opts').innerHTML=PRODUCT.options.map(o=>o.kind==='color'
  ?`<fieldset><legend>${esc(o.label)} <span id="n-${o.id}"></span></legend><div class="sw" data-o="${o.id}">${o.values.map(([v,n,h])=>`<button type="button" data-v="${esc(v)}" aria-label="${esc(n)}" title="${esc(n)}"><i style="background:${esc(h)}"></i></button>`).join('')}</div></fieldset>`
- :`<fieldset><legend>${esc(o.label)}</legend><div class="seg" data-o="${o.id}"${o.cols?` style="grid-auto-flow:row;grid-template-columns:repeat(${o.cols},minmax(0,1fr))"`:''}>${o.values.map(([v,n])=>`<button type="button" data-v="${esc(v)}">${o.icon?`<span class="${o.icon} ${esc(v)}"></span>`:''}${esc(n)}</button>`).join('')}</div></fieldset>`).join('');
+ :`<fieldset><legend>${esc(o.label)} <span id="n-${o.id}"></span></legend><div class="seg" data-o="${o.id}"${o.cols?` style="grid-auto-flow:row;grid-template-columns:repeat(${o.cols},minmax(0,1fr))"`:''}>${o.values.map(([v,n])=>`<button type="button" data-v="${esc(v)}">${o.icon?`<span class="${o.icon} ${esc(v)}"></span>`:''}${esc(n)}</button>`).join('')}</div></fieldset>`).join('');
 $('opts').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(!b)return;set(b.parentElement.dataset.o,b.dataset.v)});
 function set(k,v){const prev=S[k];S[k]=v;const av=PRODUCT.avail(S);let full=false;if(!av.includes(S.color)){S.color=av[0];full=true}if(S.corners==='con'&&!esqOk(S)){S.corners='sin';full=true}syncUI();if(window.__apply3d&&prev!==v)window.__apply3d(full?undefined:k)}
 
-function summary(st){return `${PRODUCT.code(st)}, hojas ${label('sheet',st.sheet).toLowerCase()}${st.corners==='con'?', con esquineros':''}`}
+function summary(st){return `${PRODUCT.code(st)}, hojas ${label('sheet',st.sheet).toLowerCase()}${st.corners==='con'?', con esquinas metálicas':''}`}
 function accent(){return S.color==='Rojo'?'#df0f1c':light?'#141414':'#ece7dc'}
 function syncUI(){
  const av=PRODUCT.avail(S);
  for(const o of PRODUCT.options){
   const el=document.querySelector(`[data-o="${o.id}"]`);
   el.querySelectorAll('button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.v===S[o.id]);if(o.id==='color'){const off=!av.includes(b.dataset.v);b.disabled=off;b.title=off?`${b.dataset.v}: no existe en ${S.bind} ${S.format}`:b.dataset.v}});
-  if(o.kind==='color')$('n-'+o.id).textContent=label(o.id,S[o.id]);
+  {const n=$('n-'+o.id);if(n)n.textContent=label(o.id,S[o.id])}
  }
  $('pName').textContent=PRODUCT.title(S);
  fichaInfo('p',INFO[cardKey(S)],PRODUCT.lede);cbNote($('pCb'),curItem()&&curItem().price!=null?curItem().price+extraDe(S):null);
  {const it=curItem(),ex=extraDe(S),pr=it&&it.price!=null?it.price+ex:null;$('pPrice').innerHTML=esc(money(pr))+(it&&it.stock===0?'<small>Sin stock</small>':ex&&pr!=null?`<small>Incluye esquinas metálicas (+ ${esc(money(ex))})</small>`:'');mpBtn($('cMp'),it,ex);
- const cb=document.querySelector('[data-o="corners"] button[data-v="con"]');if(cb){const ok=esqOk(S);cb.disabled=!ok;cb.title=ok?'':'Las esquinas metálicas se ofrecen en el Clásico A4 y A5';cb.textContent=ok&&ESQ()?'Con esquineros (+ '+money(ESQ())+')':'Con esquineros'}}
+ const cb=document.querySelector('[data-o="corners"] button[data-v="con"]');if(cb){const ok=esqOk(S);cb.disabled=!ok;cb.title=ok?'':'Las esquinas metálicas se ofrecen en el Clásico A4 y A5';cb.textContent=ok&&ESQ()?'Con esquinas (+ '+money(ESQ())+')':'Con esquinas'}}
  strip();sizes();
  const r=document.documentElement.style,acc=accent();r.setProperty('--acc',acc);
  const [R,G,B]=[1,3,5].map(i=>parseInt(acc.slice(i,i+2),16)/255);
  r.setProperty('--acc-ink',(0.2126*R+0.7152*G+0.0722*B)>0.6?'#121212':'#fff');
- $('sum').textContent='Tu cuaderno: '+summary(S)+'.';
  $('qN').textContent=qty;
  $('nCart').textContent=cart.reduce((a,i)=>a+i.q,0);
  cbNote($('cartCb'),cart.reduce((a,i)=>{const p=precioLinea(i);return p!=null?a+p*i.q:a},0),true);
  if(typeof payAll==='function'&&typeof CFG!=='undefined')try{payAll()}catch(e){}
- $('cartList').innerHTML=cart.length?cart.map((it,i)=>{const c=byId(it.id);if(!c)return'';const u=mpOk(extraDe(it.s)?c.mpEsq:c.mp);return`<li><img class="thumb" src="${esc(img(c.id))}" alt="" style="object-fit:cover;background:#fff"><span><strong>${esc(c.name)} × ${it.q}</strong>${it.s?esc('Hojas '+label('sheet',it.s.sheet).toLowerCase()+(it.s.corners==='con'?', con esquineros':'')):''}<br>${esc(money(precioLinea(it)))}${u?` · <a class="pay" href="${esc(u)}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`:''}</span><button class="x" type="button" data-rm="${i}" aria-label="Quitar">✕</button></li>`}).join(''):'<li class="empty" style="display:block;border:0">Todavía no agregaste nada.</li>';
+ $('cartList').innerHTML=cart.length?cart.map((it,i)=>{const c=byId(it.id);if(!c)return'';const u=mpOk(extraDe(it.s)?c.mpEsq:c.mp);return`<li><img class="thumb" src="${esc(img(c.id))}" alt="" style="object-fit:cover;background:#fff"><span><strong>${esc(c.name)} × ${it.q}</strong>${it.s?esc('Hojas '+label('sheet',it.s.sheet).toLowerCase()+(it.s.corners==='con'?', con esquinas metálicas':'')):''}<br>${esc(money(precioLinea(it)))}${u?` · <a class="pay" href="${esc(u)}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`:''}</span><button class="x" type="button" data-rm="${i}" aria-label="Quitar">✕</button></li>`}).join(''):'<li class="empty" style="display:block;border:0">Todavía no agregaste nada.</li>';
 }
 /* ---------- catálogo de la carpeta de Drive ----------
    Variantes (CATALOG): cada color de cada producto, con precio, stock y link de Mercado Pago propios.
@@ -1738,7 +1743,7 @@ $('bPrev').addEventListener('click',()=>{flipGoal=Math.max(0,flipGoal-1);btns()}
  let hq=0;cv.addEventListener('pointermove',e=>{if(e.buttons||hq)return;hq=requestAnimationFrame(()=>{hq=0;cv.style.cursor=hitBook(e)?'pointer':''})});}
 function btns(){
  // pista para pasar hojas: aparece al abrir y se va después de la primera hoja
- {const h=$('pgHint');if(h){if(flipGoal>0)btns.used=1;h.hidden=!(openGoal&&!midGoal&&!btns.used)}}
+ {const h=$('pgHint');if(0&&h){if(flipGoal>0)btns.used=1;h.hidden=!(openGoal&&!midGoal&&!btns.used)}}
  const I={open:'<path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5V20"/>',
   close:'<rect x="5" y="3" width="14" height="18"/><path d="M8 3v18"/><path d="M12 9.5l2-2 2 2-2 2z"/>',
   mid:'<path d="M3 6c3-1 6-1 9 1 3-2 6-2 9-1v12c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 7v12"/><path d="M14.5 5v6l1.5-1.2 1.5 1.2V5"/>',
